@@ -1,0 +1,28 @@
+reference: /home/ahmed/Downloads/input.png (67476 bytes, md5 56c46dbae27c8f040a9cbebb2abe1787)
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+RX addr=192.168.10.100 ant=TX/RX freq=5890.000 MHz rate=10.0 MS/s gain=30.4 dB (norm 0.8)
+pagesize :debug: Setting pagesize to 4096 B
+top_block_impl :debug: Using default scheduler "TPB"
+listening... results go to /home/ahmed/wifi_examples/image_rx/run_20261103_120452  (Ctrl+C to stop)
+[    11s] last seq 85, 86 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 1 | bytes received: 65.76%  (about 45 chunks missing)
+[    21s] last seq 284, 285 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 3 | bytes received: 100.00%  (about 0 chunks missing)
+whole file received
+[    31s] last seq 484, 485 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 4 | bytes received: 100.00%  (about 0 chunks missing)
+[    41s] last seq 659, 660 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 5 | bytes received: 100.00%  (about 0 chunks missing)
+[    51s] last seq 659, 660 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 5 | bytes received: 100.00%  (about 0 chunks missing)
+[    61s] last seq 659, 660 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 5 | bytes received: 100.00%  (about 0 chunks missing)
+[    71s] last seq 659, 660 different seqs | chunk size 516 bytes, file type png, size 67476 bytes, copies seen 5 | bytes received: 100.00%  (about 0 chunks missing)
+
+===== result =====
+frames received: 2640
+chunk size 516 bytes, file type png, size 67476 bytes, copies seen 5
+bytes received: 100.00%  (about 0 chunks missing)
+bytes identical to original: 1.13%
+PNG: first 100% of the compressed pixel data is complete (rows after the first hole are lost)
+image opens: yes, 224x224
+pixels exactly correct: 4.15%   PSNR: 9.2 dB
+saved: /home/ahmed/wifi_examples/image_rx/run_20261103_120452/received.png
+SNR median 20.1 dB (min 14.6, max 42.0)

@@ -1,0 +1,9 @@
+frames received: 261
+chunk size 512 bytes, file type png, size 67476 bytes, copies seen 131/132 chunks (TX header)
+bytes received: 99.24%  (about 1 chunks missing)
+bytes identical to original: 99.25%
+PNG: first 55% of the compressed pixel data is complete (rows after the first hole are lost)
+image opens: yes, 224x224
+pixels exactly correct: 55.73%   PSNR: 13.3 dB
+saved: /home/ahmed/wifi_examples/image_rx/run_20261117_144509/received.png
+SNR median 56.1 dB (min 53.9, max 57.6)

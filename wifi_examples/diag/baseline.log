@@ -1,0 +1,59 @@
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+RX addr=192.168.10.100 ant=TX/RX freq=5890.000 MHz rate=10.0 MS/s gain=30.4 dB (norm 0.8)
+pagesize :debug: Setting pagesize to 4096 B
+top_block_impl :debug: Using default scheduler "TPB"
+[status t=  15.0s] detected=871 SIGNAL-ok=11 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +11.1 dB over floor -71.5 dBFS
+[status t=  30.1s] detected=893 SIGNAL-ok=16 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +11.9 dB over floor -71.3 dBFS
+[status t=  45.1s] detected=960 SIGNAL-ok=27 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +21.0 dB over floor -71.3 dBFS
+[status t=  60.1s] detected=979 SIGNAL-ok=30 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +21.1 dB over floor -71.4 dBFS
+[status t=  75.1s] detected=1020 SIGNAL-ok=33 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +10.8 dB over floor -71.4 dBFS
+[status t=  90.2s] detected=1074 SIGNAL-ok=38 CRC-ok=0 wifi_tx-frames=0 | last 15s: strongest burst +20.6 dB over floor -71.6 dBFS
+
+===== summary (96.5 s, ant TX/RX, gain 0.8) =====
+5890.0 MHz: detected=1074  long-sync=188  SIGNAL-ok=38  CRC-ok=0
+    energy: floor -71.4 dBFS, noise sigma 0.22 dB, bursts more than 1.8 dB above floor: 62
+      t=   1.73s  + 10.3 dB over floor (~SNR   9.9 dB)
+      t=   1.78s  + 10.3 dB over floor (~SNR   9.8 dB)
+      t=   3.04s  + 11.0 dB over floor (~SNR  10.7 dB)
+      t=   3.09s  +  4.2 dB over floor (~SNR   2.1 dB)
+      t=  11.06s  +  5.8 dB over floor (~SNR   4.5 dB)
+      t=  11.11s  +  5.3 dB over floor (~SNR   3.7 dB)
+      t=  13.53s  +  5.2 dB over floor (~SNR   3.7 dB)
+      t=  13.58s  +  5.3 dB over floor (~SNR   3.7 dB)
+      t=  15.04s  +  5.8 dB over floor (~SNR   4.5 dB)
+      t=  18.04s  +  5.6 dB over floor (~SNR   4.2 dB)
+      t=  18.09s  +  5.4 dB over floor (~SNR   3.9 dB)
+      t=  20.54s  + 12.0 dB over floor (~SNR  11.7 dB)
+      spacing ms: median 676  (wifi_tx sends every 300 ms)
+saved 1074 recorded frames to /home/ahmed/wifi_examples/diag/baseline_frames.npz
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~max287x
+  at ./host/lib/include/uhdlib/usrp/common/max287x.hpp:637
+shutdown(); -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~max287x
+  at ./host/lib/include/uhdlib/usrp/common/max287x.hpp:637
+shutdown(); -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~usrp2_codec_ctrl_impl
+  at ./host/lib/usrp/usrp2/codec_ctrl.cpp:101
+_ad9777_regs.power_down_mode = 1; this->send_ad9777_reg(0); switch (_iface->get_rev()) { case usrp2_iface::USRP2_REV3: case usrp2_iface::USRP2_REV4: _iface->poke32((0x7000 + (4 * (2))), 0x00); break; case usrp2_iface::USRP_N200: case usrp2_iface::USRP_N210: case usrp2_iface::USRP_N200_R4: case usrp2_iface::USRP_N210_R4: _ads62p44_regs.power_down = ads62p44_regs_t::POWER_DOWN_GLOBAL_PD; this->send_ads62p44_reg(0x14); break; case usrp2_iface::USRP_NXXX: break; } -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~rx_dsp_core_200_impl
+  at ./host/lib/usrp/cores/rx_dsp_core_200.cpp:86
+this->clear(); -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~rx_dsp_core_200_impl
+  at ./host/lib/usrp/cores/rx_dsp_core_200.cpp:86
+this->clear(); -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~usrp2_clock_ctrl_impl
+  at ./host/lib/usrp/usrp2/clock_ctrl.cpp:81
+this->enable_external_ref(false); this->enable_rx_dboard_clock(false); this->enable_tx_dboard_clock(false); this->enable_dac_clock(false); this->enable_adc_clock(false); this->enable_mimo_clock_out(false); this->enable_test_clock(false); -> RuntimeError: fifo ctrl timed out looking for acks
+[ERROR] [UHD] Exception caught in safe-call.
+  in ~usrp2_fifo_ctrl_impl
+  at ./host/lib/usrp/usrp2/usrp2_fifo_ctrl.cpp:49
+this->peek32(0); -> RuntimeError: fifo ctrl timed out looking for acks

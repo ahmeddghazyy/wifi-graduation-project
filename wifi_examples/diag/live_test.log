@@ -1,0 +1,186 @@
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+RX addr=192.168.10.100 ant=TX/RX freq=5890.000 MHz rate=10.0 MS/s gain=30.4 dB (norm 0.8)
+pagesize :debug: Setting pagesize to 4096 B
+top_block_impl :debug: Using default scheduler "TPB"
+[status t=  10.0s] detected=900 SIGNAL-ok=5 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +7.9 dB over floor -71.5 dBFS
+[status t=  20.0s] detected=900 SIGNAL-ok=5 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +1.2 dB over floor -71.3 dBFS
+[status t=  30.1s] detected=902 SIGNAL-ok=7 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +5.9 dB over floor -71.3 dBFS
+[status t=  40.1s] detected=904 SIGNAL-ok=7 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +5.5 dB over floor -71.3 dBFS
+[status t=  50.1s] detected=912 SIGNAL-ok=9 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +7.5 dB over floor -71.3 dBFS
+[status t=  60.1s] detected=919 SIGNAL-ok=10 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +8.5 dB over floor -71.2 dBFS
+Dusrp_source :error: In the last 64945 ms, 1 overflows occurred.
+DDDDD[status t=  70.2s] detected=920 SIGNAL-ok=10 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +7.6 dB over floor -71.2 dBFS
+[status t=  80.2s] detected=931 SIGNAL-ok=12 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +7.3 dB over floor -71.3 dBFS
+[status t=  90.2s] detected=932 SIGNAL-ok=13 CRC-ok=0 wifi_tx-frames=0 | last 10s: strongest burst +7.8 dB over floor -71.3 dBFS
+t=  98.02s  5890MHz  data   src=23:23:23:23:23:23 seq=0  len=  74  snr= 17.6 dB  cfo=    +3677 Hz  
+t=  98.31s  5890MHz  data   src=23:23:23:23:23:23 seq=1  len=  74  snr= 17.3 dB  cfo=    +3019 Hz  
+t=  98.62s  5890MHz  data   src=23:23:23:23:23:23 seq=2  len=  74  snr= 18.6 dB  cfo=    +3003 Hz  
+t=  98.92s  5890MHz  data   src=23:23:23:23:23:23 seq=3  len=  74  snr= 17.7 dB  cfo=    +2562 Hz  
+t=  99.22s  5890MHz  data   src=23:23:23:23:23:23 seq=4  len=  74  snr= 16.9 dB  cfo=    +2060 Hz  
+t=  99.52s  5890MHz  data   src=23:23:23:23:23:23 seq=5  len=  74  snr= 18.9 dB  cfo=    +3115 Hz  
+t=  99.82s  5890MHz  data   src=23:23:23:23:23:23 seq=6  len=  74  snr= 15.5 dB  cfo=    +2965 Hz  
+t= 100.12s  5890MHz  data   src=23:23:23:23:23:23 seq=7  len=  74  snr= 18.6 dB  cfo=    +3985 Hz  
+t= 100.42s  5890MHz  data   src=23:23:23:23:23:23 seq=8  len=  74  snr= 17.3 dB  cfo=    +3090 Hz  
+t= 100.72s  5890MHz  data   src=23:23:23:23:23:23 seq=9  len=  74  snr= 17.0 dB  cfo=    +3226 Hz  
+t= 101.02s  5890MHz  data   src=23:23:23:23:23:23 seq=10  len=  74  snr= 18.5 dB  cfo=    +2335 Hz  
+t= 101.32s  5890MHz  data   src=23:23:23:23:23:23 seq=11  len=  74  snr= 18.2 dB  cfo=    +3037 Hz  
+t= 101.62s  5890MHz  data   src=23:23:23:23:23:23 seq=12  len=  74  snr= 15.3 dB  cfo=    +3089 Hz  
+t= 101.92s  5890MHz  data   src=23:23:23:23:23:23 seq=13  len=  74  snr= 16.9 dB  cfo=    +2678 Hz  
+t= 102.22s  5890MHz  data   src=23:23:23:23:23:23 seq=14  len=  74  snr= 17.2 dB  cfo=    +2188 Hz  
+t= 102.52s  5890MHz  data   src=23:23:23:23:23:23 seq=15  len=  74  snr= 18.4 dB  cfo=    +2840 Hz  
+t= 102.82s  5890MHz  data   src=23:23:23:23:23:23 seq=16  len=  74  snr= 18.4 dB  cfo=    +2324 Hz  
+t= 103.13s  5890MHz  data   src=23:23:23:23:23:23 seq=17  len=  74  snr= 17.2 dB  cfo=    +2098 Hz  
+t= 103.42s  5890MHz  data   src=23:23:23:23:23:23 seq=18  len=  74  snr= 15.1 dB  cfo=    +2487 Hz  
+t= 103.73s  5890MHz  data   src=23:23:23:23:23:23 seq=19  len=  74  snr= 16.6 dB  cfo=    +2885 Hz  
+t= 104.03s  5890MHz  data   src=23:23:23:23:23:23 seq=20  len=  74  snr= 17.2 dB  cfo=    +1968 Hz  
+t= 104.33s  5890MHz  data   src=23:23:23:23:23:23 seq=21  len=  74  snr= 17.0 dB  cfo=    +3574 Hz  
+t= 104.62s  5890MHz  data   src=23:23:23:23:23:23 seq=22  len=  74  snr= 16.6 dB  cfo=    +2343 Hz  
+[status t= 100.2s] detected=955 SIGNAL-ok=36 CRC-ok=23 wifi_tx-frames=8 | last 10s: strongest burst +17.6 dB over floor -71.3 dBFS
+t= 104.93s  5890MHz  data   src=23:23:23:23:23:23 seq=23  len=  74  snr= 16.8 dB  cfo=    +2714 Hz  
+t= 105.23s  5890MHz  data   src=23:23:23:23:23:23 seq=24  len=  74  snr= 18.2 dB  cfo=    +1546 Hz  
+t= 105.53s  5890MHz  data   src=23:23:23:23:23:23 seq=25  len=  74  snr= 17.8 dB  cfo=    +2882 Hz  
+t= 105.83s  5890MHz  data   src=23:23:23:23:23:23 seq=26  len=  74  snr= 17.5 dB  cfo=    +2090 Hz  
+t= 106.13s  5890MHz  data   src=23:23:23:23:23:23 seq=27  len=  74  snr= 19.1 dB  cfo=    +2819 Hz  
+t= 106.43s  5890MHz  data   src=23:23:23:23:23:23 seq=28  len=  74  snr= 16.7 dB  cfo=    +3010 Hz  
+t= 106.73s  5890MHz  data   src=23:23:23:23:23:23 seq=29  len=  74  snr= 18.1 dB  cfo=    +2731 Hz  
+t= 107.03s  5890MHz  data   src=23:23:23:23:23:23 seq=30  len=  74  snr= 16.3 dB  cfo=    +3016 Hz  
+t= 107.33s  5890MHz  data   src=23:23:23:23:23:23 seq=31  len=  74  snr= 18.0 dB  cfo=    +2066 Hz  
+t= 107.63s  5890MHz  data   src=23:23:23:23:23:23 seq=32  len=  74  snr= 17.1 dB  cfo=    +3260 Hz  
+t= 107.93s  5890MHz  data   src=23:23:23:23:23:23 seq=33  len=  74  snr= 16.4 dB  cfo=    +2362 Hz  
+t= 108.23s  5890MHz  data   src=23:23:23:23:23:23 seq=34  len=  74  snr= 17.3 dB  cfo=    +3477 Hz  
+t= 108.53s  5890MHz  data   src=23:23:23:23:23:23 seq=35  len=  74  snr= 19.7 dB  cfo=    +3648 Hz  
+t= 108.83s  5890MHz  data   src=23:23:23:23:23:23 seq=36  len=  74  snr= 16.3 dB  cfo=    +1625 Hz  
+t= 109.13s  5890MHz  data   src=23:23:23:23:23:23 seq=37  len=  74  snr= 15.6 dB  cfo=    +3490 Hz  
+t= 109.43s  5890MHz  data   src=23:23:23:23:23:23 seq=38  len=  74  snr= 17.6 dB  cfo=    +3686 Hz  
+t= 109.74s  5890MHz  data   src=23:23:23:23:23:23 seq=39  len=  74  snr= 18.0 dB  cfo=    +2175 Hz  
+t= 110.03s  5890MHz  data   src=23:23:23:23:23:23 seq=40  len=  74  snr= 15.9 dB  cfo=    +1331 Hz  
+t= 110.36s  5890MHz  data   src=23:23:23:23:23:23 seq=41  len=  74  snr= 17.2 dB  cfo=    +1816 Hz  
+t= 110.64s  5890MHz  data   src=23:23:23:23:23:23 seq=42  len=  74  snr= 19.1 dB  cfo=    +3279 Hz  
+t= 111.24s  5890MHz  data   src=23:23:23:23:23:23 seq=44  len=  74  snr= 17.4 dB  cfo=    +2571 Hz  
+t= 111.54s  5890MHz  data   src=23:23:23:23:23:23 seq=45  len=  74  snr= 18.3 dB  cfo=    +3252 Hz  
+t= 111.84s  5890MHz  data   src=23:23:23:23:23:23 seq=46  len=  74  snr= 19.8 dB  cfo=    +3035 Hz  
+t= 112.14s  5890MHz  data   src=23:23:23:23:23:23 seq=47  len=  74  snr= 17.6 dB  cfo=    +3393 Hz  
+t= 112.44s  5890MHz  data   src=23:23:23:23:23:23 seq=48  len=  74  snr= 18.8 dB  cfo=    +2516 Hz  
+t= 112.74s  5890MHz  data   src=23:23:23:23:23:23 seq=49  len=  74  snr= 16.4 dB  cfo=    +3399 Hz  
+t= 113.04s  5890MHz  data   src=23:23:23:23:23:23 seq=50  len=  74  snr= 15.3 dB  cfo=    +2155 Hz  
+[status t= 110.3s] detected=985 SIGNAL-ok=65 CRC-ok=50 wifi_tx-frames=41 | last 10s: strongest burst +17.7 dB over floor -71.3 dBFS
+t= 113.34s  5890MHz  data   src=23:23:23:23:23:23 seq=51  len=  74  snr= 17.2 dB  cfo=    +2818 Hz  
+t= 113.64s  5890MHz  data   src=23:23:23:23:23:23 seq=52  len=  74  snr= 17.8 dB  cfo=    +2983 Hz  
+t= 113.94s  5890MHz  data   src=23:23:23:23:23:23 seq=53  len=  74  snr= 17.4 dB  cfo=    +2116 Hz  
+t= 114.24s  5890MHz  data   src=23:23:23:23:23:23 seq=54  len=  74  snr= 17.1 dB  cfo=    +2521 Hz  
+t= 114.54s  5890MHz  data   src=23:23:23:23:23:23 seq=55  len=  74  snr= 18.9 dB  cfo=    +2714 Hz  
+t= 114.84s  5890MHz  data   src=23:23:23:23:23:23 seq=56  len=  74  snr= 18.2 dB  cfo=    +2296 Hz  
+t= 115.14s  5890MHz  data   src=23:23:23:23:23:23 seq=57  len=  74  snr= 18.6 dB  cfo=    +2602 Hz  
+t= 115.44s  5890MHz  data   src=23:23:23:23:23:23 seq=58  len=  74  snr= 17.3 dB  cfo=    +2781 Hz  
+t= 116.34s  5890MHz  data   src=23:23:23:23:23:23 seq=61  len=  74  snr= 20.3 dB  cfo=    +2632 Hz  
+t= 116.64s  5890MHz  data   src=23:23:23:23:23:23 seq=62  len=  74  snr= 18.8 dB  cfo=    +2852 Hz  
+t= 116.94s  5890MHz  data   src=23:23:23:23:23:23 seq=63  len=  74  snr= 19.3 dB  cfo=    +3013 Hz  
+t= 117.24s  5890MHz  data   src=23:23:23:23:23:23 seq=64  len=  74  snr= 18.5 dB  cfo=    +2714 Hz  
+t= 117.54s  5890MHz  data   src=23:23:23:23:23:23 seq=65  len=  74  snr= 17.9 dB  cfo=    +2187 Hz  
+t= 117.84s  5890MHz  data   src=23:23:23:23:23:23 seq=66  len=  74  snr= 18.0 dB  cfo=    +2494 Hz  
+t= 118.14s  5890MHz  data   src=23:23:23:23:23:23 seq=67  len=  74  snr= 15.9 dB  cfo=    +3237 Hz  
+t= 118.44s  5890MHz  data   src=23:23:23:23:23:23 seq=68  len=  74  snr= 17.7 dB  cfo=    +2829 Hz  
+t= 119.05s  5890MHz  data   src=23:23:23:23:23:23 seq=70  len=  74  snr= 18.1 dB  cfo=    +2401 Hz  
+t= 119.35s  5890MHz  data   src=23:23:23:23:23:23 seq=71  len=  74  snr= 17.9 dB  cfo=    +2863 Hz  
+t= 119.64s  5890MHz  data   src=23:23:23:23:23:23 seq=72  len=  74  snr= 18.4 dB  cfo=    +2713 Hz  
+t= 120.25s  5890MHz  data   src=23:23:23:23:23:23 seq=74  len=  74  snr= 18.8 dB  cfo=    +3001 Hz  
+t= 120.55s  5890MHz  data   src=23:23:23:23:23:23 seq=75  len=  74  snr= 20.1 dB  cfo=    +2401 Hz  
+t= 120.85s  5890MHz  data   src=23:23:23:23:23:23 seq=76  len=  74  snr= 18.6 dB  cfo=    +2766 Hz  
+t= 121.15s  5890MHz  data   src=23:23:23:23:23:23 seq=77  len=  74  snr= 16.2 dB  cfo=    +3408 Hz  
+t= 121.45s  5890MHz  data   src=23:23:23:23:23:23 seq=78  len=  74  snr= 17.5 dB  cfo=    +3963 Hz  
+t= 121.75s  5890MHz  data   src=23:23:23:23:23:23 seq=79  len=  74  snr= 15.9 dB  cfo=    +4598 Hz  
+t= 122.05s  5890MHz  data   src=23:23:23:23:23:23 seq=80  len=  74  snr= 15.4 dB  cfo=    +2618 Hz  
+t= 122.35s  5890MHz  data   src=23:23:23:23:23:23 seq=81  len=  74  snr= 15.5 dB  cfo=    +2931 Hz  
+t= 122.65s  5890MHz  data   src=23:23:23:23:23:23 seq=82  len=  74  snr= 17.2 dB  cfo=    +3300 Hz  
+t= 122.95s  5890MHz  data   src=23:23:23:23:23:23 seq=83  len=  74  snr= 14.2 dB  cfo=    +2786 Hz  
+t= 123.25s  5890MHz  data   src=23:23:23:23:23:23 seq=84  len=  74  snr= 15.1 dB  cfo=    +1224 Hz  
+[status t= 120.3s] detected=1025 SIGNAL-ok=99 CRC-ok=80 wifi_tx-frames=70 | last 10s: strongest burst +18.6 dB over floor -71.3 dBFS
+t= 123.55s  5890MHz  data   src=23:23:23:23:23:23 seq=85  len=  74  snr= 16.1 dB  cfo=    +3612 Hz  
+t= 123.85s  5890MHz  data   src=23:23:23:23:23:23 seq=86  len=  74  snr= 15.7 dB  cfo=    +3164 Hz  
+t= 124.15s  5890MHz  data   src=23:23:23:23:23:23 seq=87  len=  74  snr= 17.9 dB  cfo=    +1340 Hz  
+t= 124.45s  5890MHz  data   src=23:23:23:23:23:23 seq=88  len=  74  snr= 17.0 dB  cfo=    +2688 Hz  
+t= 124.75s  5890MHz  data   src=23:23:23:23:23:23 seq=89  len=  74  snr= 19.6 dB  cfo=    +3999 Hz  
+t= 125.05s  5890MHz  data   src=23:23:23:23:23:23 seq=90  len=  74  snr= 17.8 dB  cfo=    +2892 Hz  
+t= 125.35s  5890MHz  data   src=23:23:23:23:23:23 seq=91  len=  74  snr= 18.8 dB  cfo=    +2247 Hz  
+t= 125.65s  5890MHz  data   src=23:23:23:23:23:23 seq=92  len=  74  snr= 18.3 dB  cfo=    +2661 Hz  
+t= 125.95s  5890MHz  data   src=23:23:23:23:23:23 seq=93  len=  74  snr= 18.0 dB  cfo=    +2767 Hz  
+t= 126.26s  5890MHz  data   src=23:23:23:23:23:23 seq=94  len=  74  snr= 18.2 dB  cfo=    +3787 Hz  
+t= 126.56s  5890MHz  data   src=23:23:23:23:23:23 seq=95  len=  74  snr= 17.3 dB  cfo=    +2947 Hz  
+t= 126.85s  5890MHz  data   src=23:23:23:23:23:23 seq=96  len=  74  snr= 18.1 dB  cfo=    +2357 Hz  
+t= 127.16s  5890MHz  data   src=23:23:23:23:23:23 seq=97  len=  74  snr= 18.2 dB  cfo=    +3321 Hz  
+t= 127.46s  5890MHz  data   src=23:23:23:23:23:23 seq=98  len=  74  snr= 18.1 dB  cfo=    +2321 Hz  
+t= 127.76s  5890MHz  data   src=23:23:23:23:23:23 seq=99  len=  74  snr= 15.7 dB  cfo=    +2765 Hz  
+t= 128.06s  5890MHz  data   src=23:23:23:23:23:23 seq=100  len=  74  snr= 13.6 dB  cfo=    +2358 Hz  
+t= 128.36s  5890MHz  data   src=23:23:23:23:23:23 seq=101  len=  74  snr= 15.1 dB  cfo=    +2664 Hz  
+t= 128.66s  5890MHz  data   src=23:23:23:23:23:23 seq=102  len=  74  snr= 15.0 dB  cfo=    +3459 Hz  
+t= 128.96s  5890MHz  data   src=23:23:23:23:23:23 seq=103  len=  74  snr= 16.1 dB  cfo=    +4136 Hz  
+t= 129.26s  5890MHz  data   src=23:23:23:23:23:23 seq=104  len=  74  snr= 17.7 dB  cfo=    +2487 Hz  
+t= 129.86s  5890MHz  data   src=23:23:23:23:23:23 seq=106  len=  74  snr= 16.1 dB  cfo=    +1882 Hz  
+t= 130.16s  5890MHz  data   src=23:23:23:23:23:23 seq=107  len=  74  snr= 17.7 dB  cfo=    +2469 Hz  
+t= 130.46s  5890MHz  data   src=23:23:23:23:23:23 seq=108  len=  74  snr= 17.5 dB  cfo=    +3123 Hz  
+t= 130.76s  5890MHz  data   src=23:23:23:23:23:23 seq=109  len=  74  snr= 17.5 dB  cfo=    +1648 Hz  
+t= 131.06s  5890MHz  data   src=23:23:23:23:23:23 seq=110  len=  74  snr= 17.9 dB  cfo=    +3618 Hz  
+t= 131.37s  5890MHz  data   src=23:23:23:23:23:23 seq=111  len=  74  snr= 16.2 dB  cfo=    +2843 Hz  
+t= 131.66s  5890MHz  data   src=23:23:23:23:23:23 seq=112  len=  74  snr= 18.4 dB  cfo=    +2994 Hz  
+t= 131.96s  5890MHz  data   src=23:23:23:23:23:23 seq=113  len=  74  snr= 18.6 dB  cfo=    +2561 Hz  
+t= 132.26s  5890MHz  data   src=23:23:23:23:23:23 seq=114  len=  74  snr= 18.3 dB  cfo=    +1659 Hz  
+t= 132.57s  5890MHz  data   src=23:23:23:23:23:23 seq=115  len=  74  snr= 17.4 dB  cfo=    +3728 Hz  
+t= 132.87s  5890MHz  data   src=23:23:23:23:23:23 seq=116  len=  74  snr= 18.0 dB  cfo=    +2073 Hz  
+t= 133.17s  5890MHz  data   src=23:23:23:23:23:23 seq=117  len=  74  snr= 16.1 dB  cfo=    +3444 Hz  
+[status t= 130.3s] detected=1065 SIGNAL-ok=134 CRC-ok=112 wifi_tx-frames=102 | last 10s: strongest burst +18.2 dB over floor -71.4 dBFS
+t= 133.47s  5890MHz  data   src=23:23:23:23:23:23 seq=118  len=  74  snr= 16.5 dB  cfo=    +2973 Hz  
+t= 133.77s  5890MHz  data   src=23:23:23:23:23:23 seq=119  len=  74  snr= 15.7 dB  cfo=    +3137 Hz  
+t= 134.37s  5890MHz  data   src=23:23:23:23:23:23 seq=121  len=  74  snr= 16.1 dB  cfo=    +2214 Hz  
+t= 134.67s  5890MHz  data   src=23:23:23:23:23:23 seq=122  len=  74  snr= 17.0 dB  cfo=    +3352 Hz  
+t= 134.97s  5890MHz  data   src=23:23:23:23:23:23 seq=123  len=  74  snr= 16.6 dB  cfo=    +2596 Hz  
+t= 135.27s  5890MHz  data   src=23:23:23:23:23:23 seq=124  len=  74  snr= 17.8 dB  cfo=    +3302 Hz  
+t= 135.57s  5890MHz  data   src=23:23:23:23:23:23 seq=125  len=  74  snr= 17.0 dB  cfo=    +2328 Hz  
+t= 135.87s  5890MHz  data   src=23:23:23:23:23:23 seq=126  len=  74  snr= 16.8 dB  cfo=    +2912 Hz  
+t= 136.17s  5890MHz  data   src=23:23:23:23:23:23 seq=127  len=  74  snr= 16.7 dB  cfo=    +2650 Hz  
+t= 136.47s  5890MHz  data   src=23:23:23:23:23:23 seq=128  len=  74  snr= 16.4 dB  cfo=    +2930 Hz  
+t= 136.77s  5890MHz  data   src=23:23:23:23:23:23 seq=129  len=  74  snr= 18.6 dB  cfo=    +3204 Hz  
+t= 137.07s  5890MHz  data   src=23:23:23:23:23:23 seq=130  len=  74  snr= 16.6 dB  cfo=    +3207 Hz  
+t= 137.39s  5890MHz  data   src=23:23:23:23:23:23 seq=131  len=  74  snr= 16.8 dB  cfo=    +2648 Hz  
+t= 137.67s  5890MHz  data   src=23:23:23:23:23:23 seq=132  len=  74  snr= 16.5 dB  cfo=    +2350 Hz  
+t= 137.97s  5890MHz  data   src=23:23:23:23:23:23 seq=133  len=  74  snr= 17.0 dB  cfo=    +2874 Hz  
+t= 138.27s  5890MHz  data   src=23:23:23:23:23:23 seq=134  len=  74  snr= 16.4 dB  cfo=    +3255 Hz  
+t= 138.58s  5890MHz  data   src=23:23:23:23:23:23 seq=135  len=  74  snr= 17.0 dB  cfo=    +1730 Hz  
+t= 138.88s  5890MHz  data   src=23:23:23:23:23:23 seq=136  len=  74  snr= 15.7 dB  cfo=    +2333 Hz  
+t= 139.18s  5890MHz  data   src=23:23:23:23:23:23 seq=137  len=  74  snr= 16.6 dB  cfo=    +3100 Hz  
+t= 139.48s  5890MHz  data   src=23:23:23:23:23:23 seq=138  len=  74  snr= 16.4 dB  cfo=    +2436 Hz  
+t= 139.78s  5890MHz  data   src=23:23:23:23:23:23 seq=139  len=  74  snr= 16.5 dB  cfo=    +3165 Hz  
+t= 140.08s  5890MHz  data   src=23:23:23:23:23:23 seq=140  len=  74  snr= 15.5 dB  cfo=    +2578 Hz  
+t= 140.44s  5890MHz  data   src=23:23:23:23:23:23 seq=141  len=  74  snr= 14.7 dB  cfo=    +4095 Hz  
+t= 140.68s  5890MHz  data   src=23:23:23:23:23:23 seq=142  len=  74  snr= 14.8 dB  cfo=    +3289 Hz  
+t= 140.98s  5890MHz  data   src=23:23:23:23:23:23 seq=143  len=  74  snr= 15.2 dB  cfo=    +3416 Hz  
+t= 141.28s  5890MHz  data   src=23:23:23:23:23:23 seq=144  len=  74  snr= 14.5 dB  cfo=    +2810 Hz  
+t= 141.58s  5890MHz  data   src=23:23:23:23:23:23 seq=145  len=  74  snr= 16.0 dB  cfo=    +3053 Hz  
+t= 141.88s  5890MHz  data   src=23:23:23:23:23:23 seq=146  len=  74  snr= 17.2 dB  cfo=    +2174 Hz  
+t= 142.18s  5890MHz  data   src=23:23:23:23:23:23 seq=147  len=  74  snr= 15.6 dB  cfo=    +1840 Hz  
+t= 142.48s  5890MHz  data   src=23:23:23:23:23:23 seq=148  len=  74  snr= 17.3 dB  cfo=    +2496 Hz  
+t= 142.78s  5890MHz  data   src=23:23:23:23:23:23 seq=149  len=  74  snr= 17.3 dB  cfo=    +3045 Hz  
+t= 143.08s  5890MHz  data   src=23:23:23:23:23:23 seq=150  len=  74  snr= 15.0 dB  cfo=    +3131 Hz  
+t= 143.38s  5890MHz  data   src=23:23:23:23:23:23 seq=151  len=  74  snr= 16.5 dB  cfo=    +2389 Hz  
+[status t= 140.3s] detected=1108 SIGNAL-ok=171 CRC-ok=145 wifi_tx-frames=134 | last 10s: strongest burst +16.9 dB over floor -71.4 dBFS
+
+===== summary (143.4 s, ant TX/RX, gain 0.8) =====
+5890.0 MHz: detected=1108  long-sync=275  SIGNAL-ok=171  CRC-ok=145
+    energy: floor -71.3 dBFS, noise sigma 0.19 dB, bursts more than 1.5 dB above floor: 260
+      t=   3.46s  +  1.5 dB over floor (~SNR  -3.8 dB)
+      t=   3.77s  +  1.6 dB over floor (~SNR  -3.6 dB)
+      t=   4.38s  +  1.6 dB over floor (~SNR  -3.6 dB)
+      t=   5.30s  +  1.6 dB over floor (~SNR  -3.5 dB)
+      t=   7.13s  +  7.4 dB over floor (~SNR   6.6 dB)
+      t=   7.18s  +  7.7 dB over floor (~SNR   6.9 dB)
+      t=  27.19s  +  5.9 dB over floor (~SNR   4.6 dB)
+      t=  27.25s  +  5.2 dB over floor (~SNR   3.7 dB)
+      t=  28.14s  +  1.6 dB over floor (~SNR  -3.4 dB)
+      t=  28.86s  +  1.5 dB over floor (~SNR  -3.8 dB)
+      t=  29.26s  +  1.5 dB over floor (~SNR  -3.7 dB)
+      t=  30.90s  +  1.7 dB over floor (~SNR  -3.2 dB)
+      spacing ms: median 300  (wifi_tx sends every 300 ms)
+src 23:23:23:23:23:23:  145 frames {'data': 145}  snr min/med/max 13.6/17.2/20.3 dB    <-- wifi_tx
+wifi_tx frames: 145 received, seq 0..151 (7 missing in between, 95% delivered), cfo median +2818 Hz

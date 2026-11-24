@@ -1,0 +1,7 @@
+QSocketNotifier: Can only be used with threads started with QThread
+[INFO] [UHD] linux; GNU C++ version 13.2.0; Boost_108300; UHD_4.6.0.0+ds1-5.1ubuntu0.24.04.1
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+pagesize :debug: Setting pagesize to 4096 B
+top_block_impl :debug: Using default scheduler "TPB"

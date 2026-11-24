@@ -1,0 +1,8 @@
+frames received: 132
+chunk size 512 bytes, file type png, size 67476 bytes, copies seen 132/132 chunks (TX header)
+bytes received: 100.00%  (about 0 chunks missing)
+bytes identical to original: 100.00%  -> FILE IS 100% IDENTICAL
+image opens: yes, 224x224
+pixels exactly correct: 100.00%   PSNR: inf dB
+saved: /home/ahmed/wifi_examples/image_rx/run_20261117_142048/received.png
+SNR median 56.1 dB (min 53.9, max 57.6)
