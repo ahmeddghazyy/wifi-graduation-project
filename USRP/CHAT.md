@@ -857,3 +857,192 @@ cd "/home/ahmed/Graduation Project 2/wifi_usrp_chat" && xdg-open README.md
 فيه 3 شاتات مشروع متسيفين، فمحتاج أتأكد قبل ما أرفع حاجة public:
 
 الشات اسمه FPGA، فهدوّر عليه بالاسم في كل الشاتات المتسيفة، حتى اللي اتفتحت من فولدرات تانية.
+
+الريبو اتحدّث على اللاب، **بس لسه مارفعتوش على GitHub**: اللاب مش متسجل دخول على GitHub، والتسجيل لازم يتعمل منك انت.
+
+**اللي اتعمل في `/home/ahmed/Graduation Project 2/wifi_usrp_chat`:**
+
+| الفولدر | فيه إيه |
+|---|---|
+| `USRP/` | `CHAT.md` فيه الشات اللي إحنا فيه ده (44 رسالة، من 18 نوفمبر لحد النهارده)، و`openwifi_work/` فيه الـ scripts والـ flowgraphs والـ testbenches والنتايج الصغيرة |
+| `FPGA/` | `CHAT.md` فيه شات FPGA كامل (142 رسالة، من 23 نوفمبر لحد النهارده)، و`wifi_examples/` بآخر نسخة (`grc_arq` و`grc_secure` وغيرهم) |
+| `tools/sync.sh` | أمر واحد بيعمل export للشاتين من جديد، وينسخ آخر نسخة من الملفات، ويعمل commit ويرفع |
+
+- **الحجم:** حوالي 20 MB في commit جديد. الـ commit القديم لسه موجود في الـ history.
+- **اللي مش هيترفع:**
+  - الـ keyblob بتاع التشفير، وأي keys أو licenses.
+  - نسخ الـ IP cores بتاعة openwifi (514 MB).
+  - نتايج الـ simulation الكبيرة (808 MB).
+- **اللي اتخبّى في الشاتين:** الإيميلات، والـ MAC بتاع اللاب، وأسامي شبكات الجامعة، واسم حساب يوسف.
+  - **ده مااتعملش في ملفات الكود:** `uart_link.py` و`TX_PROMPT*.md` لسه فيهم مسارات زي `/home/[TX laptop user]/...`، لأن تغييرها هيبوّظ الكود. لو مش عايز ده يبقى public قولّي.
+  - كمان `uart_link.py` فيه الباسورد الافتراضي بتاع البورد (`xilinx`)، وده الباسورد المعروف بتاع PYNQ.
+
+**المطلوب منك (مرة واحدة):** افتح terminal جديد (Ctrl+Alt+T) وشغّل:
+```bash
+sudo apt install -y gh && gh auth login --hostname github.com --git-protocol https --web
+```
+- هيطلب باسورد اللاب علشان يسطّب `gh`.
+- بعدها هيطلعلك كود من 8 حروف، ويفتح الـ browser. سجّل دخول على GitHub وحط الكود.
+- لما يكتب `Logged in as ...` ابعتلي **"خلصت"**.
+
+بعدها هعمل ريبو **public** اسمه `wifi-graduation-project` (لو عايز اسم تاني قولّي)، وأرفع الاتنين وأبعتلك اللينك.
+
+**عن "يفضلوا متحدّثين دايمًا":** دلوقتي التحديث بالأمر ده:
+```bash
+"/home/ahmed/Graduation Project 2/wifi_usrp_chat/tools/sync.sh"
+```
+بعد الرفع أقدر أخليه يشتغل لوحده، مثلًا كل ساعة، أو كل ما Claude يخلص رد. قولّي تحب أنهي.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-08 12:42 UTC
+
+*[صورة مرفقة، مش مرفوعة هنا]*
+
+دا الي وصلتله بس موصلنيش اي كود
+
+---
+
+## 🤖 Claude  ·  2026-12-08 12:43 UTC
+
+كده تمام: الـ `gh` اتسطب، والتسجيل شغال ومستنيك.
+
+**الكود مش هييجي على الإيميل ولا الموبايل.** هو مكتوب في شباك الـ **terminal** اللي كتبت فيه الأمر:
+
+1. ارجع لشباك الـ terminal (أيقونته في الشريط اللي على الشمال).
+2. هتلاقي سطر شبه ده:
+   ```
+   ! First copy your one-time code: ABCD-1234
+   ```
+3. اكتب الـ 8 حروف دول في الخانات اللي في صفحة GitHub ودوس **Continue**، وبعدها **Authorize**.
+4. ارجع للـ terminal: لو مكتوب `Logged in as ahmeddghazyy` ابعتلي **"خلصت"**.
+
+لو مش لاقي السطر ده في الـ terminal، أو فيه سطر بيقول `Press Enter to open github.com in your browser...`، دوس **Enter** في الـ terminal الأول وبعدين بص على الكود.
+
+و**ماتبعتليش الكود نفسه** في الشات: هو بيسمح لأي حد معاه إنه يدخل على حسابك.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-08 12:43 UTC
+
+```text
+ahmed@ahmed-ROG-Zephyrus-G15-GA503RM-GA503RM:~$ sudo apt install -y gh && gh auth login --hostname github.com --git-protocol https --web
+[sudo] password for ahmed: 
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  acpi-support acpid aisleriot apturl apturl-common branding-ubuntu cheese
+  cheese-common dh-elpa-helper endeavour endeavour-common fonts-kacst
+  fonts-kacst-one fonts-khmeros-core fonts-lao fonts-liberation2
+  fonts-lklug-sinhala fonts-sil-abyssinica fonts-sil-padauk fonts-thai-tlwg
+  fonts-tibetan-machine fonts-tlwg-garuda fonts-tlwg-garuda-ttf
+  fonts-tlwg-kinnari fonts-tlwg-kinnari-ttf fonts-tlwg-laksaman
+  fonts-tlwg-laksaman-ttf fonts-tlwg-loma fonts-tlwg-loma-ttf fonts-tlwg-mono
+  fonts-tlwg-mono-ttf fonts-tlwg-norasi fonts-tlwg-norasi-ttf
+  fonts-tlwg-purisa fonts-tlwg-purisa-ttf fonts-tlwg-sawasdee
+  fonts-tlwg-sawasdee-ttf fonts-tlwg-typewriter fonts-tlwg-typewriter-ttf
+  fonts-tlwg-typist fonts-tlwg-typist-ttf fonts-tlwg-typo fonts-tlwg-typo-ttf
+  fonts-tlwg-umpush fonts-tlwg-umpush-ttf fonts-tlwg-waree
+  fonts-tlwg-waree-ttf freeglut3 gcc-12-base gedit gedit-common genisoimage
+  gir1.2-amtk-5 gir1.2-gck-1 gir1.2-gcr-3 gir1.2-goa-1.0 gir1.2-gtksource-300
+  gir1.2-gtksource-4 gir1.2-gweather-3.0 gir1.2-javascriptcoregtk-4.0
+  gir1.2-json-1.0 gir1.2-nma-1.0 gir1.2-snapd-1 gir1.2-soup-2.4 gir1.2-tepl-6
+  gir1.2-webkit2-4.0 gnome-bluetooth gnome-bluetooth-common gnome-mahjongg
+  gnome-mines gnome-sudoku gnome-todo gnome-video-effects
+  gstreamer1.0-clutter-3.0 guile-2.2-libs guile-3.0-libs irqbalance
+  libabsl20210324 libappstream4 libatk1.0-data libatkmm-1.6-1v5
+  libblockdev-crypto2 libblockdev-fs2 libblockdev-loop2 libblockdev-part-err2
+  libblockdev-part2 libblockdev-swap2 libblockdev-utils2 libblockdev2
+  libboost-atomic1.74.0 libboost-chrono1.74.0t64 libboost-container1.74.0
+  libboost-context1.74.0 libboost-coroutine1.74.0 libboost-date-time1.74.0
+  libboost-fiber1.74.0 libboost-filesystem1.74.0 libboost-graph-parallel1.74.0
+  libboost-graph1.74.0 libboost-iostreams1.74.0 libboost-locale1.74.0
+  libboost-log1.74.0 libboost-math1.74.0 libboost-mpi1.74.0
+  libboost-nowide1.74.0 libboost-numpy1.74.0 libboost-program-options1.74.0
+  libboost-python1.74.0 libboost-random1.74.0 libboost-regex1.74.0
+  libboost-serialization1.74.0 libboost-stacktrace1.74.0 libboost-system1.74.0
+  libboost-test1.74.0 libboost-thread1.74.0 libboost-timer1.74.0
+  libboost-type-erasure1.74.0 libboost-wave1.74.0 libbpf0 libcairomm-1.0-1v5
+  libcamel-1.2-63 libcbor0.8 libcheese-gtk25 libcheese8 libclutter-1.0-0
+  libclutter-1.0-common libclutter-gst-3.0-0 libclutter-gtk-1.0-0
+  libcodec2-1.0 libcogl-common libcogl-pango20 libcogl-path20 libcogl20
+  libcolamd2 libcolord-gtk1t64 libcupsfilters1 libdazzle-1.0-0
+  libdazzle-common libdmapsharing-3.0-2 libdns-export1110 libebackend-1.2-10
+  libebook-1.2-20 libebook-contacts-1.2-3 libecal-2.0-1 libedata-book-1.2-26
+  libedata-cal-2.0-1 libedataserver-1.2-26 libedataserverui-1.2-3 libflac8
+  libfmt8 libfontembed1 libfreerdp-client2-2t64 libfreerdp-server2-2t64
+  libfreerdp2-2t64 libfwupd2 libgc1 libgcab-1.0-0 libgedit-amtk-5-0
+  libgedit-amtk-5-common libgedit-gtksourceview-300-0
+  libgedit-gtksourceview-300-common libgeocode-glib0 libgl1-amber-dri
+  libglapi-amber libglibmm-2.4-1t64 libgnome-bluetooth13t64
+  libgnome-games-support-1-3 libgnome-games-support-common libgnome-todo
+  libgnuradio-pmt3.10.1 libgoa-backend-1.0-1 libgssdp-1.2-0 libgtkmm-3.0-1t64
+  libgtksourceview-4-0 libgtksourceview-4-common libgupnp-1.2-1
+  libgweather-3-16 libgweather-common libicu70 libisc-export1105
+  libjavascriptcoregtk-4.0-18 libldap-2.5-0 liblimesuite20.10-1 libllvm15t64
+  liblua5.3-0 libmessaging-menu0 libmirisdr0 libmozjs-91-0 libmpdec3
+  libnautilus-extension1a libnetplan0 libnfs13 libnsl-dev libnsl2
+  libopenblas-dev libopenblas-pthread-dev libopenblas0 liborcus-0.17-0
+  liborcus-parser-0.17-0 libpangomm-1.4-1v5 libparted-fs-resize0t64 libpcre3
+  libperl5.34 libplist3 libpoppler118 libprotobuf23 libpython3-all-dev
+  libpython3.10 libpython3.10-dev libpython3.10-minimal libpython3.10-stdlib
+  libqpdf28 libqqwing2v5 libraw20 libreoffice-pdfimport librest-0.7-0
+  librte-eal22 librte-ethdev22 librte-hash22 librte-kvargs22 librte-mbuf22
+  librte-mempool22 librte-meter22 librte-net22 librte-rcu22 librte-ring22
+  librte-telemetry22 librtlsdr0 librygel-core-2.6-2 librygel-db-2.6-2
+  librygel-renderer-2.6-2 librygel-server-2.6-2 libsigc++-2.0-0v5 libsigsegv2
+  libsmbios-c2 libsnapd-glib1 libsoup-gnome-2.4-1 libsuitesparseconfig5
+  libtepl-6-4 libtepl-common libthrift-0.16.0 libtiff5 libtirpc-dev
+  libuhd4.1.0 libunistring2 libvncserver1 libvolk2.5 libvpx7
+  libwebkit2gtk-4.0-37 libwinpr2-2t64 libwoff1 libxsimd-dev nautilus-share
+  perl-modules-5.34 python3-all-dev python3-beniget python3-future
+  python3-gast python3-lib2to3 python3-lockfile python3-macaroonbakery
+  python3-netifaces python3-ply python3-protobuf python3-pyatspi
+  python3-pymacaroons python3-pythran python3-rfc3339 python3.10
+  python3.10-dev python3.10-minimal ubuntu-advantage-tools xtl-dev
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  gh
+0 upgraded, 1 newly installed, 0 to remove and 222 not upgraded.
+Need to get 8,836 kB of archives.
+After this operation, 45.4 MB of additional disk space will be used.
+Get:1 http://eg.archive.ubuntu.com/ubuntu noble-updates/universe amd64 gh amd64 2.45.0-1ubuntu0.3 [8,836 kB]
+Fetched 8,836 kB in 1min 14s (119 kB/s)                                        
+Selecting previously unselected package gh.
+(Reading database… 324889 files and directories currently installed.)
+Preparing to unpack …/gh_2.45.0-1ubuntu0.3_amd64.deb…
+Unpacking gh (2.45.0-1ubuntu0.3)…
+Setting up gh (2.45.0-1ubuntu0.3)…
+Processing triggers for man-db (2.12.0-4build2)…
+? Authenticate Git with your GitHub credentials? Yes
+
+! First copy your one-time code: [login code removed]
+Press Enter to open github.com in your browser... 
+Opening in existing browser session.
+[1:1:0100/000000.153827:ERROR:content/zygote/zygote_main_linux.cc:197] Failed sending zygote boot message: Broken pipe (32)
+[97940:97940:0100/000000.153872:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+```
+
+---
+
+## 🤖 Claude  ·  2026-12-08 12:44 UTC
+
+الكود ظهر في الـ terminal: **`[login code removed]`**، والتسجيل لسه مستنيه.
+
+1. ارجع لصفحة GitHub اللي بعتها في الصورة (Authorize your device).
+2. اكتب **`[login code removed]`** في الـ 8 خانات ودوس **Continue**.
+3. في الصفحة اللي بعدها دوس **Authorize github**.
+4. ارجع للـ terminal: المفروض يظهر `Logged in as ahmeddghazyy`. ساعتها ابعتلي **"خلصت"**.
+
+السطور اللي فيها `ERROR ... zygote ... Broken pipe` دي من الـ browser وهو بيفتح، وملهاش أي تأثير، فتجاهلها.
+
+الكود ده بيخلص بعد حوالي 15 دقيقة، فلو اتأخرت هتحتاج تعيد الأمر علشان ياخد كود جديد.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-08 12:44 UTC
+
+*[صورة مرفقة، مش مرفوعة هنا]*
+
+

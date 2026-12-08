@@ -15,7 +15,10 @@ REDACT = [(re.compile(r"[A-Za-z0-9._%+-]+@(?!localhost)[A-Za-z0-9.-]+\.[A-Za-z]{
           (re.compile(r"5811223f76c4|58:11:22:3f:76:c4", re.I), "[MAC removed]"),
           # the earlier export promised: no university network names; also no third person's account names
           (re.compile(r"EJUST[-\w]*", re.I), "[university network]"),
-          (re.compile(r"Eng\.? ?Youssef Shebl|youssef_shebl|Youssef-Tuf", re.I), "[TX laptop user]")]
+          (re.compile(r"Eng\.? ?Youssef Shebl|youssef_shebl|Youssef-Tuf", re.I), "[TX laptop user]"),
+          # GitHub login codes and tokens
+          (re.compile(r"\b(?=[A-Z0-9]{0,3}\d)(?=[A-Z0-9]{0,3}[A-Z])[A-Z0-9]{4}[- ](?=[A-Z0-9]{0,3}\d)[A-Z0-9]{4}\b"), "[login code removed]"),
+          (re.compile(r"\bgh[opsur]_[A-Za-z0-9]{20,}|github_pat_\w{20,}"), "[token removed]")]
 DROP_TAGS = ("system-reminder", "ide_selection", "ide_opened_file", "local-command-caveat", "local-command-stdout",
              "command-name", "command-message", "command-args", "user-prompt-submit-hook", "task-notification")
 
