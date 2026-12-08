@@ -1052,3 +1052,54 @@ Opening in existing browser session.
 ## 🤖 Claude  ·  2026-12-08 12:45 UTC
 
 الكود اتخبّى، ومكانش موجود في أي commit قديم. هعمل الريبو وأرفع دلوقتي:
+
+الريبو اترفع وبقى public:
+
+**https://github.com/ahmeddghazyy/wifi-graduation-project**
+
+| الفولدر | فيه إيه |
+|---|---|
+| [`USRP/`](https://github.com/ahmeddghazyy/wifi-graduation-project/tree/main/USRP) | `CHAT.md` فيه الشات ده، و`openwifi_work/` فيه الـ scripts والـ flowgraphs والـ testbenches |
+| [`FPGA/`](https://github.com/ahmeddghazyy/wifi-graduation-project/tree/main/FPGA) | `CHAT.md` فيه شات FPGA كامل لحد النهارده، و`wifi_examples/` بآخر نسخة |
+| `tools/` | أداة تصدير الشاتات، و`sync.sh` اللي بيحدّث الريبو |
+
+- **اتأكدت إنه اترفع:** الفولدرات والـ 3 commits ظاهرين على GitHub، وجربت `sync.sh` بعد الربط وهو رفع تحديث لوحده.
+- **اتخبّى قبل الرفع:** كود الدخول بتاع GitHub، والإيميلات، والـ MAC، وأسامي شبكات الجامعة، واسم حساب يوسف في الشاتين، والـ keyblob بتاع التشفير.
+- **لسه موجود في ملفات الكود:** المسارات اللي فيها `[TX laptop user]` في `uart_link.py` و`TX_PROMPT*.md`.
+
+**علشان يفضلوا متحدّثين:** دلوقتي التحديث بالأمر ده، وبيعمل export للشاتين وينسخ آخر ملفات ويرفع:
+```bash
+"/home/ahmed/Graduation Project 2/wifi_usrp_chat/tools/sync.sh"
+```
+تحب أخليه يشتغل لوحده؟ عندي اختيارين:
+- **كل ساعة** بـ cron، طول ما اللاب شغال.
+- **كل ما Claude يخلص رد** بـ hook، فيبقى متحدّث على طول.
+
+في الحالتين كل تحديث هيترفع public على طول، فقولّي أنهي واحد تحب.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-08 12:47 UTC
+
+"/home/ahmed/Graduation Project 2/wifi_usrp_chat/tools/sync.sh"
+احطه في نفس التيرمنال المفتوح ؟
+
+---
+
+## 🤖 Claude  ·  2026-12-08 12:47 UTC
+
+أيوه، تقدر تحطه في نفس الـ terminal المفتوح، مفيش مشكلة. الـ terminal اللي عملت فيه `gh auth login` خلص شغله ورجع فاضي.
+
+1. الصق السطر بالـ quotes زي ما هو، علشان اسم الفولدر فيه مسافة:
+   ```bash
+   "/home/ahmed/Graduation Project 2/wifi_usrp_chat/tools/sync.sh"
+   ```
+2. دوس Enter.
+
+**هتشوف حاجة من دول:**
+- `pushed: https://github.com/ahmeddghazyy/wifi-graduation-project`: يعني لقى حاجات جديدة ورفعها.
+- `nothing changed`: يعني مفيش جديد من آخر مرة، والريبو متحدّث أصلًا.
+
+بيخلص في ثواني، ومش محتاج `sudo` ولا باسورد.
+
+**إمتى تشغّله:** بعد أي شغل جديد، يعني رسايل في الشاتين أو تعديل في `wifi_examples` أو `openwifi_work`. ولو عايزه يشتغل لوحده من غير ما تفتكره، قولّي "كل ساعة" أو "بعد كل رد" وأنا أظبطهولك.
