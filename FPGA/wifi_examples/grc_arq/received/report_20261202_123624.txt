@@ -1,0 +1,24 @@
+TRANSFER  COMPLETE, MD5 MATCH  (block ACK)
+  image             42479 bytes = 339832 bits, md5 9b569ff805bb95fe7e55ca096a96d81e
+  time              1.097 s (first packet to last needed packet)
+RATES
+  PHY rate          6.00 Mbit/s  (QPSK 1/2 at 10 MS/s)
+  goodput           0.310 Mbit/s  (image bits / time)
+  received bits     0.321 Mbit/s  (all frames incl. headers and resends)
+  efficiency        5.2 % of the PHY rate, air busy 6 % of the time
+BIT ERRORS
+  BER after ARQ     0  (MD5 of the whole image matched (no reference file to compare bit by bit))
+  BER without ARQ   n/a  (first transmission only, n/a packets lost; measured)
+  channel BER       < 1e-12  (before the Viterbi decoder, estimated from the median equalizer SNR)
+PACKETS
+  packets           30, received frames 32 of 61 sent by the TX -> PER 47.5 %
+  ARQ               4 rounds, 17 packets sent again, 0 duplicates
+CHANNEL
+  SNR               min 16.0 / median 19.0 / max 20.8 dB (equalizer)
+  frequency offset  2792 Hz
+  carrier           5180.0 MHz, 10 MS/s
+BIT STREAM (first 256 bits of the image)
+  0111000010100010011100101100111101010110111010010000111001101111
+  1101110101010000111011011011110111010000101110011110001110110111
+  1011101001101101000101000110011001111010000110101010011100111110
+  1001000101010101111001011011100100010110100110000110101011111101

@@ -1,0 +1,16 @@
+/home/ahmed/openwifi_work/results/tx/tx_intf/dot11_tx.txt: 3024 samples, peak 0.688
+/home/ahmed/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100/dot11_tx.txt: 1008 samples, peak 0.588
+wrote /home/ahmed/openwifi_work/results/offline_chain_snr25/tx.cfile: 8032 samples (0.40 ms at 20 MS/s), peak 0.688
+wrote /home/ahmed/openwifi_work/results/offline_chain_snr25/capture.cfile: 14032 samples, SNR 25.0 dB, CFO 3000.0 Hz
+/home/ahmed/openwifi_work/results/offline_chain_snr25/capture.cfile: 14032 samples, noise floor -63.9 dBFS
+  pkt_0000: start 2994  len 3036  SNR 25.1 dB -> /home/ahmed/openwifi_work/results/offline_chain_snr25/pkts/pkt_0000.txt
+  pkt_0001: start 8018  len 1021  SNR 25.0 dB -> /home/ahmed/openwifi_work/results/offline_chain_snr25/pkts/pkt_0001.txt
+2 packets written to /home/ahmed/openwifi_work/results/offline_chain_snr25/pkts
+SNR: median 25.0 dB, min 25.0, max 25.1
+=== RX sim: offline_snr25_pkt_0000
+    fcs_ok: [1 ]  bytes: 109  ht_sig: [ 832 25600 257156]
+    PASS
+=== RX sim: offline_snr25_pkt_0001
+    fcs_ok: [1 ]  bytes: 109  ht_sig: [ 832 25607 190598]
+    PASS
+OFFLINE CHAIN (SNR 25 dB): ALL PASS

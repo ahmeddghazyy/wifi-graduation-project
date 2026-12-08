@@ -1,0 +1,16 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/tb/xsim_script.tcl
+# xsim {tb} -testplusarg NPKT=132 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+TX_MULTI_DONE 132 packets
+$finish called at time : 5659858500 ps : File "/home/ahmed/Graduation Project 2/openwifi_work/tb/dot11_tx_multi_tb.sv" Line 43
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:12 . Memory (MB): peak = 1246.832 ; gain = 0.000 ; free physical = 2111 ; free virtual = 8653
+exit
+INFO: xsimkernel Simulation Memory Usage: 109912 KB (Peak: 162376 KB), Simulation CPU Usage: 11640 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov 23 15:32:59 2026...

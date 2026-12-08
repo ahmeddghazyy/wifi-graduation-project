@@ -1,0 +1,19 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sun Nov 22 14:40:03 2026
+# Process ID: 199964
+# Current directory: /home/ahmed/Graduation Project 2/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100
+# Command line: xsim -mode tcl -source {xsim.dir/tb/xsim_script.tcl}
+# Log file: /home/ahmed/Graduation Project 2/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100/xsim.log
+# Journal file: /home/ahmed/Graduation Project 2/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100/xsim.jou
+# Running On: ahmed-ROG-Zephyrus-G15-GA503RM-GA503RM, OS: Linux, CPU Frequency: 2023.779 MHz, CPU Physical cores: 16, Host memory: 15960 MB
+#-----------------------------------------------------------
+source xsim.dir/tb/xsim_script.tcl
+# xsim {tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+$finish called at time : 10597500 ps : File "/home/ahmed/Graduation Project 2/openwifi_work/results/tx/tb_novcd.v" Line 53
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 22 14:40:06 2026...

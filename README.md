@@ -1,23 +1,23 @@
-# WiFi image link with 2 USRP N210 (GNU Radio): chat log
+# WiFi (802.11n) graduation project: chats and files
 
-[CHAT.md](CHAT.md) is the conversation between Ahmed and Claude Code (23-24 Nov 2026), mostly in Egyptian Arabic.
-It keeps only the messages. Tool output, internal logs and the images sent in the chat are not included.
+Two Claude Code conversations, each with the files it produced. Both are kept up to date with `tools/sync.sh`.
 
-Where the conversation ends up:
-- Working link: everything runs from GNU Radio Companion, 5.18 GHz, 10 MHz, BPSK 1/2, about 1 m. The test image arrived identical (MD5 match).
-- In progress: FPGA encryption before the transmitter and decryption after the receiver, driven by Python programs.
+| Folder | Conversation | Files |
+|---|---|---|
+| [`USRP/`](USRP) | [`USRP/CHAT.md`](USRP/CHAT.md): openwifi-hw on the ZC702, Vivado build and timing, Verilog TX/RX simulation, TX→RX loopback, the image through the Verilog TX and RX (MD5 match in simulation), GNU Radio file chain for the USRP N210 | [`USRP/openwifi_work/`](USRP/openwifi_work): scripts, GNU Radio flowgraphs and tools, testbenches, small results. Start with its `README.md` |
+| [`FPGA/`](FPGA) | [`FPGA/CHAT.md`](FPGA/CHAT.md): WiFi image link with 2 USRP N210 in GNU Radio (5 GHz, 16-QAM tests), then the GNU Radio part that replaces the openwifi RF board | [`FPGA/wifi_examples/`](FPGA/wifi_examples): GRC flowgraphs (`grc_5ghz` = working link, `grc_arq`, `grc_secure`, `mcs4_3m`), diagnostics, reports |
 
-Early parts of the chat contain guesses that were corrected later (for example about the TX antenna). Read to the end before relying on one.
+The folder names are the titles the conversations have on the laptop. `openwifi_work` was used by both conversations.
 
-## What is in this repository
+## Notes
+- The chats keep only the messages: no tool output, no internal logs, no images. Early parts contain guesses that were corrected later, so read to the end before relying on one.
+- Masked in the chats: emails, the laptop's MAC address, university network names, the TX laptop owner's account name.
+- Not in the repository: encryption key blobs and keys, licenses, the copied openwifi IP cores (`openwifi_work/ip/*/`, see `ip/COPIED_FROM.txt` for the upstream commit), large simulation outputs, the openwifi SD image.
+- GRC files and scripts contain absolute paths of the original laptops (`/home/ahmed/...`). Change them before running elsewhere.
+- The cipher in the `*_program_example.py` files under `grc_secure` is a stand-in for testing. It is not secure and it is not the project's encryption.
 
-| Path | What |
-|---|---|
-| `CHAT.md` | the whole conversation |
-| `wifi_examples/grc_5ghz/` | **working link**: `wifi_rx.grc`, `wifi_tx.grc`, `wifi_tx_image.grc` |
-| `wifi_examples/grc_secure/` | encryption phase: GRC files, `gp2_link.py` (connects Python programs to GRC), examples, received encrypted data |
-| `wifi_examples/mcs4_3m/`, `linkrx/`, `diag/` | earlier 16-QAM experiments and measuring scripts |
-| `wifi_examples/image_rx/`, `*.pdf`, `*.docx` | first image transfer (3 Nov) and the reports |
-
-The cipher in the two `*_program_example.py` files is a stand-in for testing. It is not secure and it is not the project's encryption.
-The GRC files contain absolute paths of the original laptops (`/home/ahmed/...`, `~/grc_secure`); change them before running.
+## Update
+```bash
+"/home/ahmed/Graduation Project 2/wifi_usrp_chat/tools/sync.sh"
+```
+It re-exports both chats, copies the newest project files, commits, and pushes to GitHub.

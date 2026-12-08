@@ -1,0 +1,214 @@
+tx_intf: MCS0 len 100 SGI 1  HT-SIG match  L-SIG differs (known: repo vector uses another L-SIG length)
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: MCS7 len 100 SGI 1  HT-SIG match  L-SIG match
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte8176: MCS7 len 8176 SGI 1  HT-SIG match  L-SIG match
+SELFTEST PASS
+/home/ahmed/Graduation Project 2/input.png: 67476 bytes -> 132/132 packets, MCS4 LGI, 3040 samples in the first packet, 2560 in the last
+=== compiling TX
+    regression tx_intf: identical to repo testbench
+    regression ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: identical to repo testbench
+=== TX simulation of 132 packets
+TX_MULTI_DONE 132 packets
+    sample counts: all 132 match 802.11n
+wrote /home/ahmed/openwifi_work/results/image_mcs4_snr25/tx.cfile: 664800 samples (33.24 ms at 20 MS/s), peak 0.820
+wrote /home/ahmed/openwifi_work/results/image_mcs4_snr25/capture.cfile: 670800 samples, SNR 25.0 dB, CFO 3000.0 Hz
+/home/ahmed/openwifi_work/results/image_mcs4_snr25/capture.cfile: 670800 samples, noise floor -63.7 dBFS
+132 packets written to /home/ahmed/openwifi_work/results/image_mcs4_snr25/pkts
+SNR: median 25.0 dB, min 24.9, max 25.2
+=== RX simulation: 132 packets in 8 parallel jobs
+    0 s: 0/132 packets decoded, 0 FCS ok
+    10 s: 0/132 packets decoded, 0 FCS ok
+    20 s: 0/132 packets decoded, 0 FCS ok
+    30 s: 0/132 packets decoded, 0 FCS ok
+    40 s: 0/132 packets decoded, 0 FCS ok
+    50 s: 0/132 packets decoded, 0 FCS ok
+    61 s: 0/132 packets decoded, 0 FCS ok
+    71 s: 0/132 packets decoded, 0 FCS ok
+    81 s: 0/132 packets decoded, 0 FCS ok
+    91 s: 0/132 packets decoded, 0 FCS ok
+    101 s: 1/132 packets decoded, 1 FCS ok
+    111 s: 6/132 packets decoded, 6 FCS ok
+    121 s: 8/132 packets decoded, 8 FCS ok
+    131 s: 8/132 packets decoded, 8 FCS ok
+    141 s: 8/132 packets decoded, 8 FCS ok
+    151 s: 8/132 packets decoded, 8 FCS ok
+    161 s: 8/132 packets decoded, 8 FCS ok
+    171 s: 8/132 packets decoded, 8 FCS ok
+    181 s: 8/132 packets decoded, 8 FCS ok
+    191 s: 8/132 packets decoded, 8 FCS ok
+    201 s: 8/132 packets decoded, 8 FCS ok
+    211 s: 8/132 packets decoded, 8 FCS ok
+    221 s: 12/132 packets decoded, 12 FCS ok
+    231 s: 14/132 packets decoded, 14 FCS ok
+    241 s: 15/132 packets decoded, 15 FCS ok
+    251 s: 16/132 packets decoded, 16 FCS ok
+    261 s: 16/132 packets decoded, 16 FCS ok
+    271 s: 16/132 packets decoded, 16 FCS ok
+    281 s: 16/132 packets decoded, 16 FCS ok
+    291 s: 16/132 packets decoded, 16 FCS ok
+    301 s: 16/132 packets decoded, 16 FCS ok
+    311 s: 16/132 packets decoded, 16 FCS ok
+    321 s: 16/132 packets decoded, 16 FCS ok
+    331 s: 20/132 packets decoded, 20 FCS ok
+    341 s: 21/132 packets decoded, 21 FCS ok
+    351 s: 22/132 packets decoded, 22 FCS ok
+    361 s: 23/132 packets decoded, 23 FCS ok
+    371 s: 24/132 packets decoded, 24 FCS ok
+    381 s: 24/132 packets decoded, 24 FCS ok
+    391 s: 24/132 packets decoded, 24 FCS ok
+    401 s: 24/132 packets decoded, 24 FCS ok
+    411 s: 24/132 packets decoded, 24 FCS ok
+    421 s: 24/132 packets decoded, 24 FCS ok
+    431 s: 24/132 packets decoded, 24 FCS ok
+    441 s: 25/132 packets decoded, 25 FCS ok
+    451 s: 27/132 packets decoded, 27 FCS ok
+    461 s: 29/132 packets decoded, 29 FCS ok
+    471 s: 30/132 packets decoded, 30 FCS ok
+    481 s: 30/132 packets decoded, 30 FCS ok
+    491 s: 31/132 packets decoded, 31 FCS ok
+    501 s: 32/132 packets decoded, 32 FCS ok
+    511 s: 32/132 packets decoded, 32 FCS ok
+    521 s: 32/132 packets decoded, 32 FCS ok
+    531 s: 32/132 packets decoded, 32 FCS ok
+    541 s: 32/132 packets decoded, 32 FCS ok
+    551 s: 32/132 packets decoded, 32 FCS ok
+    561 s: 33/132 packets decoded, 33 FCS ok
+    571 s: 36/132 packets decoded, 36 FCS ok
+    581 s: 38/132 packets decoded, 38 FCS ok
+    591 s: 38/132 packets decoded, 38 FCS ok
+    601 s: 38/132 packets decoded, 38 FCS ok
+    611 s: 39/132 packets decoded, 39 FCS ok
+    621 s: 40/132 packets decoded, 40 FCS ok
+    631 s: 40/132 packets decoded, 40 FCS ok
+    641 s: 40/132 packets decoded, 40 FCS ok
+    651 s: 40/132 packets decoded, 40 FCS ok
+    661 s: 40/132 packets decoded, 40 FCS ok
+    671 s: 41/132 packets decoded, 41 FCS ok
+    681 s: 44/132 packets decoded, 44 FCS ok
+    691 s: 45/132 packets decoded, 45 FCS ok
+    701 s: 46/132 packets decoded, 46 FCS ok
+    711 s: 46/132 packets decoded, 46 FCS ok
+    721 s: 46/132 packets decoded, 46 FCS ok
+    731 s: 47/132 packets decoded, 47 FCS ok
+    741 s: 48/132 packets decoded, 48 FCS ok
+    751 s: 48/132 packets decoded, 48 FCS ok
+    761 s: 48/132 packets decoded, 48 FCS ok
+    771 s: 49/132 packets decoded, 49 FCS ok
+    781 s: 51/132 packets decoded, 51 FCS ok
+    791 s: 53/132 packets decoded, 53 FCS ok
+    801 s: 54/132 packets decoded, 54 FCS ok
+    811 s: 54/132 packets decoded, 54 FCS ok
+    821 s: 54/132 packets decoded, 54 FCS ok
+    831 s: 54/132 packets decoded, 54 FCS ok
+    841 s: 54/132 packets decoded, 54 FCS ok
+    851 s: 55/132 packets decoded, 55 FCS ok
+    861 s: 56/132 packets decoded, 56 FCS ok
+    871 s: 56/132 packets decoded, 56 FCS ok
+    881 s: 57/132 packets decoded, 57 FCS ok
+    891 s: 61/132 packets decoded, 61 FCS ok
+    901 s: 62/132 packets decoded, 62 FCS ok
+    911 s: 62/132 packets decoded, 62 FCS ok
+    921 s: 62/132 packets decoded, 62 FCS ok
+    931 s: 62/132 packets decoded, 62 FCS ok
+    941 s: 62/132 packets decoded, 62 FCS ok
+    951 s: 62/132 packets decoded, 62 FCS ok
+    961 s: 63/132 packets decoded, 63 FCS ok
+    971 s: 65/132 packets decoded, 65 FCS ok
+    981 s: 65/132 packets decoded, 65 FCS ok
+    992 s: 67/132 packets decoded, 67 FCS ok
+    1002 s: 69/132 packets decoded, 69 FCS ok
+    1012 s: 70/132 packets decoded, 70 FCS ok
+    1022 s: 70/132 packets decoded, 70 FCS ok
+    1032 s: 70/132 packets decoded, 70 FCS ok
+    1042 s: 70/132 packets decoded, 70 FCS ok
+    1052 s: 70/132 packets decoded, 70 FCS ok
+    1062 s: 70/132 packets decoded, 70 FCS ok
+    1072 s: 70/132 packets decoded, 70 FCS ok
+    1082 s: 72/132 packets decoded, 72 FCS ok
+    1092 s: 73/132 packets decoded, 73 FCS ok
+    1102 s: 76/132 packets decoded, 76 FCS ok
+    1112 s: 77/132 packets decoded, 77 FCS ok
+    1122 s: 78/132 packets decoded, 78 FCS ok
+    1132 s: 78/132 packets decoded, 78 FCS ok
+    1142 s: 78/132 packets decoded, 78 FCS ok
+    1152 s: 78/132 packets decoded, 78 FCS ok
+    1162 s: 78/132 packets decoded, 78 FCS ok
+    1172 s: 78/132 packets decoded, 78 FCS ok
+    1182 s: 80/132 packets decoded, 80 FCS ok
+    1192 s: 81/132 packets decoded, 81 FCS ok
+    1202 s: 84/132 packets decoded, 84 FCS ok
+    1212 s: 85/132 packets decoded, 85 FCS ok
+    1222 s: 86/132 packets decoded, 86 FCS ok
+    1232 s: 86/132 packets decoded, 86 FCS ok
+    1242 s: 86/132 packets decoded, 86 FCS ok
+    1252 s: 86/132 packets decoded, 86 FCS ok
+    1262 s: 86/132 packets decoded, 86 FCS ok
+    1272 s: 87/132 packets decoded, 87 FCS ok
+    1282 s: 87/132 packets decoded, 87 FCS ok
+    1292 s: 90/132 packets decoded, 90 FCS ok
+    1302 s: 93/132 packets decoded, 93 FCS ok
+    1312 s: 93/132 packets decoded, 93 FCS ok
+    1322 s: 94/132 packets decoded, 94 FCS ok
+    1332 s: 94/132 packets decoded, 94 FCS ok
+    1342 s: 94/132 packets decoded, 94 FCS ok
+    1352 s: 94/132 packets decoded, 94 FCS ok
+    1362 s: 94/132 packets decoded, 94 FCS ok
+    1372 s: 95/132 packets decoded, 95 FCS ok
+    1382 s: 95/132 packets decoded, 95 FCS ok
+    1392 s: 97/132 packets decoded, 97 FCS ok
+    1402 s: 100/132 packets decoded, 100 FCS ok
+    1412 s: 101/132 packets decoded, 101 FCS ok
+    1422 s: 102/132 packets decoded, 102 FCS ok
+    1432 s: 102/132 packets decoded, 102 FCS ok
+    1442 s: 102/132 packets decoded, 102 FCS ok
+    1452 s: 102/132 packets decoded, 102 FCS ok
+    1462 s: 103/132 packets decoded, 103 FCS ok
+    1472 s: 103/132 packets decoded, 103 FCS ok
+    1482 s: 104/132 packets decoded, 104 FCS ok
+    1492 s: 106/132 packets decoded, 106 FCS ok
+    1502 s: 108/132 packets decoded, 108 FCS ok
+    1512 s: 108/132 packets decoded, 108 FCS ok
+    1522 s: 110/132 packets decoded, 110 FCS ok
+    1532 s: 110/132 packets decoded, 110 FCS ok
+    1542 s: 110/132 packets decoded, 110 FCS ok
+    1552 s: 110/132 packets decoded, 110 FCS ok
+    1562 s: 111/132 packets decoded, 111 FCS ok
+    1572 s: 111/132 packets decoded, 111 FCS ok
+    1582 s: 113/132 packets decoded, 113 FCS ok
+    1592 s: 114/132 packets decoded, 114 FCS ok
+    1602 s: 115/132 packets decoded, 115 FCS ok
+    1612 s: 116/132 packets decoded, 116 FCS ok
+    1622 s: 117/132 packets decoded, 117 FCS ok
+    1632 s: 118/132 packets decoded, 118 FCS ok
+    1642 s: 118/132 packets decoded, 118 FCS ok
+    1652 s: 118/132 packets decoded, 118 FCS ok
+    1662 s: 119/132 packets decoded, 119 FCS ok
+    1672 s: 119/132 packets decoded, 119 FCS ok
+    1682 s: 119/132 packets decoded, 119 FCS ok
+    1692 s: 121/132 packets decoded, 121 FCS ok
+    1702 s: 122/132 packets decoded, 122 FCS ok
+    1712 s: 123/132 packets decoded, 123 FCS ok
+    1722 s: 123/132 packets decoded, 123 FCS ok
+    1732 s: 125/132 packets decoded, 125 FCS ok
+    1742 s: 125/132 packets decoded, 125 FCS ok
+    1752 s: 126/132 packets decoded, 126 FCS ok
+    1762 s: 126/132 packets decoded, 126 FCS ok
+    1772 s: 127/132 packets decoded, 127 FCS ok
+    1782 s: 127/132 packets decoded, 127 FCS ok
+    1792 s: 128/132 packets decoded, 128 FCS ok
+    1802 s: 129/132 packets decoded, 129 FCS ok
+    1812 s: 129/132 packets decoded, 129 FCS ok
+    1822 s: 129/132 packets decoded, 129 FCS ok
+    1832 s: 130/132 packets decoded, 130 FCS ok
+    1842 s: 131/132 packets decoded, 131 FCS ok
+    1852 s: 131/132 packets decoded, 131 FCS ok
+    1862 s: 131/132 packets decoded, 131 FCS ok
+    1872 s: 131/132 packets decoded, 131 FCS ok
+    1882 s: 132/132 packets decoded, 132 FCS ok
+    1892 s: 132/132 packets decoded, 132 FCS ok
+sent 132 | decoded 132 | Verilog FCS ok 132 | Python CRC disagrees 0 | other stations 0
+image packets received 132/132   PER 0.00%
+bytes 67476/67476  identical 100.0000%
+MD5 sent     56c46dbae27c8f040a9cbebb2abe1787
+MD5 received 56c46dbae27c8f040a9cbebb2abe1787
+IMAGE 100% IDENTICAL
+time: 1921 s   results: /home/ahmed/openwifi_work/results/image_mcs4_snr25

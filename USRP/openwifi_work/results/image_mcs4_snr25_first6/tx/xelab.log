@@ -1,0 +1,100 @@
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vitis_2022_2/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --relax -debug off -mt 8 dot11_tx_multi_tb -s tb 
+Using 8 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'enable_a' [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v:59]
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v" Line 10. Module dot11_tx doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/crc32_tx.v" Line 7. Module crc32_tx doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convenc.v" Line 7. Module convenc doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(WIDTH=2,SIZE=10) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16,SHIFT=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16,SHIFT=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/bitreverse.v" Line 46. Module bitreverse(LGSIZE=6,WIDTH=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(SIZE=6) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(SIZE=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v" Line 10. Module dot11_tx doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/crc32_tx.v" Line 7. Module crc32_tx doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convenc.v" Line 7. Module convenc doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(WIDTH=2,SIZE=10) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=37,OWID=16,SHIFT=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=39,OWID=16,SHIFT=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16,SHIFT=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" Line 48. Module convround(IWID=17,OWID=16,SHIFT=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/bitreverse.v" Line 46. Module bitreverse(LGSIZE=6,WIDTH=16) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(SIZE=6) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" Line 13. Module axi_fifo_bram(SIZE=8) doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.l_stf_rom
+Compiling module work.l_ltf_rom
+Compiling module work.ht_stf_rom
+Compiling module work.ht_ltf_rom
+Compiling module work.crc32_tx
+Compiling module work.convenc
+Compiling module work.dpram(DATA_WIDTH=2,ADDRESS_WIDTH...
+Compiling module work.axi_fifo_bram(WIDTH=2,SIZE=10)
+Compiling module work.punc_interlv_lut
+Compiling module work.ram_simo(DEPTH=52)
+Compiling module work.modulation
+Compiling module work.convround(IWID=37,OWID=16,SHIFT=...
+Compiling module work.convround(IWID=39,OWID=16,SHIFT=...
+Compiling module work.hwbfly(CWIDTH=20,OWIDTH=16,CKPCE...
+Compiling module work.fftstage(OWIDTH=16,COEFFILE="icm...
+Compiling module work.fftstage(OWIDTH=16,LGSPAN=4,COEF...
+Compiling module work.fftstage(OWIDTH=16,LGSPAN=3,COEF...
+Compiling module work.fftstage(OWIDTH=16,LGSPAN=2,COEF...
+Compiling module work.convround(IWID=17,OWID=16)
+Compiling module work.qtrstage(OWIDTH=16,LGWIDTH=6,INV...
+Compiling module work.convround(IWID=17,OWID=16,SHIFT=...
+Compiling module work.laststage(OWIDTH=16,SHIFT=1)
+Compiling module work.bitreverse(LGSIZE=6,WIDTH=16)
+Compiling module work.ifftmain
+Compiling module work.dpram(DATA_WIDTH=32,ADDRESS_WIDT...
+Compiling module work.axi_fifo_bram(SIZE=6)
+Compiling module work.dpram(DATA_WIDTH=32)
+Compiling module work.axi_fifo_bram(SIZE=8)
+Compiling module work.dot11_tx
+Compiling module work.dot11_tx_multi_tb
+Built simulation snapshot tb

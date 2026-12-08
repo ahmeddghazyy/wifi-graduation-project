@@ -1,0 +1,1 @@
+origin: ~/openwifi-hw branch build/vivado-2022-fix @ fa6c896; openofdm_rx @ 2bb3ad1; copied 2026-11-22

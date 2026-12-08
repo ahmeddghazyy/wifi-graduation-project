@@ -1,0 +1,140 @@
+options:
+  parameters:
+    author: Ahmed
+    catch_exceptions: 'True'
+    category: Custom
+    description: 'Send openofdm_tx (Verilog) IQ file with USRP N210'
+    generate_options: qt_gui
+    id: verilog_tx_to_usrp
+    output_language: python
+    run: 'True'
+    run_options: prompt
+    title: 'Send openofdm_tx (Verilog) IQ file with USRP N210'
+    window_size: (1200,900)
+  states:
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '20e6'
+  states:
+    coordinate: [200, 8]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: '5.22e9'
+  states:
+    coordinate: [300, 8]
+    rotation: 0
+    state: enabled
+- name: gain
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.7'
+  states:
+    coordinate: [400, 8]
+    rotation: 0
+    state: enabled
+- name: scale
+  id: variable
+  parameters:
+    comment: ''
+    value: '1.0'
+  states:
+    coordinate: [500, 8]
+    rotation: 0
+    state: enabled
+- name: in_file
+  id: variable
+  parameters:
+    comment: ''
+    value: '"/home/malak-hussien/openwifi_usrp/tx.cfile"'
+  states:
+    coordinate: [600, 8]
+    rotation: 0
+    state: enabled
+- name: blocks_file_source_0
+  id: blocks_file_source
+  parameters:
+    type: complex
+    file: in_file
+    repeat: 'True'
+    vlen: '1'
+    offset: '0'
+    length: '0'
+    begin_tag: pmt.PMT_NIL
+  states:
+    coordinate: [16, 200]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: complex
+    const: scale
+    vlen: '1'
+  states:
+    coordinate: [280, 200]
+    rotation: 0
+    state: enabled
+- name: uhd_usrp_sink_0
+  id: uhd_usrp_sink
+  parameters:
+    dev_addr: addr=192.168.10.101
+    dev_args: '""'
+    samp_rate: samp_rate
+    nchan: '1'
+    num_mboards: '1'
+    sync: pc_clock
+    type: fc32
+    otw: ''
+    stream_args: ''
+    stream_chans: '[]'
+    center_freq0: freq
+    gain0: gain
+    gain_type0: normalized
+    ant0: '"TX/RX"'
+    bw0: '0'
+    clock_source0: ''
+    time_source0: ''
+    sd_spec0: ''
+    start_time: '-1.0'
+    clock_rate: '0.0'
+  states:
+    coordinate: [520, 200]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    type: complex
+    size: '20000'
+    srate: samp_rate
+    name: '"TX samples (1 ms)"'
+    nconnections: '1'
+    ymin: '-1'
+    ymax: '1'
+    update_time: '0.10'
+    autoscale: 'False'
+  states:
+    coordinate: [520, 400]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_file_source_0, '0', blocks_multiply_const_vxx_0, '0']
+- [blocks_multiply_const_vxx_0, '0', uhd_usrp_sink_0, '0']
+- [blocks_multiply_const_vxx_0, '0', qtgui_time_sink_x_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

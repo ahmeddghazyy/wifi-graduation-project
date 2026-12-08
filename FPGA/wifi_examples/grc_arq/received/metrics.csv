@@ -1,0 +1,4 @@
+time,mode,encoding,phy_rate_mbps,seconds,goodput_mbps,efficiency,ber_after_arq,ber_without_arq,ber_channel_snr,per,frames_rx,frames_tx,rounds,resent,snr_min,snr_median,snr_max,cfo_hz
+2026-12-02 12:30:22,block ACK,QPSK 1/2,6.000,11.253,0.0302,0.0050,0,nan,1.73e-17,0.7427,53,206,20,24,5.9,18.5,21.9,2860
+2026-12-02 12:36:24,block ACK,QPSK 1/2,6.000,1.097,0.3097,0.0516,0,nan,1.94e-19,0.4754,32,61,4,17,16.0,19.0,20.8,2792
+2026-12-02 12:40:49,block ACK,QPSK 1/2,6.000,5.821,0.0584,0.0097,0,nan,3.45e-19,0.5625,42,96,12,19,8.7,19.0,21.0,2882

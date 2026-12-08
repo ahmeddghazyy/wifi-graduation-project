@@ -1,0 +1,28 @@
+##### 22 نوف, 2026 EET 02:37:17 م  run_all start
+=== RX sim: repo_ht_mcs7_len14
+    fcs_ok: [1 ]  bytes: 23  ht_sig: [ 826 3591 127110]
+    PASS
+    note: no RX header in input, using a copy with header: /home/ahmed/openwifi_work/results/rx/repo_ht_mcs0_sgi_len14/iq_with_header.txt
+=== RX sim: repo_ht_mcs0_sgi_len14
+    fcs_ok: [1 ]  bytes: 23  ht_sig: [ 826 3584 152710]
+    PASS
+=== TX sim: tx_intf
+    samples: 3024  ->  /home/ahmed/openwifi_work/results/tx/tx_intf/dot11_tx.txt
+=== TX sim: ht_tx_intf_mem_mcs7_gi1_aggr0_byte100
+    samples: 1008  ->  /home/ahmed/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100/dot11_tx.txt
+=== TX sim: ht_tx_intf_mem_mcs7_gi1_aggr0_byte8176
+    samples: 18864  ->  /home/ahmed/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte8176/dot11_tx.txt
+=== TX sim: tx_intf
+    samples: 3024  ->  /home/ahmed/openwifi_work/results/tx/tx_intf/dot11_tx.txt
+=== TX sim: ht_tx_intf_mem_mcs7_gi1_aggr0_byte100
+    samples: 1008  ->  /home/ahmed/openwifi_work/results/tx/ht_tx_intf_mem_mcs7_gi1_aggr0_byte100/dot11_tx.txt
+    /home/ahmed/openwifi_work/results/loopback/rx_in_tx_intf.txt: 3325 lines
+=== RX sim: loopback_tx_intf
+    fcs_ok: [1 ]  bytes: 109  ht_sig: [ 826 25600 257156]
+    PASS
+    /home/ahmed/openwifi_work/results/loopback/rx_in_ht_tx_intf_mem_mcs7_gi1_aggr0_byte100.txt: 1309 lines
+=== RX sim: loopback_ht_tx_intf_mem_mcs7_gi1_aggr0_byte100
+    fcs_ok: [1 ]  bytes: 109  ht_sig: [ 826 25607 190598]
+    PASS
+LOOPBACK: ALL PASS
+##### 22 نوف, 2026 EET 02:42:34 م  run_all: ALL PASS

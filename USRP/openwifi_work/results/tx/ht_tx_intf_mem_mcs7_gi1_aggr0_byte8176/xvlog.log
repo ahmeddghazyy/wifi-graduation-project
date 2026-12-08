@@ -1,0 +1,66 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/axi_fifo_bram.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_fifo_bram
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/bimpy.v" into library work
+INFO: [VRFC 10-311] analyzing module bimpy
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/bitreverse.v" into library work
+INFO: [VRFC 10-311] analyzing module bitreverse
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/board_def.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/butterfly.v" into library work
+INFO: [VRFC 10-311] analyzing module butterfly
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/clock_speed.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convenc.v" into library work
+INFO: [VRFC 10-311] analyzing module convenc
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/convround.v" into library work
+INFO: [VRFC 10-311] analyzing module convround
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/crc32_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module crc32_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module dot11_tx
+WARNING: [VRFC 10-3380] identifier 'bits_enc_fifo_iready' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:124]
+WARNING: [VRFC 10-3380] identifier 'bits_enc_fifo_iready' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:139]
+WARNING: [VRFC 10-3380] identifier 'bits_enc_fifo_iready' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:195]
+WARNING: [VRFC 10-3380] identifier 'bits_enc_fifo_iready' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:227]
+WARNING: [VRFC 10-3380] identifier 'enc_pos' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:393]
+WARNING: [VRFC 10-3380] identifier 'pkt_fifo_space' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:508]
+WARNING: [VRFC 10-3380] identifier 'pkt_fifo_space' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:613]
+WARNING: [VRFC 10-3380] identifier 'fifo_turn' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:688]
+WARNING: [VRFC 10-3380] identifier 'fifo_turn' is used before its declaration [/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dot11_tx.v:705]
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/dpram.v" into library work
+INFO: [VRFC 10-311] analyzing module dpram
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/fpga_scale.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/has_side_ch_flag.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/ht_ltf_rom.v" into library work
+INFO: [VRFC 10-311] analyzing module ht_ltf_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/ht_stf_rom.v" into library work
+INFO: [VRFC 10-311] analyzing module ht_stf_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/hwbfly.v" into library work
+INFO: [VRFC 10-311] analyzing module hwbfly
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/ifftmain.v" into library work
+INFO: [VRFC 10-311] analyzing module ifftmain
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/ifftstage.v" into library work
+INFO: [VRFC 10-311] analyzing module fftstage
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/laststage.v" into library work
+INFO: [VRFC 10-311] analyzing module laststage
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/l_ltf_rom.v" into library work
+INFO: [VRFC 10-311] analyzing module l_ltf_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/longbimpy.v" into library work
+INFO: [VRFC 10-311] analyzing module longbimpy
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/l_stf_rom.v" into library work
+INFO: [VRFC 10-311] analyzing module l_stf_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/modulation.v" into library work
+INFO: [VRFC 10-311] analyzing module modulation
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/openofdm_tx_pre_def.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/openofdm_tx_s_axi.v" into library work
+INFO: [VRFC 10-311] analyzing module openofdm_tx_s_axi
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/openofdm_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module openofdm_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/openwifi_hw_git_rev.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/punc_interlv_lut.v" into library work
+INFO: [VRFC 10-311] analyzing module punc_interlv_lut
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/qtrstage.v" into library work
+INFO: [VRFC 10-311] analyzing module qtrstage
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/ram_simo.v" into library work
+INFO: [VRFC 10-311] analyzing module ram_simo
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/ip/openofdm_tx/src/spi_command.v" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/ahmed/Graduation Project 2/openwifi_work/results/tx/tb_novcd.v" into library work
+INFO: [VRFC 10-311] analyzing module dot11_tx_tb
