@@ -1,0 +1,30 @@
+20261227_153358
+TRANSFER   COMPLETE, ALL BYTES IDENTICAL
+  files               11, 1514940 bytes = 12119520 bits
+  time                2.817 s (send command to final ACK; preparation not included)
+  preparation before  0.72 s on the TX board (encryption, parity, WiFi packets, IQ)
+RATES
+  PHY rate            18.06 Mbit/s  (802.11n MCS7, 64-QAM 5/6, short GI, at 5 MS/s)
+  goodput             4.30 Mbit/s  (file bits / time)
+  efficiency          23.8 % of the PHY rate, air busy 50 % of the time
+BIT ERRORS
+  BER of the result   0  (measured: files compared bit by bit)
+  BER without repair  6.16e-02  (measured: first transmission, no parity, no ARQ)
+  BER in the packets  4.98e-03  (measured after the Viterbi decoder, incl. damaged packets)
+  channel BER         8.27e-09  (before the Viterbi decoder, estimated from the median SNR)
+PACKETS
+  first round         1420 packets: 1242 good, 132 damaged, 46 not heard -> PER 12.5 %
+  repaired            135 data packets rebuilt from the parity packets
+  ARQ                 1 round(s), 0 packets sent again
+CHANNEL
+  SNR                 min -8.8 / median 28.1 / max 30.9 dB (training symbols of every packet)
+  frequency offset    1024 Hz
+  received level      -20.0 dBFS, noise -52.1 dBFS
+  carrier             2400 MHz, 5 MS/s
+ENCRYPTION   AES-128-CTR in the FPGA
+  time                29.9 ms to encrypt (TX), 29.2 ms to decrypt (RX), all files
+  bits changed        50.00 % of the file bits (ideal 50 %)
+  entropy             7.9974 bits/byte on the air (ideal 8), files 7.9691
+BIT STREAM (first 128 bits of retina_01_original.png)
+  1000100101010000010011100100011100001101000010100001101000001010
+  0000000000000000000000000000110101001001010010000100010001010010

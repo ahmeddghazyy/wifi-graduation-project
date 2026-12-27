@@ -1,0 +1,45 @@
+PREPARATION (10 files)
+  total (stopwatch's own 0.4 s taken off)                       73.802 s
+  open both boards, one after the other                         30.930 s
+  stop old programs, compare scripts, fast console               6.774 s
+  bitstream files already there?                                 0.099 s
+  start the program on both boards                              11.923 s
+      TX board: python 1.47, free_dma_memory 4.03, setup_board 0.16, find_usrp 1.04, fpga 1.70, aes 0.94, radio 2.30, make_calls 0.22
+      RX board: python 1.39, free_dma_memory 4.02, setup_board 0.17, find_usrp 0.02, fpga 1.70, aes 0.28, radio 2.40
+  all files: copy + prepare                                     20.868 s
+  two test transmissions                                         3.052 s
+ONE FILE (median of 10)
+  copy to the TX board (serial)                                  1.099 s
+  read, MD5                                                      0.006 s
+  IV (HMAC)                                                      0.003 s
+  AES-128-CTR in the FPGA + DMA                                  0.003 s
+    ... with key, buffers                                        0.009 s
+  parity                                                         0.013 s
+  FPGA: WiFi packets -> IQ                                       0.983 s
+  scale, hand to the radio program                               0.026 s
+  all on the board                                               1.056 s
+  all                                                            2.206 s
+SEND one: 11 sends, 0.168 .. 0.307 s, median 0.189, rounds [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; steps of the middle one of those with one round:
+  total                                                          0.189 s
+    command                                                      0.013 s
+    air                                                          0.066 s
+    rx_rest                                                      0.037 s
+    finish_last                                                  0.016 s
+    answer                                                       0.046 s
+    ack                                                          0.011 s
+      RX board: decode 0.08692, copy 0.03152, fpga 0.02036, frames 0.009376, parse 0.02087, dma 0.004807, finish 0.01639, repair 0.005531, decrypt 0.005275, md5 0.001051, save 0.00453, pieces 5, first_file 0.1196
+      TX, answer: answer_wait 0.0008, answer_decode 0.0099
+      laptop afterwards: command 1.281, copy_back 0.814, measure 2.597, encrypted 0.156, save 0.023, picture 0.081, report 0.455, whole 5.990
+SEND all: 6 sends, 1.189 .. 2.031 s, median 1.230, rounds [1, 1, 1, 3, 1, 1]; steps of the middle one of those with one round:
+  total                                                          1.215 s
+    command                                                      0.013 s
+    air                                                          0.628 s
+    rx_rest                                                      0.493 s
+    finish_last                                                  0.023 s
+    answer                                                       0.027 s
+    ack                                                          0.031 s
+      RX board: decode 0.8023, copy 0.2845, fpga 0.2244, frames 0.08745, parse 0.1647, dma 0.04132, finish 0.1847, repair 0.07741, decrypt 0.05145, md5 0.01018, save 0.0457, pieces 42, first_file 0.1173
+      TX, answer: answer_wait -0.0014, answer_decode 0.0324
+      laptop afterwards: command 8.984, copy_back 7.474, measure 7.517, encrypted 1.504, save 0.023, picture 0.272, report 0.235, whole 19.933
+STOP
+  total                                                          7.415 s

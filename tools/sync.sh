@@ -8,7 +8,7 @@
 set -euo pipefail
 R="/home/ahmed/Graduation Project 2/wifi_usrp_chat"; G="/home/ahmed/Graduation Project 2"
 cd "$R"
-EXAMPLES="20261227_135422 20261227_135159"      # folders of fpga_link/results that are published
+EXAMPLES="20261227_135422 20261227_135159 20261227_153358 20261227_154854"      # folders of fpga_link/results that are published
 mkdir -p USRP FPGA fpga_link wifi_aes_combined
 python3 -I tools/export_chat.py USRP USRP/CHAT.md "Chat USRP: openwifi on ZC702, Verilog TX/RX simulation, GNU Radio + USRP N210"
 python3 -I tools/export_chat.py FPGA FPGA/CHAT.md "Chat FPGA: WiFi image link with 2 USRP N210 (GNU Radio), 16-QAM, openwifi GNU Radio part"
@@ -20,6 +20,7 @@ rsync -a --delete --delete-excluded "${EXCL[@]}" --exclude 'recordings/' --exclu
 rsync -a --delete --delete-excluded "${EXCL[@]}" --exclude '*.bit' --exclude '*.hwh' --exclude '/received/' --exclude '/snapshots/' --exclude '/results/' \
       "$G/fpga_link/" fpga_link/
 for r in $EXAMPLES; do                                            # a few example results, without the videos
+  [ -d "$G/fpga_link/results/$r" ] || { git checkout -q HEAD -- "fpga_link/results/$r"; continue; }      # deleted on the laptop: the published copy stays
   mkdir -p "fpga_link/results/$r"; rsync -a --delete --exclude '*.mp4' "$G/fpga_link/results/$r/" "fpga_link/results/$r/"
 done
 rsync -a --delete --delete-excluded "${EXCL[@]}" --exclude '*.bit' --exclude '*.hwh' --exclude '/medhat_src/' --exclude '/src/' --exclude '/build/' --exclude '*console.txt' \

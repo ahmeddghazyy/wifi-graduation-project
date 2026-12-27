@@ -127,10 +127,21 @@ class Desk:
             time.sleep(0.6)
         raise RuntimeError("could not switch the keyboard language")
 
+    def caps(self, on):
+        """Caps Lock on / off -> how it was."""
+        b = (C.c_ubyte * 32)(); X.XSync(self.d, 0); X.XkbGetState(self.d, 0x100, b); was = bool(b[9] & 2)      # b[9] = locked modifiers
+        if was != on:
+            kc = X.XKeysymToKeycode(self.d, 0xFFE5)
+            T.XTestFakeKeyEvent(self.d, kc, 1, 0); T.XTestFakeKeyEvent(self.d, kc, 0, 0); X.XSync(self.d, 0); time.sleep(0.1)
+        return was
+
     def type(self, w, text, enter=True, delay=0.035):
-        self.focus(w); self.language(True)
-        for c in text:
-            self.key(w, ord(c)); time.sleep(delay)
+        self.focus(w); self.language(True); was = self.caps(False)
+        try:
+            for c in text:
+                self.key(w, ord(c)); time.sleep(delay)
+        finally:
+            self.caps(was)
         if enter:
             time.sleep(0.5); self.key(w, KEYS["Return"])
 
