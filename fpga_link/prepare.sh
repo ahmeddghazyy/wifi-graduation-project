@@ -1,0 +1,3 @@
+#!/bin/bash
+# Step 1: start and check everything once (boards, FPGAs, USRPs, AES). Options: --no-aes, --mcs 7 ...
+exec python3 "/home/ahmed/Graduation Project 2/fpga_link/tools/demo.py" prepare "$@"

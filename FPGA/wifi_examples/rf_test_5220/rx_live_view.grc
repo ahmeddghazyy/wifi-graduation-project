@@ -1,0 +1,96 @@
+options:
+  parameters: {author: '', catch_exceptions: 'True', category: Custom, cmake_opt: '', comment: '', copyright: '', description: 'RX USRP live view: spectrum, waterfall, magnitude', gen_cmake: 'On', gen_linking: dynamic, generate_options: qt_gui, hier_block_src_path: '.:', id: rx_live_view, max_nouts: '0', output_language: python, placement: '(0,0)', qt_qss_theme: '', realtime_scheduling: '', run: 'True', run_command: '{python} -u {filename}', run_options: prompt, sizing_mode: fixed, thread_safe_setters: '', title: 'RX live view (USRP 192.168.10.100)', window_size: '(1400,1000)'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters: {comment: '20 Msps: do not change', value: 20e6}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 8]
+    rotation: 0
+    state: enabled
+- name: freq_mhz
+  id: variable_qtgui_entry
+  parameters: {comment: '', gui_hint: '0,0,1,1', label: 'Center frequency (MHz)', type: real, value: '2400'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [320, 8]
+    rotation: 0
+    state: enabled
+- name: gain
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '0,1,1,1', label: 'RX gain (normalized 0..1)', min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '0.05', stop: '1', value: '0.7', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 8]
+    rotation: 0
+    state: enabled
+- name: uhd_usrp_source_0
+  id: uhd_usrp_source
+  parameters: {affinity: '', alias: '', ant0: '"TX/RX"', bw0: '0', center_freq0: freq_mhz*1e6, clock_rate: '0.0', comment: '', dc_offs_enb0: default, dev_addr: '"addr=192.168.10.100"', dev_args: '""', gain0: gain, gain_type0: normalized, iq_imbal_enb0: default, lo_export0: 'False', lo_source0: internal, maxoutbuf: '0', minoutbuf: '0', nchan: '1', num_mboards: '1', otw: '', rx_agc0: Default, samp_rate: samp_rate, show_lo_controls: 'False', start_time: '-1.0', stream_args: '', stream_chans: '[]', sync: none, type: fc32}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [40, 200]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '0.2', axislabels: 'True', bw: samp_rate, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: '', ctrlpanel: 'True', fc: freq_mhz*1e6, fftsize: '1024', freqhalf: 'True', grid: 'True', gui_hint: '1,0,1,2', label: Relative Gain, label1: 'spectrum', label10: '', label2: '', label3: '', label4: '', label5: '', label6: '', label7: '', label8: '', label9: '', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: '"Spectrum (max hold available in the control panel)"', nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_BLACKMAN_hARRIS, ymax: '0', ymin: '-120'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 160]
+    rotation: 0
+    state: enabled
+- name: qtgui_waterfall_sink_x_0
+  id: qtgui_waterfall_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', axislabels: 'True', bw: samp_rate, color1: '0', color10: '0', color2: '0', color3: '0', color4: '0', color5: '0', color6: '0', color7: '0', color8: '0', color9: '0', comment: '', fc: freq_mhz*1e6, fftsize: '1024', freqhalf: 'True', grid: 'False', gui_hint: '2,0,1,2', int_max: '-20', int_min: '-110', label1: '', label10: '', label2: '', label3: '', label4: '', label5: '', label6: '', label7: '', label8: '', label9: '', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: '"Waterfall"', nconnections: '1', showports: 'False', type: complex, update_time: '0.10', wintype: window.WIN_BLACKMAN_hARRIS}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 300]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_0
+  id: blocks_complex_to_mag
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 440]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', axislabels: 'True', color1: blue, color10: dark blue, color2: red, color3: green, color4: black, color5: cyan, color6: magenta, color7: yellow, color8: dark red, color9: dark green, comment: '', ctrlpanel: 'True', entags: 'False', grid: 'True', gui_hint: '3,0,1,2', label1: '|x|', label10: '', label2: '', label3: '', label4: '', label5: '', label6: '', label7: '', label8: '', label9: '', legend: 'True', marker1: '-1', marker10: '-1', marker2: '-1', marker3: '-1', marker4: '-1', marker5: '-1', marker6: '-1', marker7: '-1', marker8: '-1', marker9: '-1', name: '"Magnitude |x| (noise ~0.002, packets at 1 m on 20-12: ~0.01-0.05). 5 ms per screen"', nconnections: '1', size: '100000', srate: samp_rate, stemplot: 'False', style1: '1', style10: '1', style2: '1', style3: '1', style4: '1', style5: '1', style6: '1', style7: '1', style8: '1', style9: '1', tr_chan: '0', tr_delay: '0.0005', tr_level: '0.01', tr_mode: qtgui.TRIG_MODE_FREE, tr_slope: qtgui.TRIG_SLOPE_POS, tr_tag: '""', type: float, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', ylabel: Amplitude, ymax: '0.05', ymin: '0', yunit: '""'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [640, 430]
+    rotation: 0
+    state: enabled
+connections:
+- [uhd_usrp_source_0, '0', qtgui_freq_sink_x_0, '0']
+- [uhd_usrp_source_0, '0', qtgui_waterfall_sink_x_0, '0']
+- [uhd_usrp_source_0, '0', blocks_complex_to_mag_0, '0']
+- [blocks_complex_to_mag_0, '0', qtgui_time_sink_x_0, '0']
+metadata: {file_format: 1, grc_version: 3.10.9.2}

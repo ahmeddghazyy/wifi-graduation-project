@@ -28,9 +28,9 @@ for d in sorted(glob.glob(a.rx + "/job_*")):
         fcs_ok += 1
         if zlib.crc32(psdu[:-4]) != int.from_bytes(psdu[-4:], "little"):
             py_bad += 1; continue
-        if psdu[4:10] != b"\x42" * 6 or psdu[10:16] != b"\x23" * 6:
+        if psdu[4:10] != b"\xff" * 6 or psdu[10:22] != bytes.fromhex("001122334455") * 2:   # pynq_tx_image MAC_HDR
             other += 1; continue                       # somebody else's frame
-        k, tot = struct.unpack(">HH", psdu[24:28])
+        k, tot = struct.unpack("<HH", psdu[24:28])
         if tot == info["total"]:
             chunks[k] = psdu[28:-4]
 n = info["packets"]

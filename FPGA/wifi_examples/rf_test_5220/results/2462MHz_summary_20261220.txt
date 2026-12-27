@@ -1,0 +1,10 @@
+2462 MHz (channel 11), 20 Msps, TX gain 0.9 (USRP .101, [teammate]'s laptop), RX gain 0.8 = 30.4 dB (USRP .100), ~1 m, antennas TX/RX
+Recording 70 s; TX ran the last ~30 s (from t = 41 s). 2 "O" overflow marks in the RX log.
+Noise floor        -64.1 dBFS        Signal  -30.2 dBFS (rms of our packets)
+SNR (L-LTF)        median 29.3 dB   (10 % 28.0, 90 % 30.5)
+EVM (data)         median -23.9 dB   CFO median -3.2 kHz
+Packets sent       500 / s (one every 2 ms)
+Packets detected   ~438 / s (our length, 3888 / 1943 samples)  -> ~88 %
+Decoded sample     500 detected packets: HT-SIG ok 493, FCS ok 481 (96.2 %), src 00:11:22:33:44:55, MCS7
+Delivered          ~0.88 x 0.962 = ~85 % of sent -> ~420 packets/s
+Data rate          sent 5.51 Mb/s, received ~4.7 Mb/s (1395 data bytes/packet); on-air PHY rate MCS7 short GI 72.2 Mb/s

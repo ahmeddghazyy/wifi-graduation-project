@@ -1,6 +1,6 @@
 # Task: update and run the TX side of our USRP WiFi image link
 
-You are helping on the **TX laptop** (user `youssef_shebl`). The RX laptop is already updated and its owner is waiting to receive. Please update one GNU Radio file here, run it, and report back. Reply to me in Egyptian Arabic, with copy-ready commands. If you cannot run commands yourself, give me one command at a time and wait for its output.
+You are helping on the **TX laptop** (user `[TX laptop user]`). The RX laptop is already updated and its owner is waiting to receive. Please update one GNU Radio file here, run it, and report back. Reply to me in Egyptian Arabic, with copy-ready commands. If you cannot run commands yourself, give me one command at a time and wait for its output.
 
 ## What this is
 A plain image is sent over the air, GNU Radio only. No FPGA, no encryption, no UART.

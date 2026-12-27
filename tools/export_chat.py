@@ -4,7 +4,7 @@
 Keeps only what Ahmed wrote and what Claude wrote back. Tool calls, tool output, thinking,
 sub-agents and system notes are left out. The current branch of the conversation is followed
 (rewound/edited messages are dropped). Masked: emails, the laptop's MAC address,
-university network names, and the TX laptop owner's account name.
+university network names, teammates' names.
 
 Usage: python3 export_chat.py TITLE OUT.md "Heading for the file"
 """
@@ -12,13 +12,12 @@ import glob, json, os, re, sys
 
 PROJECTS = os.path.expanduser("~/.claude/projects")
 REDACT = [(re.compile(r"[A-Za-z0-9._%+-]+@(?!localhost)[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email removed]"),
-          (re.compile(r"5811223f76c4|58:11:22:3f:76:c4", re.I), "[MAC removed]"),
-          # the earlier export promised: no university network names; also no third person's account names
-          (re.compile(r"EJUST[-\w]*", re.I), "[university network]"),
-          (re.compile(r"Eng\.? ?Youssef Shebl|youssef_shebl|Youssef-Tuf", re.I), "[TX laptop user]"),
           # GitHub login codes and tokens
           (re.compile(r"\b(?=[A-Z0-9]{0,3}\d)(?=[A-Z0-9]{0,3}[A-Z])[A-Z0-9]{4}[- ](?=[A-Z0-9]{0,3}\d)[A-Z0-9]{4}\b"), "[login code removed]"),
           (re.compile(r"\bgh[opsur]_[A-Za-z0-9]{20,}|github_pat_\w{20,}"), "[token removed]")]
+# Names, network names and addresses to hide: a list outside the repository, so that this file does not publish them itself.
+PRIVATE = "/home/ahmed/Graduation Project 2/.repo_private_words.json"
+REDACT += [(re.compile(p, re.I), rep) for p, rep in json.load(open(PRIVATE, encoding="utf8"))]
 DROP_TAGS = ("system-reminder", "ide_selection", "ide_opened_file", "local-command-caveat", "local-command-stdout",
              "command-name", "command-message", "command-args", "user-prompt-submit-hook", "task-notification")
 
@@ -50,6 +49,15 @@ def clean(text):
     for rx, rep in REDACT:
         text = rx.sub(rep, text)
     return text.strip()
+
+def mask_files(paths):
+    """The same masking for text files that were copied into the repository."""
+    for p in paths:
+        t = open(p, encoding="utf8", errors="surrogateescape").read(); new = t
+        for rx, rep in REDACT[1:]:
+            new = rx.sub(rep, new)
+        if new != t:
+            open(p, "w", encoding="utf8", errors="surrogateescape").write(new); print("masked:", p)
 
 def main():
     title, out, heading = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -109,4 +117,7 @@ def main():
             f.write(f"\n---\n\n## {role}  ·  {t} UTC\n\n" + "\n\n".join(texts) + "\n")
     print(f"{title}: {os.path.basename(path)} -> {out}  ({len(msgs)} messages, {chain[0].get('timestamp','')[:10]} .. {chain[-1].get('timestamp','')[:10]})")
 
-main()
+if sys.argv[1] == "--mask":
+    mask_files(sys.argv[2:])
+else:
+    main()

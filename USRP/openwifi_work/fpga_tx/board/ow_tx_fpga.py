@@ -6,7 +6,7 @@
 
 Run on the board as root (loading an overlay needs it). Python 3.6 / PYNQ 2.6:
   sudo -i python3 /home/xilinx/jupyter_notebooks/ow_tx/ow_tx_fpga.py --file /home/xilinx/jupyter_notebooks/ow_tx/input.png
-Options: --mcs 0..7 (default 4), --chunk bytes per packet (512), --mem-dir DIR (send ready .mem files instead).
+Options: --mcs 0..7 (default 7, short GI: the graduation-fpga spec), --chunk bytes per packet (1024), --mem-dir DIR (send ready .mem files instead).
 The program prints a SHA-256 of all samples; the laptop compares it with the Verilog simulation.
 """
 import argparse
@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- packets, as image_to_mem.py
 NDBPS = [26, 52, 78, 104, 156, 208, 234, 260]
-MAC = bytes([0x08, 0x00, 0x00, 0x00]) + bytes([0x42] * 6) + bytes([0x23] * 6) + bytes([0xFF] * 6)
+MAC = bytes([0x08, 0x00, 0x00, 0x00]) + b"\xff" * 6 + bytes.fromhex("001122334455") * 2   # = graduation-fpga pynq_tx_image.MAC_HDR
 
 
 def ht_sig_crc(bits34):
@@ -64,7 +64,7 @@ def packets(data, mcs=4, sgi=0, chunk=512):
     total = math.ceil(len(data) / chunk)
     out = []
     for k in range(total):
-        body = MAC + struct.pack("<H", (k & 0xFFF) << 4) + struct.pack(">HH", k, total) + data[k * chunk:(k + 1) * chunk]
+        body = MAC + struct.pack("<H", (k & 0xFFF) << 4) + struct.pack("<HH", k, total) + data[k * chunk:(k + 1) * chunk]
         length = len(body) + 4
         words = [l_sig(mcs, length, sgi), ht_sig(mcs, length, sgi, 0x07)]
         pad = body + bytes(-len(body) % 8)
@@ -137,9 +137,9 @@ def main():
     ap = argparse.ArgumentParser(description="openofdm_tx in the FPGA: file -> IQ samples")
     ap.add_argument("--file", help="file to send (cut into packets on the board)")
     ap.add_argument("--mem-dir", help="send these ready .mem files instead")
-    ap.add_argument("--mcs", type=int, default=4, choices=range(8))
-    ap.add_argument("--sgi", type=int, default=0, choices=(0, 1))
-    ap.add_argument("--chunk", type=int, default=512)
+    ap.add_argument("--mcs", type=int, default=7, choices=range(8))       # graduation-fpga: HT MCS7, short GI
+    ap.add_argument("--sgi", type=int, default=1, choices=(0, 1))
+    ap.add_argument("--chunk", type=int, default=1024)
     ap.add_argument("--bit", default=os.path.join(HERE, "ow_tx.bit"))
     ap.add_argument("--out", default=HERE, help="folder for iq.bin and iq_info.json")
     a = ap.parse_args()
@@ -169,6 +169,11 @@ def main():
     iq = np.concatenate(all_iq)
     os.makedirs(a.out, exist_ok=True)
     iq.tofile(os.path.join(a.out, "iq.bin"))
+    # tx_iq.bin = what graduation-fpga pynq_tx_image.py writes: the tx_intf output (openofdm_tx * bb_gain 250 >> 7,
+    # tx_iq_intf.v), int16 I,Q interleaved, 400 zero samples between packets
+    gap = np.zeros((400, 2), np.int16)
+    txi = [np.right_shift(p.astype(np.int32) * 250, 7).astype(np.int16) for p in all_iq]
+    np.concatenate([x for p in txi for x in (p, gap)]).tofile(os.path.join(a.out, "tx_iq.bin"))
     info.update(samples=counts, expected=expected, sha256=sha.hexdigest(),
                 peak=int(np.abs(iq.astype(np.int32)).max()))
     json.dump(info, open(os.path.join(a.out, "iq_info.json"), "w"))
@@ -176,7 +181,7 @@ def main():
     print("FPGA TX: %d packets, %d samples in %.2f s, sample counts %s, peak %d" % (
         len(pk), len(iq), dt, "all as expected" if good else "WRONG", info["peak"]), flush=True)
     print("SHA-256 of all samples: %s" % info["sha256"], flush=True)
-    print("written: %s/iq.bin and iq_info.json" % a.out, flush=True)
+    print("written: %s/iq.bin, tx_iq.bin and iq_info.json" % a.out, flush=True)
     print("RESULT: %s" % ("PASS" if good else "FAIL"), flush=True)
 
 

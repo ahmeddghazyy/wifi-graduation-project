@@ -28,7 +28,7 @@
 | UHD type | `usrp2` | `usrp2` |
 | Firmware / FPGA | FW **12.4** / FPGA **11.1** | FW **12.4** / FPGA **11.1** |
 | Daughterboard | **UBX-40 v2** | **UBX-40 v2** |
-| متوصل بلاب | لاب أحمد (ROG) | لاب ملك (Latitude 7400) |
+| متوصل بلاب | لاب أحمد (ROG) | لاب [teammate] (Latitude 7400) |
 
 ### مواصفات الـ UBX-40 v2 (على N210)
 - **مدى التردد:** من 10 MHz لـ 6000 MHz، يعني بيغطي 5.89 GHz، وكمان نطاق 802.11ah اللي تحت 1 GHz.
@@ -46,9 +46,9 @@
 - المسافة بين الهوائيين حالياً حوالي **1 متر**.
 
 ### التوصيل بالشبكة
-| | لاب الـ RX (أحمد) | لاب الـ TX (ملك) |
+| | لاب الـ RX (أحمد) | لاب الـ TX ([teammate]) |
 |---|---|---|
-| الجهاز | ASUS ROG Zephyrus G15 GA503RM | Dell Latitude 7400 (user `malak-hussien`) |
+| الجهاز | ASUS ROG Zephyrus G15 GA503RM | Dell Latitude 7400 (user `[teammate]-hussien`) |
 | كارت الشبكة | منفذ Ethernet داخلي **`eno1`** | **USB3 → Gigabit adapter** اسمه `enx6c1ff759e281`، بيشتغل 1000 Mb/s |
 | IP اللاب | **192.168.10.1/24**، Static (IPv4 Manual) | **192.168.10.1/24**، Static |
 | الـ USRP | 192.168.10.100 | 192.168.10.101 |

@@ -29,9 +29,9 @@ Conversation between Ahmed and Claude Code (title on the laptop: "FPGA"). Only t
 
 أحفظ في الـ memory النتايج اللي هتفيدنا في المرات الجاية:
 
-**مكتوب لـ:** ملك (لاب الـ TX). أقصد [README_TX.md](wifi_examples/mcs4_3m/README_TX.md) والحزمة [mcs4_tx.zip](wifi_examples/mcs4_3m/mcs4_tx.zip).
+**مكتوب لـ:** [teammate] (لاب الـ TX). أقصد [README_TX.md](wifi_examples/mcs4_3m/README_TX.md) والحزمة [mcs4_tx.zip](wifi_examples/mcs4_3m/mcs4_tx.zip).
 
-كل حاجة جاهزة في فولدر جديد [mcs4_3m](wifi_examples/mcs4_3m/)، والملفات القديمة ما لمستهاش. جرّبت الكود على الـ N210 بتاعك من خلال الـ **CAL loopback الداخلي** (gain واطي، من غير الهوائي). اللينك على الهوا **لسه ما اتجربش**، لأن الـ TX عند ملك.
+كل حاجة جاهزة في فولدر جديد [mcs4_3m](wifi_examples/mcs4_3m/)، والملفات القديمة ما لمستهاش. جرّبت الكود على الـ N210 بتاعك من خلال الـ **CAL loopback الداخلي** (gain واطي، من غير الهوائي). اللينك على الهوا **لسه ما اتجربش**، لأن الـ TX عند [teammate].
 
 ## القرارات
 - **التردد: 5180 MHz (channel 36).** الـ 2.4 GHz زحمة جداً: من 19% لـ 71% من النوافذ اللي بطول فريم فيها تداخل. channel 36 كان 0% في الـ scan، و0.2% في قياس 12 ثانية. وبيبعد 80 MHz عن واي فاي لابك (5260).
@@ -46,8 +46,8 @@ Conversation between Ahmed and Claude Code (title on the laptop: "FPGA"). Only t
 5. **⚠️ هوائي لاب الـ TX:** قياس الـ 1 م القديم أضعف بحوالي 40 dB من المتوقع. والهوائي بتاع الـ TX كان مكتوب عنه "reported" ومحدش قاسه. لو متركّب على RX2 أو مرخي، 16-QAM على 3 م مش هيشتغل. عشان كده **أول خطوة هي `antenna_check.py`**.
 
 ## الخطوات
-### 1) لاب ملك (مرة واحدة)
-انقل `mcs4_tx.zip` على لاب ملك في Downloads (فلاشة أو واتساب)، وبعدها:
+### 1) لاب [teammate] (مرة واحدة)
+انقل `mcs4_tx.zip` على لاب [teammate] في Downloads (فلاشة أو واتساب)، وبعدها:
 ```bash
 cd ~ && unzip -o ~/Downloads/mcs4_tx.zip
 ```
@@ -57,7 +57,7 @@ cd ~/mcs4_tx && python3 antenna_check.py
 لازم يقول `OK: the antenna is on TX/RX (RF1)`. لو قال PROBLEM، ركّبوا الهوائي على **RF1 (TX/RX)** وشدّوه، وعيدوا الفحص.
 
 ### 2) ضبط الـ gain (الـ TX الأول)
-لاب ملك (سيبيه شغال):
+لاب [teammate] (سيبيه شغال):
 ```bash
 cd ~/mcs4_tx && python3 tx_mcs4.py --sweep
 ```
@@ -65,14 +65,14 @@ cd ~/mcs4_tx && python3 tx_mcs4.py --sweep
 ```bash
 cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 rx_gain_sweep.py
 ```
-في الآخر هيطبع أحسن TX gain وRX gain، وبيكتب الأمر اللي ملك تشغله. بعدها ملك تعمل Ctrl+C.
+في الآخر هيطبع أحسن TX gain وRX gain، وبيكتب الأمر اللي [teammate] تشغله. بعدها [teammate] تعمل Ctrl+C.
 
 ### 3) نقل الصورة (الـ RX الأول)
 لابك:
 ```bash
 cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 image_rx_mcs4.py
 ```
-لاب ملك: **الأمر اللي الـ sweep طبعه** (انسخه من الشاشة). السكريبت بيقف لوحده بعد آخر فريم، والنتيجة في `run_*/`: `received.png` و`report.txt` (PER وSNR وEVM) و`constellation.png` (قارنها بـ Phase 1).
+لاب [teammate]: **الأمر اللي الـ sweep طبعه** (انسخه من الشاشة). السكريبت بيقف لوحده بعد آخر فريم، والنتيجة في `run_*/`: `received.png` و`report.txt` (PER وSNR وEVM) و`constellation.png` (قارنها بـ Phase 1).
 
 قبل كل حاجة: اقفلوا أي GRC شغال على الـ USRP.
 
@@ -97,7 +97,7 @@ cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 image_rx_
 - **GRC مفتوح على `wifi_rx.grc` القديم** (5.89 GHz، من غير device address). ما تدوسش Run فيه.
 
 ## الترتيب
-**1) لاب ملك** (مرة واحدة، والـ zip في Downloads):
+**1) لاب [teammate]** (مرة واحدة، والـ zip في Downloads):
 ```bash
 python3 -m zipfile -e ~/Downloads/mcs4_tx.zip ~
 ```
@@ -106,20 +106,20 @@ cd ~/mcs4_tx && python3 antenna_check.py
 ```
 لازم يقول `OK: the antenna is on TX/RX (RF1)`.
 
-**2) الـ sweep**: ملك الأول، وانت بعدها (حوالي 1.5 دقيقة):
+**2) الـ sweep**: [teammate] الأول، وانت بعدها (حوالي 1.5 دقيقة):
 ```bash
 cd ~/mcs4_tx && python3 tx_mcs4.py --sweep
 ```
 ```bash
 cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 rx_gain_sweep.py
 ```
-لما يخلص، لاب ملك Ctrl+C.
+لما يخلص، لاب [teammate] Ctrl+C.
 
 **3) الصورة**: انت الأول:
 ```bash
 cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 image_rx_mcs4.py
 ```
-وبعدها لاب ملك بالأمر اللي الـ sweep طبعه عندك في الآخر (ابعته ويتنسخ زي ما هو). الإرسال بياخد حوالي 20 ثانية، والاستقبال بيقف لوحده.
+وبعدها لاب [teammate] بالأمر اللي الـ sweep طبعه عندك في الآخر (ابعته ويتنسخ زي ما هو). الإرسال بياخد حوالي 20 ثانية، والاستقبال بيقف لوحده.
 
 ## علامات النجاح
 | الخطوة | لازم تشوف |
@@ -130,7 +130,7 @@ cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 image_rx_
 
 لو الـ sweep ما استقبلش ولا فريم، أو قال `TOO SMALL`: **ما تكملش للصورة**، وابعتلي اللي ظهر.
 
-صلّحت حاجة في الـ [README_TX.md](wifi_examples/mcs4_3m/README_TX.md): كنت كاتب لملك بصيغة المؤنث من غير ما أعرف، وبقت محايدة. وشلت منه رقم gain مثال كان ممكن يتنسخ غلط. الـ scripts نفسها ما اتغيرتش، فلو الـ zip وصل لملك قبل كده مش لازم يتبعت تاني.
+صلّحت حاجة في الـ [README_TX.md](wifi_examples/mcs4_3m/README_TX.md): كنت كاتب [teammate] بصيغة المؤنث من غير ما أعرف، وبقت محايدة. وشلت منه رقم gain مثال كان ممكن يتنسخ غلط. الـ scripts نفسها ما اتغيرتش، فلو الـ zip وصل [teammate] قبل كده مش لازم يتبعت تاني.
 
 ---
 
@@ -4513,7 +4513,7 @@ i want to share these chat in repo githup with my friend can you make it
 
 ## راجعت الخصوصية
 - **مش موجود:** إيميلك، passwords أو tokens، أسماء شبكات الجامعة، الصور، ناتج الأوامر الداخلي، والداتا المشفّرة.
-- **موجود:** اسم `[TX laptop user]` (39 مرة، معظمها في مسارات) واسم ملك (14 مرة)، ومسارات لابك وأرقام الـ USRP. **لو الـ repo هيبقى Public، خد إذنهم** أو قولّي أشيل الأسماء.
+- **موجود:** اسم `[TX laptop user]` (39 مرة، معظمها في مسارات) واسم [teammate] (14 مرة)، ومسارات لابك وأرقام الـ USRP. **لو الـ repo هيبقى Public، خد إذنهم** أو قولّي أشيل الأسماء.
 
 راجعت ده ببحث آلي، فبص عليه بسرعة قبل الرفع.
 
@@ -4572,7 +4572,7 @@ code "/home/ahmed/Graduation Project 2/wifi_usrp_chat"
 **مش جواه:** ناتج الأوامر الداخلي، والصور اللي بعتها في الشات، و`openwifi`. وبحثت آلياً ومفيش passwords ولا tokens ولا إيميلات.
 
 ## خد بالك
-- أسماء `[TX laptop user]` وملك موجودة في الشات، فخليه **Private**.
+- أسماء `[TX laptop user]` [teammate] موجودة في الشات، فخليه **Private**.
 - **لما السيستم يتنقل ما ترفعش الـ key** مع الكود.
 - الـ commit متسجل باسم "Ahmed" من غير إيميلك.
 - لو الشات أو الملفات اتغيرت بعدين، قولّي وأنا أحدّث الفولدر، وبعدها تدوس **Sync Changes**.
@@ -4785,7 +4785,7 @@ mkdir -p "/home/ahmed/Graduation Project 2/wifi_examples/grc_secure/keyblob" && 
 فاهم، الصورة من لاب الـ TX والملف لسه مجاش هنا. هناك ملفين بنفس الاسم وعايزين واحد بس. **ما تختارش بإيدك، الأمر هيختار بالـ md5.**
 
 ## على لاب الـ TX
-**1) ينسخ الملف الصح على الـ Desktop.** القفل معناه إن الملف ملك root، وده المفروض ما يمنعش النسخ:
+**1) ينسخ الملف الصح على الـ Desktop.** القفل معناه إن الملف [teammate] root، وده المفروض ما يمنعش النسخ:
 ```bash
 f=$(find ~ -name latent_keyblob.bin -exec md5sum {} + 2>/dev/null | grep ^0c19f13a517de1c85615adfacceac4b2 | head -1 | cut -c35-); if [ -n "$f" ]; then cp "$f" ~/Desktop/latent_keyblob.bin && echo "OK: $f"; else echo "NOT FOUND"; fi
 ```
@@ -5280,7 +5280,7 @@ sudo python3 ~/Downloads/uart_link.py run "cd /home/xilinx/jupyter_notebooks && 
 
 ## 5) الـ flowgraphs الموجودة (ما اتجربتش على الهوا)
 - [usrp_rx_to_file.grc](gnuradio/usrp_rx_to_file.grc): لابك، USRP ‏`.100`، ‏20e6، ‏5.22 GHz، gain ‏0.8، بيسجّل ثانيتين.
-- [verilog_tx_to_usrp.grc](gnuradio/verilog_tx_to_usrp.grc): لاب الـ TX، USRP ‏`.101`، gain ‏0.7، بيكرر الملف. **مسار الملف فيه قديم** (`/home/malak-hussien/…`)، ولاب الـ TX دلوقتي `[TX laptop user]`.
+- [verilog_tx_to_usrp.grc](gnuradio/verilog_tx_to_usrp.grc): لاب الـ TX، USRP ‏`.101`، gain ‏0.7، بيكرر الملف. **مسار الملف فيه قديم** (`/home/[teammate]-hussien/…`)، ولاب الـ TX دلوقتي `[TX laptop user]`.
 
 ## 6) حاجات لازم تاخد بالك منها
 1. **الـ SNR على الهوا ممكن ما يكفيش MCS4.** حسب قياساتنا، 16-QAM 3/4 محتاج حوالي 19–21 dB. لينكنا على الهوا كان 15–16 dB على 10 MHz، وفي مرات وصل 24 dB. لما العرض يبقى 20 MHz الـ noise بيزيد حوالي 3 dB. فـ MCS0 أو 1 أأمن لأول تجربة. (تقدير، مش متأكد.)
@@ -5544,3 +5544,107 @@ ls -l /dev/ttyUSB0 && cd ~/openwifi_work/scripts && ./14_fpga_tx_board.sh
 
 ## في نفس الوقت
 لو تحب، أبدأ أعمل تصميم الـ RX (المرحلة 2) دلوقتي وإنت بتجرب المرحلة 1.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-09 11:42 UTC
+
+https://github.com/medhatz1/openwifi-hw/tree/medhat-work
+
+في ريبو في الكود ده و المفروض انه ببلك و اقدر ادخل عليه عادي بس لما بفتحه بيظهرلي ايرور فعاوزك تشوف كدا اي المشكله و تحاول تحلها
+
+---
+
+## 🤖 Claude  ·  2026-12-09 11:42 UTC
+
+هشوف الريبو بنفسي، وأبدأ بـ `git` و`gh` من هنا:
+
+الحساب `medhatz1` موجود، بس الريبو بيرجّع **404**. هشوف الحساب عليه أنهي ريبو public:
+
+ده ريبو تاني خالص (مشروع التشفير بتاعكم)، مش `openwifi-hw`. هشوف كمان هل فيه fork لـ openwifi باسم الحساب ده:
+
+المشكلة مش عندك. **الريبو ده مش public.** GitHub بيرجّع "404 / Page not found" لأي حد مش صاحبه، حتى من غير ما يفتح أي branch.
+
+| الفحص | النتيجة |
+|---|---|
+| `github.com/medhatz1/openwifi-hw` (من اللاب هنا، ومن حسابك `ahmeddghazyy`) | ❌ ‏404 Not Found |
+| الحساب `medhatz1` | ✅ موجود |
+| ريبوهات الحساب الـ public | واحد بس: `graduation-fpga` (مشروع التشفير، مش openwifi) |
+| fork لـ `open-sdr/openwifi-hw` باسم الحساب | ❌ مفيش |
+
+لما GitHub يطلّع 404 لريبو مدحت شايفه عنده عادي، معناه واحدة من دول:
+1. **الريبو private**، وده الأغلب. مدحت شايفه لأنه داخل بحسابه هو، وأي حد تاني بيشوف 404.
+2. الاسم أو اللينك مختلف عن الحقيقي.
+3. الريبو لسه ما اترفعش، أو اتمسح.
+
+**الحل في إيد مدحت، مش عندنا.** ابعتله الرسالة دي:
+
+---
+مكتوب لـ: مدحت
+
+> ريبو `openwifi-hw` بيفتح عندك بس، لأنه private. أي حد تاني بيشوف 404. اختار حل من الاتنين:
+> - **تخليه public:** في الريبو ادخل Settings ← General ← انزل لآخر الصفحة (Danger Zone) ← Change visibility ← Public.
+> - **أو تضيفني:** Settings ← Collaborators ← Add people ← اكتب `ahmeddghazyy`، وأنا أقبل الدعوة من الإيميل.
+>
+> وكمان اتأكد إن الـ branch `medhat-work` مرفوع (`git push -u origin medhat-work`).
+
+---
+
+أول ما يعمل أي واحد فيهم، قولّي وأنا أنزّل الكود وأشوفه.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-09 11:48 UTC
+
+https://github.com/medhatz1/graduation-fpga
+طب جرب ده
+
+---
+
+## 🤖 Claude  ·  2026-12-09 11:48 UTC
+
+ده ريبو public وبيفتح عادي. هنزّله في فولدر مؤقت لوحده (من غير ما أشغّل أي حاجة منه) وأشوف فيه إيه:
+
+التنزيل بطيء. في الوقت ده هقرا الملفات المهمة مباشرة من GitHub API:
+
+أهم حاجة في الريبو ملفات الـ `docs/` اللي بتوصف خطة الـ openwifi والـ GNU Radio والـ side channel. هقراها كلها:
+
+دلوقتي فهمت المواصفات كلها. قبل ما أعدّل، هتأكد من نقطة واحدة في كود الـ RX: الـ `Fc_in_MHz` بيتظبط منين على البورد:
+
+الـ simulation المرجعية الجديدة (MCS7 + SGI) لسه شغالة في الخلفية. أول ما تخلص، هشغّل عليها 3 حاجات:
+1. مقارنة تصميم الـ FPGA بالمرجع، sample بـ sample.
+2. السلسلة الكاملة GNU Radio ← Verilog RX.
+3. الـ MD5 بتاع الصورة.
+
+وبعدها هبعتلك النتيجة.
+
+الـ TX طلّع الـ 66 packet بالأعداد الصح، بس الـ RX **ما استلمش ولا packet**. هشوف بيفشل فين:
+
+الجلسة التانية كانت كتبت الجزء ده من الـ README من جديد، فمفيش حاجة محتاجة تتصلح. ومش هلمس أي ملف تاني.
+
+## وقفت التعديل: فيه جلستين شغالين على نفس المشروع
+الساعة 13:52 فتحت **جلسة Claude تانية** في VS Code، وقلتلها إن ريبو `openwifi-hw` بتاع مدحت بقى public، وطلبت منها نفس الطلب. الجلستين كانوا بيعدّلوا نفس الملفات في `openwifi_work` في نفس الوقت.
+
+- **الجلسة التانية هي اللي لازم تكمل.** هي نزّلت كود مدحت الحقيقي (Stage 5، و`pynq_tx_image.py`، و`pynq_rx_iq.py`، و`rx_iq_dma_in.v`)، وظبطت المشروع منه مباشرة. أنا كنت شغال من ملفات الـ docs بس.
+- **مفيش حاجة باظت.** الجلسة التانية بنت فوق تعديلاتي (المواصفات MCS7 + Short GI + 1024 بايت، والدخل بتاع الـ side channel وملفات int16، و`rx_iq.bin`)، وظبطت الباقي من الكود الحقيقي: الـ MAC header بقى نفس اللي في `pynq_tx_image.py`، و`tx_scale` بقى 1.0 + gain الـ `tx_intf` ‏(250 >> 7). اتأكدت إن `build_ow_grc.py` بيتبني من غير أخطاء، وإن الـ selftest بتاع `image_to_mem.py` بيعدّي.
+- **الـ simulation اللي عندي فشلت (0 من 66)، بس ده مش bug.** الريسيفر فك الـ 66 packet كلهم والـ FCS سليم. الفشل جه لأن التشغيل بدأ قبل ما الجلسة التانية تغيّر الـ MAC header وخلص بعده، فالسكريبت اللي بيبني الصورة ما عرفش الـ packets.
+
+## حاجة مهمة لقيتها، ابعتها لمدحت أو قولها للجلسة التانية
+الـ `Fc_in_MHz` بتاع `openofdm_rx` متوصل بـ **register الـ xpu ‏`slv_reg4[15:0]`**. اتأكدت منها من `system.bd` بتاعة ZC702: الـ net اسمه `xpu_0_channel`. الريسيفر بيستخدم الرقم ده في تعويض الـ SFO.
+
+ملف مدحت بيقول إن الـ register ده "بيفرق مع الـ AD9361 بس"، والكلام ده مش صح. **لازم يتكتب فيه تردد الـ USRP** (مثلاً 5220)، مش 2412 اللي في الـ testbench، وإلا الريسيفر ممكن يفشل على الهوا.
+
+## اقتراحي
+اقفل الجلسة دي **أو** التانية، وكمل في واحدة بس. الأحسن تكمل في **التانية**، لأن معاها كود مدحت. وقولها على نقطة الـ `Fc_in_MHz` لو مش عارفاها.
+
+---
+
+## 🧑 Ahmed  ·  2026-12-20 20:22 UTC
+
+تمام ماشي بس هل اقدر انقل كل الي في الشات التاني و يبقا لالتنين في الشات التاني؟
+
+---
+
+## 🤖 Claude  ·  2026-12-20 20:22 UTC
+
+Nothing was sent: this session can't continue on your current sign-in. To continue it here, sign in again with the account or API key it belongs to. To keep your current sign-in, start a new session, or run /fork to continue in a copy. The copy sends this session's earlier messages with your current sign-in.

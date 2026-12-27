@@ -57,7 +57,7 @@ dot11_tx_tb اشتغل في xsim على التلات test vectors، وعدد ا�
 2. adi-hdl كان على main (محتاج Vivado 2025.1). اتعمل prepare_adi_lib.sh من جديد على 2022_R2 (commit 7ea497b6c): 102 library كلهم OK في 49 دقيقة.
 3. اتعمل packaging يدوي غلط (ip/fix_all_ips.tcl، ip/repack_all.tcl)، واتعدّل system.bd، واتمسح system_wrapper.v. كل ده رجع لأصله.
 4. openofdm_rx رجع للـ commit المثبّت 2bb3ad1.
-5. Viterbi license: اتعملت Hardware Evaluation لمدة 120 يوم (لحد 17-mar-2027)، Host ID = Ethernet MAC eno1 5811223f76c4. متثبتة في ~/.Xilinx/Xilinx.lic واتأكدنا إنها شغالة ("IP is not locked"). تنبيه: الـ evaluation core بيقف بعد فترة تشغيل على البورد، والحل restart أو إعادة تحميل الـ bitstream.
+5. Viterbi license: اتعملت Hardware Evaluation لمدة 120 يوم (لحد 17-mar-2027)، Host ID = Ethernet MAC eno1 [MAC removed]. متثبتة في ~/.Xilinx/Xilinx.lic واتأكدنا إنها شغالة ("IP is not locked"). تنبيه: الـ evaluation core بيقف بعد فترة تشغيل على البورد، والحل restart أو إعادة تحميل الـ bitstream.
 
 الخطوات اللي اتعملت:
 - git branch: build/vivado-2022-fix (الـ master زي ما هو، ومفيش أي commit).

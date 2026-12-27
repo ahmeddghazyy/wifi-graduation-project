@@ -1,6 +1,6 @@
 # Task: install and run the TX side of our new ACK/NACK (ARQ) image link
 
-You are helping on the **TX laptop** (user `youssef_shebl`). The RX laptop is ready and its owner is waiting. Please install one new GNU Radio flowgraph here, run it, and report back. Reply to me in Egyptian Arabic, with copy-ready commands. If you cannot run commands yourself, give me one command at a time and wait for its output.
+You are helping on the **TX laptop** (user `[TX laptop user]`). The RX laptop is ready and its owner is waiting. Please install one new GNU Radio flowgraph here, run it, and report back. Reply to me in Egyptian Arabic, with copy-ready commands. If you cannot run commands yourself, give me one command at a time and wait for its output.
 
 ## What this is
 A new system, in a new folder `~/grc_arq`. The working image link in `~/grc_5ghz` stays as it is: do not touch it.
@@ -33,8 +33,8 @@ unzip -n ~/Downloads/grc_arq_tx.zip -d ~ && md5sum ~/grc_arq/arq_tx.grc ~/grc_ar
 ```
 Expected:
 ```
-dd801082edf8491ac7c9e0fd260a165c  /home/youssef_shebl/grc_arq/arq_tx.grc
-56c46dbae27c8f040a9cbebb2abe1787  /home/youssef_shebl/grc_arq/input.png
+dd801082edf8491ac7c9e0fd260a165c  /home/[TX laptop user]/grc_arq/arq_tx.grc
+56c46dbae27c8f040a9cbebb2abe1787  /home/[TX laptop user]/grc_arq/input.png
 ```
 If an md5 is different, stop and tell me (wrong or old zip).
 

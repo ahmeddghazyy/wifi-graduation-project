@@ -64,14 +64,14 @@ class ow_tx(gr.top_block, Qt.QWidget):
         ##################################################
         # Variables
         ##################################################
-        self.fc_mhz = fc_mhz = 5220
-        self.tx_scale = tx_scale = 2.0
+        self.fc_mhz = fc_mhz = 2412
+        self.tx_scale = tx_scale = 1.0
         self.tx_gain = tx_gain = 0.7
         self.samp_rate = samp_rate = 20e6
         self.lo_offset = lo_offset = 0
         self.interval_ms = interval_ms = 2.0
         self.freq = freq = fc_mhz * 1e6
-        self.files = files = '/home/ahmed/openwifi_work/results/image_mcs4_snr25/tx/iq/tx_*.txt'
+        self.files = files = '/home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx/iq/tx_*.txt'
 
         ##################################################
         # Blocks
@@ -143,7 +143,7 @@ class ow_tx(gr.top_block, Qt.QWidget):
 
         self._tx_view_win = sip.wrapinstance(self.tx_view.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._tx_view_win)
-        self.ow_source = ow_source.blk(files=files, tx_scale=tx_scale, pad_front=100, pad_tail=1000, repeat=1, max_packets=0, fill_gaps=False, interval_ms=interval_ms, lead_samples=0, samp_rate=samp_rate, stop_when_done=False)
+        self.ow_source = ow_source.blk(files=files, fmt='auto', tx_scale=tx_scale, txt_bb_gain=250, pad_front=100, pad_tail=1000, repeat=1, max_packets=0, fill_gaps=False, interval_ms=interval_ms, lead_samples=0, samp_rate=samp_rate, stop_when_done=False)
         self.burst_timer = burst_timer.blk(delay=0.1, interval_ms=interval_ms, samp_rate=samp_rate)
 
 

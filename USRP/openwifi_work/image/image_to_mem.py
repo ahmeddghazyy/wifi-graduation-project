@@ -7,16 +7,17 @@
   word 2.. : PSDU bytes, 8 per word, first byte in bits 7:0. The last 4 bytes of the PSDU
              (the FCS) are NOT in the file: dot11_tx computes and appends them (line 326).
 
-PSDU = 24-byte 802.11 data MAC header + [chunk index u16 BE][total chunks u16 BE] + data + FCS.
+PSDU = 24-byte 802.11 data MAC header + [chunk index u16 LE][total chunks u16 LE] + data + FCS, exactly as
+graduation-fpga pynq_tx_image.py make_packets(): data frame, addr1 broadcast, addr2 = addr3 = 00:11:22:33:44:55.
 
 Examples:
   python3 image_to_mem.py --selftest
-  python3 image_to_mem.py --file "/home/ahmed/Graduation Project 2/input.png" --outdir mem --mcs 4
+  python3 image_to_mem.py --file "/home/ahmed/Graduation Project 2/input.png" --outdir mem --mcs 7 --sgi 1 --chunk 1024
 """
 import argparse, hashlib, json, math, os, struct, sys
 
 NDBPS = [26, 52, 78, 104, 156, 208, 234, 260]
-MAC = (bytes([0x08, 0x00, 0x00, 0x00]) + bytes([0x42] * 6) + bytes([0x23] * 6) + bytes([0xFF] * 6))
+MAC = bytes([0x08, 0x00, 0x00, 0x00]) + b"\xff" * 6 + bytes.fromhex("001122334455") * 2   # = pynq_tx_image.MAC_HDR
 VEC = "/home/ahmed/openwifi_work/ip/openofdm_tx/unit_test/test_vec/"
 
 def ht_sig_crc(bits34):
@@ -65,9 +66,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--selftest", action="store_true")
     p.add_argument("--file"); p.add_argument("--outdir")
-    p.add_argument("--mcs", type=int, default=4, choices=range(8))
-    p.add_argument("--sgi", type=int, default=0, choices=(0, 1))
-    p.add_argument("--chunk", type=int, default=512)
+    p.add_argument("--mcs", type=int, default=7, choices=range(8))   # graduation-fpga: HT MCS7, short GI
+    p.add_argument("--sgi", type=int, default=1, choices=(0, 1))
+    p.add_argument("--chunk", type=int, default=1024)   # PSDU 1058 B = 3096 samples: fits the 4095-sample side_ch capture
     p.add_argument("--max-chunks", type=int, default=0, help="only write the first N packets (quick test)")
     a = p.parse_args()
     if a.selftest:
@@ -78,7 +79,7 @@ def main():
     n = min(total, a.max_chunks) if a.max_chunks else total
     sizes = []
     for k in range(n):
-        body = MAC + struct.pack("<H", (k & 0xFFF) << 4) + struct.pack(">HH", k, total) + data[k * a.chunk:(k + 1) * a.chunk]
+        body = MAC + struct.pack("<H", (k & 0xFFF) << 4) + struct.pack("<HH", k, total) + data[k * a.chunk:(k + 1) * a.chunk]
         length = len(body) + 4
         words = [l_sig(a.mcs, length, a.sgi), ht_sig(a.mcs, length, a.sgi, 0x07)]
         pad = body + bytes(-len(body) % 8)

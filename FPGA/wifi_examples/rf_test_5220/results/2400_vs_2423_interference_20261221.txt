@@ -1,0 +1,32 @@
+21-12-2026, ~30 cm, TX 32148DC (gain 0.9 scale 0.7, continuous file source), RX 32148CF. Interference with TX off (RX gain 0.7):
+  2400: busy 10.5% (strong ch1 AP -26 dBFS 8.4%, BLE 2402 1.6%), 2417: busy 10.3% (strong ch1 AP 9.4%), 2423: busy 25.6% (weak WiFi -53 dBFS 21%, strong ch1 edge 3.1%)
+  University APs ([university network]) on ch1 2412 at 94% signal, ch6 at 65%.
+RX gain sweep at 2400 (15:27-15:30): SNR ~33 dB flat, EVM -26..-28.6, FCS 90-97% with no trend -> not RX limited
+
+2423 MHz (15:46-15:48):
+RX gain |  dB  | noise dBFS | signal dBFS | peak dBFS | busy%% other | SNR   | EVM   | HT-SIG | FCS ok
+  0.80  | 30.4 |      -37.6 |       -18.0 |      -7.1 |        4.3 |  36.6 | -29.3 | 200/200 | 153/200 (76%)
+  0.70  | 26.6 |      -41.9 |       -21.8 |     -10.6 |        3.5 |  37.0 | -30.0 | 199/199 | 167/199 (84%)
+done 15:48:07
+waiting for the TX at 2423 MHz ...
+15:46:35  check 1: our packets in 0.7 s: 1
+15:46:38  check 2: our packets in 0.7 s: 30
+15:46:41  check 3: our packets in 0.7 s: 12
+15:46:44  check 4: our packets in 0.7 s: 8
+15:46:47  check 5: our packets in 0.7 s: 1
+15:46:50  check 6: our packets in 0.7 s: 3137
+
+RX gain |  dB  | noise dBFS | signal dBFS | peak dBFS | busy%% other | SNR   | EVM   | HT-SIG | FCS ok
+  0.80  | 30.4 |      -37.6 |       -18.0 |      -7.1 |        4.3 |  36.6 | -29.3 | 200/200 | 153/200 (76%)
+  0.70  | 26.6 |      -41.9 |       -21.8 |     -10.6 |        3.5 |  37.0 | -30.0 | 199/199 | 167/199 (84%)
+done 15:48:07
+
+2472 vs 2400 back to back (same GUI, frequency switched live), 21-12-2026:
+2472 MHz (15:54-15:56):
+  0.80  | 30.4 |      -39.2 |       -20.3 |      -9.6 |        0.0 |  35.4 | -28.1 | 200/200 | 181/200 (90%)
+  0.70  | 26.6 |      -43.0 |       -24.8 |     -14.1 |        0.7 |  34.8 | -26.9 | 200/200 | 171/200 (86%)
+done 15:56:03
+2400 MHz (15:57-15:58):
+  0.80  | 30.4 |      -40.9 |       -21.1 |     -10.1 |        2.9 |  34.8 | -30.1 | 200/200 | 189/200 (94%)
+  0.70  | 26.6 |      -45.6 |       -25.5 |     -14.7 |        8.4 |  34.5 | -30.0 | 200/200 | 197/200 (98%)
+done 15:58:47

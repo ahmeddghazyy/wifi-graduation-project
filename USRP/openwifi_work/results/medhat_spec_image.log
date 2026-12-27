@@ -1,0 +1,126 @@
+tx_intf: MCS0 len 100 SGI 1  HT-SIG match  L-SIG differs (known: repo vector uses another L-SIG length)
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: MCS7 len 100 SGI 1  HT-SIG match  L-SIG match
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte8176: MCS7 len 8176 SGI 1  HT-SIG match  L-SIG match
+SELFTEST PASS
+/home/ahmed/Graduation Project 2/input.png: 67476 bytes -> 66/66 packets, MCS7 SGI, 3096 samples in the first packet, 2880 in the last
+=== compiling TX
+    regression tx_intf: identical to repo testbench
+    regression ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: identical to repo testbench
+=== TX simulation of 66 packets
+TX_MULTI_DONE 66 packets
+    sample counts: all 66 match 802.11n
+wrote /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx.cfile: 336120 samples (16.81 ms at 20 MS/s), peak 0.901
+OW IQ SOURCE: 66 packets from 66 file(s) /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx/iq/tx_*.txt, peak 0.880, RMS 0.231 (float, 1.0 = USRP full scale)
+OW IQ SOURCE: done, 1 copies of 66 packets
+OW IQ SINK: 66 packets in /home/ahmed/openwifi_work/results/gnuradio_sim_snr30_cfo20000/sink/20261209_141048, SNR median 29.8 dB (min 29.4, max 30.4)
+=== RX simulation: 66 packets in 8 parallel jobs
+    0 s: 0/66 packets decoded, 0 FCS ok
+    10 s: 0/66 packets decoded, 0 FCS ok
+    20 s: 0/66 packets decoded, 0 FCS ok
+    30 s: 0/66 packets decoded, 0 FCS ok
+    40 s: 0/66 packets decoded, 0 FCS ok
+    50 s: 0/66 packets decoded, 0 FCS ok
+    60 s: 0/66 packets decoded, 0 FCS ok
+    70 s: 0/66 packets decoded, 0 FCS ok
+    80 s: 0/66 packets decoded, 0 FCS ok
+    90 s: 0/66 packets decoded, 0 FCS ok
+    100 s: 0/66 packets decoded, 0 FCS ok
+    110 s: 6/66 packets decoded, 6 FCS ok
+    120 s: 7/66 packets decoded, 7 FCS ok
+    130 s: 8/66 packets decoded, 8 FCS ok
+    140 s: 8/66 packets decoded, 8 FCS ok
+    150 s: 8/66 packets decoded, 8 FCS ok
+    160 s: 8/66 packets decoded, 8 FCS ok
+    170 s: 8/66 packets decoded, 8 FCS ok
+    180 s: 8/66 packets decoded, 8 FCS ok
+    190 s: 8/66 packets decoded, 8 FCS ok
+    200 s: 8/66 packets decoded, 8 FCS ok
+    210 s: 9/66 packets decoded, 9 FCS ok
+    220 s: 13/66 packets decoded, 13 FCS ok
+    230 s: 14/66 packets decoded, 14 FCS ok
+    240 s: 15/66 packets decoded, 15 FCS ok
+    250 s: 16/66 packets decoded, 16 FCS ok
+    260 s: 16/66 packets decoded, 16 FCS ok
+    270 s: 16/66 packets decoded, 16 FCS ok
+    280 s: 16/66 packets decoded, 16 FCS ok
+    290 s: 16/66 packets decoded, 16 FCS ok
+    300 s: 16/66 packets decoded, 16 FCS ok
+    310 s: 16/66 packets decoded, 16 FCS ok
+    320 s: 17/66 packets decoded, 17 FCS ok
+    330 s: 20/66 packets decoded, 20 FCS ok
+    340 s: 22/66 packets decoded, 22 FCS ok
+    350 s: 22/66 packets decoded, 22 FCS ok
+    360 s: 22/66 packets decoded, 22 FCS ok
+    370 s: 23/66 packets decoded, 23 FCS ok
+    380 s: 24/66 packets decoded, 24 FCS ok
+    390 s: 24/66 packets decoded, 24 FCS ok
+    400 s: 24/66 packets decoded, 24 FCS ok
+    410 s: 24/66 packets decoded, 24 FCS ok
+    420 s: 24/66 packets decoded, 24 FCS ok
+    430 s: 25/66 packets decoded, 25 FCS ok
+    440 s: 26/66 packets decoded, 26 FCS ok
+    450 s: 30/66 packets decoded, 30 FCS ok
+    460 s: 30/66 packets decoded, 30 FCS ok
+    470 s: 30/66 packets decoded, 30 FCS ok
+    480 s: 30/66 packets decoded, 30 FCS ok
+    490 s: 30/66 packets decoded, 30 FCS ok
+    500 s: 31/66 packets decoded, 31 FCS ok
+    510 s: 32/66 packets decoded, 32 FCS ok
+    520 s: 32/66 packets decoded, 32 FCS ok
+    530 s: 32/66 packets decoded, 32 FCS ok
+    540 s: 32/66 packets decoded, 32 FCS ok
+    550 s: 33/66 packets decoded, 33 FCS ok
+    560 s: 34/66 packets decoded, 34 FCS ok
+    570 s: 36/66 packets decoded, 36 FCS ok
+    580 s: 38/66 packets decoded, 38 FCS ok
+    590 s: 38/66 packets decoded, 38 FCS ok
+    600 s: 38/66 packets decoded, 38 FCS ok
+    610 s: 38/66 packets decoded, 38 FCS ok
+    620 s: 38/66 packets decoded, 38 FCS ok
+    630 s: 39/66 packets decoded, 39 FCS ok
+    640 s: 39/66 packets decoded, 39 FCS ok
+    650 s: 40/66 packets decoded, 40 FCS ok
+    660 s: 40/66 packets decoded, 40 FCS ok
+    670 s: 42/66 packets decoded, 42 FCS ok
+    680 s: 43/66 packets decoded, 43 FCS ok
+    690 s: 44/66 packets decoded, 44 FCS ok
+    700 s: 46/66 packets decoded, 46 FCS ok
+    710 s: 46/66 packets decoded, 46 FCS ok
+    720 s: 46/66 packets decoded, 46 FCS ok
+    730 s: 46/66 packets decoded, 46 FCS ok
+    740 s: 46/66 packets decoded, 46 FCS ok
+    750 s: 46/66 packets decoded, 46 FCS ok
+    760 s: 46/66 packets decoded, 46 FCS ok
+    770 s: 47/66 packets decoded, 47 FCS ok
+    780 s: 49/66 packets decoded, 49 FCS ok
+    790 s: 50/66 packets decoded, 50 FCS ok
+    800 s: 51/66 packets decoded, 51 FCS ok
+    810 s: 52/66 packets decoded, 52 FCS ok
+    820 s: 54/66 packets decoded, 54 FCS ok
+    830 s: 54/66 packets decoded, 54 FCS ok
+    840 s: 54/66 packets decoded, 54 FCS ok
+    850 s: 54/66 packets decoded, 54 FCS ok
+    860 s: 54/66 packets decoded, 54 FCS ok
+    870 s: 54/66 packets decoded, 54 FCS ok
+    880 s: 54/66 packets decoded, 54 FCS ok
+    890 s: 55/66 packets decoded, 55 FCS ok
+    900 s: 57/66 packets decoded, 57 FCS ok
+    910 s: 59/66 packets decoded, 59 FCS ok
+    920 s: 60/66 packets decoded, 60 FCS ok
+    930 s: 62/66 packets decoded, 62 FCS ok
+    940 s: 62/66 packets decoded, 62 FCS ok
+    950 s: 62/66 packets decoded, 62 FCS ok
+    960 s: 62/66 packets decoded, 62 FCS ok
+    970 s: 62/66 packets decoded, 62 FCS ok
+    980 s: 63/66 packets decoded, 63 FCS ok
+    990 s: 63/66 packets decoded, 63 FCS ok
+    1001 s: 64/66 packets decoded, 64 FCS ok
+    1011 s: 66/66 packets decoded, 66 FCS ok
+    1021 s: 66/66 packets decoded, 66 FCS ok
+sent 66 | decoded 66 | Verilog FCS ok 66 | Python CRC disagrees 0 | other stations 0
+image packets received 66/66   PER 0.00%
+bytes 67476/67476  identical 100.0000%
+MD5 sent     56c46dbae27c8f040a9cbebb2abe1787
+MD5 received 56c46dbae27c8f040a9cbebb2abe1787
+IMAGE 100% IDENTICAL
+time: 1023 s   results: /home/ahmed/openwifi_work/results/gnuradio_sim_snr30_cfo20000

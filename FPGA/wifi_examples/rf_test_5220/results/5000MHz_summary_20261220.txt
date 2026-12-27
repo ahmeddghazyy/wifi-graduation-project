@@ -1,0 +1,10 @@
+5000 MHz, 20 Msps, TX gain 1.0 scale 1.0 (USRP .101, ~+6 dB vs the 2462 run), RX gain 0.9 = 34.2 dB (USRP .100), ~1 m, antennas TX/RX
+Recording 70 s; TX ran from t = 41 s. 2 "O" overflow marks. No clipping.
+Noise floor        -65.7 dBFS        Signal  -40.0 dBFS
+SNR (L-LTF)        median 22.9 dB   (10 % 22.0, 90 % 24.0)
+EVM (data)         median -17.7 dB   CFO median -1.9 kHz
+Packets sent       500 / s;  detected 500 / s (100 %, band is quiet)
+Decoded sample     500 packets: HT-SIG ok 500, FCS ok 0  -> MCS7 fails: SNR/EVM too low (needs EVM about -24 dB on this hardware)
+Delivered          0 packets/s, 0 Mb/s
+Compared with 2462 MHz (after removing gain differences: RX +3.8 dB, TX +6 dB): received power ~19.6 dB lower at 5000 MHz;
+free-space loss explains 6.2 dB, ~13 dB extra loss at 5 GHz from antennas and/or UBX/cable frequency response.

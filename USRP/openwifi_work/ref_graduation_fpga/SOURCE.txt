@@ -1,0 +1,2 @@
+07828ce7ea76084e15f88e2f0b90bda2585d2318 Mon Dec 7 15:48:55 2026 +0200
+github.com/medhatz1/openwifi-hw branch medhat-work (copied 2026-12-09, read only reference)

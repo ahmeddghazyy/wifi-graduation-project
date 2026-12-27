@@ -17,7 +17,7 @@
 قبل ما تبدأ: هوائي على **RF1 (TX/RX)** في الجهازين، المسافة 3 م، مفيش GRC شغال.
 
 ### 1) قياس الـ gain (الـ TX يبدأ الأول)
-لاب ملك:
+لاب [teammate]:
 ```bash
 cd ~/mcs4_tx && python3 antenna_check.py
 ```
@@ -36,11 +36,11 @@ cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 rx_gain_s
 ```bash
 cd "/home/ahmed/Graduation Project 2/wifi_examples/mcs4_3m" && python3 image_rx_mcs4.py
 ```
-لاب ملك: الأمر الكامل اللي الـ sweep بيطبعه في الآخر (يتنسخ زي ما هو).
+لاب [teammate]: الأمر الكامل اللي الـ sweep بيطبعه في الآخر (يتنسخ زي ما هو).
 النتيجة في `run_<تاريخ>_<وقت>/`: الصورة، وreport.txt، وconstellation.png.
 
 ## لو مفيش فريمات خالص
-1. لاب ملك: `antenna_check.py` لازم يقول OK (أهم خطوة).
+1. لاب [teammate]: `antenna_check.py` لازم يقول OK (أهم خطوة).
 2. الجهازين بيطبعوا 5180 MHz و10 MS/s.
 3. جرّب على 1 م الأول.
 

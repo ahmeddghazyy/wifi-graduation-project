@@ -19,7 +19,7 @@ DEST = "/home/xilinx/jupyter_notebooks/ow_tx"
 ap = argparse.ArgumentParser()
 ap.add_argument("--file", required=True)
 ap.add_argument("--out", required=True)
-ap.add_argument("--mcs", type=int, default=4)
+ap.add_argument("--mcs", type=int, default=7)
 ap.add_argument("--skip-copy", action="store_true", help="the overlay and program are already on the board")
 ap.add_argument("--port", default="/dev/ttyUSB0")
 a = ap.parse_args()
@@ -36,7 +36,7 @@ if rc != 0 or "RESULT: PASS" not in out:
     sys.exit("the board run failed (exit code %d)" % rc)
 os.makedirs(a.out, exist_ok=True)
 b.resync()
-for f in ("iq_info.json", "iq.bin"):
+for f in ("iq_info.json", "iq.bin", "tx_iq.bin"):
     if not b.pull_one("%s/%s" % (DEST, f), a.out):
         sys.exit("could not bring back " + f)
 sha = re.findall(r"SHA-256 of all samples: ([0-9a-f]{64})", out)

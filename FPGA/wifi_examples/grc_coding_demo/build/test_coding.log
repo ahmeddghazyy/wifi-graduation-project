@@ -1,0 +1,453 @@
+1) TX: original WiFi Mapper vs visible coding blocks
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 7 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 9 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 11 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 12 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 13 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 14 to 207744
+pagesize :debug: Setting pagesize to 4096 B
+top_block_impl :debug: Using default scheduler "TPB"
+chunks_to_symbols :info: set_min_output_buffer on block 44 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 46 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 48 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 49 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 50 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 51 to 207744
+   BPSK 1/2   samples   55523 /   55523  IDENTICAL
+MAPPER: encoding: 1
+chunks_to_symbols :info: set_min_output_buffer on block 72 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 74 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 76 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 77 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 78 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 79 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 109 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 111 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 113 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 114 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 115 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 116 to 207744
+   BPSK 3/4   samples   37523 /   37523  IDENTICAL
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 137 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 139 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 141 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 142 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 143 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 144 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 174 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 176 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 178 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 179 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 180 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 181 to 207744
+   QPSK 1/2   samples   28403 /   28403  IDENTICAL
+MAPPER: encoding: 3
+chunks_to_symbols :info: set_min_output_buffer on block 202 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 204 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 206 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 207 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 208 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 209 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 239 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 241 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 243 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 244 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 245 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 246 to 207744
+   QPSK 3/4   samples   19443 /   19443  IDENTICAL
+MAPPER: encoding: 4
+chunks_to_symbols :info: set_min_output_buffer on block 267 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 269 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 271 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 272 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 273 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 274 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 304 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 306 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 308 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 309 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 310 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 311 to 207744
+   16QAM 1/2  samples   14883 /   14883  IDENTICAL
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 332 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 334 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 336 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 337 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 338 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 339 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 369 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 371 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 373 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 374 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 375 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 376 to 207744
+   16QAM 3/4  samples   10403 /   10403  IDENTICAL
+MAPPER: encoding: 6
+chunks_to_symbols :info: set_min_output_buffer on block 397 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 399 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 401 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 402 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 403 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 404 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 434 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 436 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 438 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 439 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 440 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 441 to 207744
+   64QAM 2/3  samples    8083 /    8083  IDENTICAL
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 462 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 464 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 466 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 467 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 468 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 469 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 499 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 501 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 503 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 504 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 505 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 506 to 207744
+   64QAM 3/4  samples    7283 /    7283  IDENTICAL
+2) RX: frames decoded from noisy samples (10 frames per encoding)
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 527 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 529 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 531 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 532 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 533 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 534 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 555 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 557 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 559 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 560 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 561 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 562 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 583 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 585 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 587 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 588 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 589 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 590 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 611 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 613 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 615 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 616 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 617 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 618 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 639 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 641 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 643 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 644 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 645 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 646 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 667 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 669 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 671 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 672 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 673 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 674 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 695 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 697 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 699 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 700 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 701 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 702 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 723 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 725 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 727 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 728 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 729 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 730 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 751 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 753 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 755 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 756 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 757 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 758 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 779 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 781 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 783 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 784 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 785 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 786 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 807 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 809 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 811 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 812 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 813 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 814 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 844 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 846 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 848 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 849 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 850 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 851 to 207744
+   BPSK 1/2   SNR  6 dB: original decoded 10/10, visible-coding RX decoded 10/10
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 872 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 874 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 876 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 877 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 878 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 879 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 900 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 902 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 904 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 905 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 906 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 907 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 928 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 930 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 932 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 933 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 934 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 935 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 956 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 958 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 960 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 961 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 962 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 963 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 984 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 986 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 988 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 989 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 990 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 991 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 1012 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1014 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1016 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1017 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1018 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1019 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 1040 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1042 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1044 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1045 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1046 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1047 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 1068 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1070 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1072 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1073 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1074 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1075 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 1096 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1098 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1100 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1101 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1102 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1103 to 207744
+MAPPER: encoding: 2
+chunks_to_symbols :info: set_min_output_buffer on block 1124 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1126 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1128 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1129 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1130 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1131 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 1152 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1154 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1156 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1157 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1158 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1159 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1189 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1191 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1193 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1194 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1195 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1196 to 207744
+   QPSK 1/2   SNR 10 dB: original decoded 10/10, visible-coding RX decoded 10/10
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1217 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1219 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1221 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1222 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1223 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1224 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1245 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1247 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1249 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1250 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1251 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1252 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1273 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1275 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1277 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1278 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1279 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1280 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1301 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1303 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1305 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1306 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1307 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1308 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1329 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1331 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1333 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1334 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1335 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1336 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1357 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1359 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1361 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1362 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1363 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1364 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1385 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1387 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1389 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1390 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1391 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1392 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1413 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1415 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1417 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1418 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1419 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1420 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1441 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1443 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1445 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1446 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1447 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1448 to 207744
+MAPPER: encoding: 5
+chunks_to_symbols :info: set_min_output_buffer on block 1469 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1471 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1473 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1474 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1475 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1476 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 1497 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1499 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1501 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1502 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1503 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1504 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1534 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1536 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1538 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1539 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1540 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1541 to 207744
+   16QAM 3/4  SNR 20 dB: original decoded 9/10, visible-coding RX decoded 10/10
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1562 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1564 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1566 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1567 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1568 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1569 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1590 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1592 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1594 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1595 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1596 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1597 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1618 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1620 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1622 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1623 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1624 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1625 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1646 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1648 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1650 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1651 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1652 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1653 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1674 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1676 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1678 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1679 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1680 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1681 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1702 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1704 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1706 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1707 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1708 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1709 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1730 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1732 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1734 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1735 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1736 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1737 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1758 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1760 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1762 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1763 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1764 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1765 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1786 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1788 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1790 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1791 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1792 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1793 to 207744
+MAPPER: encoding: 7
+chunks_to_symbols :info: set_min_output_buffer on block 1814 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1816 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1818 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1819 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1820 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1821 to 207744
+MAPPER: encoding: 0
+chunks_to_symbols :info: set_min_output_buffer on block 1842 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1844 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1846 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1847 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1848 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1849 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1879 to 207744
+fft_v_fftw :info: set_min_output_buffer on block 1881 to 2077440
+ofdm_cyclic_prefixer :info: set_min_output_buffer on block 1883 to 2077440
+ofdm_carrier_allocator_cvc :info: set_min_output_buffer on block 1884 to 207744
+chunks_to_symbols :info: set_min_output_buffer on block 1885 to 415488
+tagged_stream_mux :info: set_min_output_buffer on block 1886 to 207744
+   64QAM 3/4  SNR 26 dB: original decoded 10/10, visible-coding RX decoded 10/10
+RESULT: PASS

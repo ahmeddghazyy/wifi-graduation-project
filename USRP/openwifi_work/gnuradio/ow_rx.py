@@ -63,7 +63,7 @@ class ow_rx(gr.top_block, Qt.QWidget):
         ##################################################
         # Variables
         ##################################################
-        self.fc_mhz = fc_mhz = 5220
+        self.fc_mhz = fc_mhz = 2412
         self.thresh_db = thresh_db = 10
         self.samp_rate = samp_rate = 20e6
         self.rx_gain = rx_gain = 0.8
@@ -130,7 +130,7 @@ class ow_rx(gr.top_block, Qt.QWidget):
 
         self._spectrum_win = sip.wrapinstance(self.spectrum.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._spectrum_win)
-        self.ow_sink = ow_sink.blk(outdir='/home/ahmed/openwifi_work/results/air', fc_mhz=fc_mhz, thresh_db=thresh_db, pre=100, post=600, min_len=400, max_len=30000, rms_target=3500.0, samp_rate=samp_rate)
+        self.ow_sink = ow_sink.blk(outdir='/home/ahmed/openwifi_work/results/air', fc_mhz=fc_mhz, thresh_db=thresh_db, pre=100, post=600, min_len=400, max_len=30000, rms_target=7500.0, samp_rate=samp_rate)
 
 
         ##################################################

@@ -27,7 +27,7 @@ import ow_loop_sim_ow_source as ow_source  # embedded python block
 
 class ow_loop_sim(gr.top_block):
 
-    def __init__(self, snr_db=25, cfo_hz=3000, files='/home/ahmed/openwifi_work/results/image_mcs4_snr25/tx/iq/tx_*.txt', outdir='/home/ahmed/openwifi_work/results/gnuradio_sim', max_packets=0):
+    def __init__(self, snr_db=25, cfo_hz=3000, files='/home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx/iq/tx_*.txt', outdir='/home/ahmed/openwifi_work/results/gnuradio_sim', max_packets=0):
         gr.top_block.__init__(self, "openwifi IQ through a simulated channel (no USRP)", catch_exceptions=True)
 
         ##################################################
@@ -42,8 +42,8 @@ class ow_loop_sim(gr.top_block):
         ##################################################
         # Variables
         ##################################################
-        self.fc_mhz = fc_mhz = 5220
-        self.tx_scale = tx_scale = 2.0
+        self.fc_mhz = fc_mhz = 2412
+        self.tx_scale = tx_scale = 1.0
         self.samp_rate = samp_rate = 20e6
         self.freq = freq = fc_mhz * 1e6
 
@@ -51,10 +51,10 @@ class ow_loop_sim(gr.top_block):
         # Blocks
         ##################################################
 
-        self.ow_source = ow_source.blk(files=files, tx_scale=tx_scale, pad_front=100, pad_tail=1000, repeat=1, max_packets=max_packets, fill_gaps=True, interval_ms=2.0, lead_samples=20000, samp_rate=samp_rate, stop_when_done=True)
-        self.ow_sink = ow_sink.blk(outdir=outdir, fc_mhz=fc_mhz, thresh_db=10.0, pre=100, post=600, min_len=400, max_len=30000, rms_target=3500.0, samp_rate=samp_rate)
+        self.ow_source = ow_source.blk(files=files, fmt='auto', tx_scale=tx_scale, txt_bb_gain=250, pad_front=100, pad_tail=1000, repeat=1, max_packets=max_packets, fill_gaps=True, interval_ms=2.0, lead_samples=20000, samp_rate=samp_rate, stop_when_done=True)
+        self.ow_sink = ow_sink.blk(outdir=outdir, fc_mhz=fc_mhz, thresh_db=10.0, pre=100, post=600, min_len=400, max_len=30000, rms_target=7500.0, samp_rate=samp_rate)
         self.channel = channels.channel_model(
-            noise_voltage=(tx_scale * 3800 / 32768 * 10 ** (-snr_db / 20)),
+            noise_voltage=(tx_scale * 7478 / 32768 * 10 ** (-snr_db / 20)),
             frequency_offset=(cfo_hz / samp_rate),
             epsilon=(1 + cfo_hz / (fc_mhz * 1e6)),
             taps=[1.0 + 0j],
@@ -74,7 +74,7 @@ class ow_loop_sim(gr.top_block):
 
     def set_snr_db(self, snr_db):
         self.snr_db = snr_db
-        self.channel.set_noise_voltage((self.tx_scale * 3800 / 32768 * 10 ** (-self.snr_db / 20)))
+        self.channel.set_noise_voltage((self.tx_scale * 7478 / 32768 * 10 ** (-self.snr_db / 20)))
 
     def get_cfo_hz(self):
         return self.cfo_hz
@@ -120,7 +120,7 @@ class ow_loop_sim(gr.top_block):
     def set_tx_scale(self, tx_scale):
         self.tx_scale = tx_scale
         self.ow_source.tx_scale = self.tx_scale
-        self.channel.set_noise_voltage((self.tx_scale * 3800 / 32768 * 10 ** (-self.snr_db / 20)))
+        self.channel.set_noise_voltage((self.tx_scale * 7478 / 32768 * 10 ** (-self.snr_db / 20)))
 
     def get_samp_rate(self):
         return self.samp_rate
@@ -149,7 +149,7 @@ def argument_parser():
         "--cfo-hz", dest="cfo_hz", type=eng_float, default=eng_notation.num_to_str(float(3000)),
         help="Set CFO (Hz) [default=%(default)r]")
     parser.add_argument(
-        "--files", dest="files", type=str, default='/home/ahmed/openwifi_work/results/image_mcs4_snr25/tx/iq/tx_*.txt',
+        "--files", dest="files", type=str, default='/home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx/iq/tx_*.txt',
         help="Set openofdm_tx IQ files [default=%(default)r]")
     parser.add_argument(
         "--outdir", dest="outdir", type=str, default='/home/ahmed/openwifi_work/results/gnuradio_sim',

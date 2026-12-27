@@ -9,7 +9,11 @@ Interface = the openwifi baseband, unchanged (checked in the Verilog):
   * 20 MS/s complex, signed int16 I and Q         openofdm_tx result_i/result_q, openofdm_rx sample_in (IQ_DATA_WIDTH 16)
   * openofdm_rx works at Fs = 20 MHz only         rot_after_fft.v:39
   * Fc_in_MHz (SFO compensation) must equal the real carrier: written in the first line of every RX file
-  * float = int16 / 32768 * tx_scale on TX; on RX each packet is scaled to RMS 3500 (level of the openwifi test vectors)
+    graduation-fpga (medhatz1/openwifi-hw, branch medhat-work, stage 5) sets it through xpu slv_reg4[15:0] = 2412
+  * level = the tx_intf output that graduation-fpga pynq_tx_image.py captures with side_ch (tx_iq.bin):
+    openofdm_tx * bb_gain 250 >> 7 (tx_iq_intf.v; checked: 3096/3096 samples equal to stage5 ref_txintf_1052.txt)
+    TX: float = int16 / 32768 * tx_scale (tx_scale 1.0: peak ~0.57, RMS ~0.23)
+    RX: each packet scaled to RMS 7500 = that same level, which pynq_rx_iq.py feeds to rx_intf with bb_gain 0
   * one USRP burst per packet: the TX is off between packets, like openwifi's xpu spi_module that switches
     the AD9361 TX LO off when tx_chain_on goes low (xpu/src/spi.v)
 Run:  python3 build_ow_grc.py      (reads the two old flowgraphs in this folder only as templates)
@@ -24,8 +28,14 @@ W = "/home/ahmed/openwifi_work"
 
 SOURCE = '''"""Sends openofdm_tx output files, one USRP burst per packet.
 
-file   dot11_tx.txt format: one "I Q" line per sample, signed int16, 20 MS/s (files sorted by name = send order)
-level  float = int16 / 32768 * tx_scale  (openofdm_tx peak is about 10300, so tx_scale 2.0 gives a peak of about 0.63)
+files  sorted by name = send order. fmt "auto" chooses by extension:
+       .txt     dot11_tx.txt: one "I Q" line per sample (signed int16), one packet per file (Verilog simulation of
+                openofdm_tx); txt_bb_gain is applied like tx_intf does: (x * 250) >> 7
+       .sidech  side_ch DMA dump (graduation-fpga): 8-byte TSF header, then one 64-bit word per sample
+                = int16 I, Q, 0, 0 little endian; one packet (snapshot) per file
+       other    sc16: int16 I, Q interleaved (like tx_iq.bin / iq.bin); packets are split at >= 100 zero samples
+level  float = int16 / 32768 * tx_scale (tx_scale 1.0 on the tx_intf level: peak ~0.57, the ~-6 dB back-off of
+       graduation-fpga docs/tx_gnuradio_integration.md)
 burst  pad_front zeros + packet + pad_tail zeros, with a packet_len tag at its first sample
 fill_gaps  True only for the simulation: zeros between bursts so that a packet starts every interval_ms
 """
@@ -40,18 +50,35 @@ from gnuradio import gr
 class blk(gr.sync_block):
     """OpenWiFi IQ Source: openofdm_tx IQ files -> bursts"""
 
-    def __init__(self, files="tx_*.txt", tx_scale=2.0, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
+    def __init__(self, files="tx_*.txt", fmt="auto", tx_scale=1.0, txt_bb_gain=250, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
                  fill_gaps=False, interval_ms=2.0, lead_samples=0, samp_rate=20e6, stop_when_done=True):
         gr.sync_block.__init__(self, name="OpenWiFi IQ Source", in_sig=None, out_sig=[np.complex64])
-        self.files, self.tx_scale, self.pad_front, self.pad_tail = files, tx_scale, pad_front, pad_tail
+        self.files, self.fmt, self.tx_scale, self.pad_front, self.pad_tail = files, fmt, tx_scale, pad_front, pad_tail
+        self.txt_bb_gain = txt_bb_gain
         self.repeat, self.max_packets, self.fill_gaps, self.interval_ms = repeat, max_packets, fill_gaps, interval_ms
         self.lead_samples, self.samp_rate, self.stop_when_done = lead_samples, samp_rate, stop_when_done
         self.items, self.k, self.off, self.copies, self.done, self.t0 = [], 0, 0, 0, False, 0.0
 
+    def load(self, f):
+        """list of packets, each an (n, 2) array of int16 I, Q"""
+        fmt = self.fmt if self.fmt != "auto" else ("txt" if f.endswith(".txt") else "sidech" if f.endswith(".sidech") else "sc16")
+        if fmt == "txt":
+            iq = np.loadtxt(f, dtype=np.int64, ndmin=2, usecols=(0, 1))
+            return [np.right_shift(iq * int(self.txt_bb_gain), 7)]      # openofdm_tx -> tx_intf level
+        raw = np.fromfile(f, dtype="<i2")
+        if fmt == "sidech":
+            raw = raw[4:]
+            return [raw[:len(raw) // 4 * 4].reshape(-1, 4)[:, :2]]
+        iq = raw[:len(raw) // 2 * 2].reshape(-1, 2)
+        nz = np.flatnonzero(np.any(iq != 0, axis=1))
+        if len(nz) == 0:
+            return []
+        cut = np.flatnonzero(np.diff(nz) > 100)
+        starts, ends = np.r_[nz[0], nz[cut + 1]], np.r_[nz[cut], nz[-1]] + 1
+        return [iq[a:b] for a, b in zip(starts, ends)]
+
     def start(self):
         names = sorted(glob.glob(self.files))
-        if self.max_packets:
-            names = names[:self.max_packets]
         if not names:
             print("\\nOW IQ SOURCE: no file matches %s" % self.files, flush=True)
             self.done = True
@@ -59,8 +86,11 @@ class blk(gr.sync_block):
         gap = int(round(self.interval_ms * 1e-3 * self.samp_rate))
         peak = rms = 0.0
         self.items = []
-        for f in names:
-            iq = np.loadtxt(f, dtype=np.float64, ndmin=2, usecols=(0, 1))
+        pk = [p for f in names for p in self.load(f)]
+        if self.max_packets:
+            pk = pk[:self.max_packets]
+        for iq in pk:
+            iq = iq.astype(np.float64)
             x = ((iq[:, 0] + 1j * iq[:, 1]) * (self.tx_scale / 32768.0)).astype(np.complex64)
             peak, rms = max(peak, float(np.abs(x).max())), max(rms, float(np.sqrt(np.mean(np.abs(x) ** 2))))
             burst = np.concatenate([np.zeros(self.pad_front, np.complex64), x, np.zeros(self.pad_tail, np.complex64)])
@@ -68,8 +98,8 @@ class blk(gr.sync_block):
             self.items.append((burst, fill))
         if self.lead_samples:
             self.items.insert(0, (np.zeros(0, np.complex64), np.zeros(self.lead_samples, np.complex64)))
-        print("\\nOW IQ SOURCE: %d packets from %s, peak %.3f, RMS %.3f (float, 1.0 = USRP full scale)" % (
-            len(names), self.files, peak, rms), flush=True)
+        print("\\nOW IQ SOURCE: %d packets from %d file(s) %s, peak %.3f, RMS %.3f (float, 1.0 = USRP full scale)" % (
+            len(pk), len(names), self.files, peak, rms), flush=True)
         self.k = self.off = self.copies = 0
         self.done, self.t0 = False, time.time()
         return True
@@ -142,9 +172,12 @@ SINK = '''"""Finds every packet in the received stream and writes it in the open
 file   first line "0 0 0 0 0 0 0 <Fc_in_MHz> 1" (the dot11_tb decode-info line; Fc_in_MHz feeds the SFO
        compensation and must equal the real carrier), then one "I Q" line per sample, signed int16, 20 MS/s:
        `pre` samples before the packet, the packet, `post` samples after it
-level  every packet is scaled to RMS rms_target (3500 = level of the openwifi test vectors), clipped to int16
+level  every packet is scaled to RMS rms_target (7500 = the tx_intf level of graduation-fpga tx_iq.bin, which
+       pynq_rx_iq.py gives to rx_intf with bb_gain 0), clipped to int16
 detect 16-sample moving power above the noise floor + thresh_db; a packet ends after 100 quiet samples
 output outdir/<date>_<time>/pkt_0000.txt ... (one folder per run, ready for 09_rx_batch.sh)
+       + rx_iq.bin in the same folder: all packets as int16 I, Q interleaved, 20 MS/s, 400 zero samples between
+         packets = the input of the FPGA receiver script (graduation-fpga pynq_rx_iq.py / rx_iq_dma_in)
 """
 import os
 import time
@@ -158,8 +191,8 @@ QUIET = 100
 class blk(gr.sync_block):
     """OpenWiFi IQ Sink: cuts the packets and writes openofdm_rx input files"""
 
-    def __init__(self, outdir="received", fc_mhz=5220, thresh_db=10.0, pre=100, post=600, min_len=400,
-                 max_len=30000, rms_target=3500.0, samp_rate=20e6):
+    def __init__(self, outdir="received", fc_mhz=2412, thresh_db=10.0, pre=100, post=600, min_len=400,
+                 max_len=30000, rms_target=7500.0, samp_rate=20e6):
         gr.sync_block.__init__(self, name="OpenWiFi IQ Sink", in_sig=[np.complex64], out_sig=None)
         self.outdir, self.fc_mhz, self.thresh_db, self.pre, self.post = outdir, fc_mhz, thresh_db, pre, post
         self.min_len, self.max_len, self.rms_target, self.samp_rate = min_len, max_len, rms_target, samp_rate
@@ -171,7 +204,7 @@ class blk(gr.sync_block):
         self.h0 = 0                      # absolute sample number of hist[0]
         self.ptail = np.zeros(15, np.float32)
         self.floor, self.start_at, self.pos = None, None, 0
-        self.count, self.snrs, self.run_dir, self.dropped = 0, [], None, 0
+        self.count, self.snrs, self.run_dir, self.dropped, self.bin = 0, [], None, 0, None
 
     def start(self):
         self.reset()
@@ -209,16 +242,15 @@ class blk(gr.sync_block):
                     return
                 self.start_at = self.pos + int(hot[0])
             seg = self.mav[self.start_at - self.h0:]
-            if len(seg) > self.max_len:          # far too long: interference, or a wrong floor
-                self.dropped += 1
-                self.floor = max(float(np.median(seg)), 1e-20)
-                self.start_at, self.pos = None, self.h0 + len(self.mav)
-                return
-            quiet = (seg < thr / 2).astype(np.int32)
-            if len(quiet) < QUIET:
-                return
-            run = np.flatnonzero(np.convolve(quiet, np.ones(QUIET, np.int32), "valid") == QUIET)
+            quiet = (seg[:self.max_len + QUIET] < thr / 2).astype(np.int32)
+            run = np.flatnonzero(np.convolve(quiet, np.ones(QUIET, np.int32), "valid") == QUIET) \\
+                if len(quiet) >= QUIET else []
             if len(run) == 0:
+                if len(seg) > self.max_len:      # no end within max_len: interference, or a wrong floor
+                    self.dropped += 1
+                    self.floor = max(float(np.median(seg[:self.max_len])), 1e-20)
+                    self.start_at, self.pos = None, self.start_at + self.max_len
+                    continue
                 return
             end = self.start_at + int(run[0])
             if self.h0 + len(self.hist) < end + self.post:
@@ -239,16 +271,22 @@ class blk(gr.sync_block):
         if self.run_dir is None:
             self.run_dir = os.path.join(os.path.expanduser(self.outdir), time.strftime("%Y%m%d_%H%M%S"))
             os.makedirs(self.run_dir, exist_ok=True)
+            self.bin = open(os.path.join(self.run_dir, "rx_iq.bin"), "wb")
         name = os.path.join(self.run_dir, "pkt_%04d.txt" % self.count)
         with open(name, "w") as f:
             f.write("0 0 0 0 0 0 0 %d 1\\n" % int(self.fc_mhz))
             np.savetxt(f, iq, fmt="%d")
+        self.bin.write(iq.astype("<i2").tobytes() + bytes(4 * 400))
+        self.bin.flush()
         self.count += 1
         self.snrs.append(snr)
         print("\\nOW IQ SINK: pkt_%04d  %d samples (%.0f us)  SNR %.1f dB  clipped %d -> %s" % (
             self.count - 1, e - s, (e - s) / self.samp_rate * 1e6, snr, int(np.sum(np.abs(iq) >= 32767)), name), flush=True)
 
     def stop(self):
+        if self.bin:
+            self.bin.close()
+            self.bin = None
         if self.count:
             print("\\nOW IQ SINK: %d packets in %s, SNR median %.1f dB (min %.1f, max %.1f)%s" % (
                 self.count, self.run_dir, float(np.median(self.snrs)), min(self.snrs), max(self.snrs),
@@ -311,13 +349,13 @@ def save(blocks, conns, opts, fn):
 
 SRC_DOC = "OpenWiFi IQ Source: openofdm_tx IQ files -> bursts"
 SINK_DOC = "OpenWiFi IQ Sink: cuts the packets and writes openofdm_rx input files"
-IMG = W + "/results/image_mcs4_snr25/tx/iq/tx_*.txt"
+IMG = W + "/results/image_mcs7_sgi_snr30/tx/iq/tx_*.txt"   # HT MCS7 short GI (graduation-fpga spec)
 
 usrp_sink, d_tx = template("verilog_tx_to_usrp.grc", "uhd_usrp_sink")
 usrp_src, d_rx = template("usrp_rx_to_file.grc", "uhd_usrp_source")
 freq_sink, _ = template("usrp_rx_to_file.grc", "qtgui_freq_sink_x")
 time_sink, _ = template("verilog_tx_to_usrp.grc", "qtgui_time_sink_x")
-common = [var("samp_rate", "20e6", [8, 100]), var("fc_mhz", "5220", [8, 170]), var("freq", "fc_mhz * 1e6", [8, 240])]
+common = [var("samp_rate", "20e6", [8, 100]), var("fc_mhz", "2412", [8, 170]), var("freq", "fc_mhz * 1e6", [8, 240])]
 
 # ---- TX laptop
 usrp_sink["parameters"].update(dev_addr="addr=192.168.10.101", samp_rate="samp_rate", len_tag_name="packet_len",
@@ -329,9 +367,9 @@ usrp_sink["states"]["coordinate"] = [760, 300]
 time_sink["name"] = "tx_view"
 time_sink["states"]["coordinate"] = [760, 440]
 blocks = common + [
-    var("tx_gain", "0.7", [8, 310]), var("tx_scale", "2.0", [8, 380]), var("lo_offset", "0", [8, 450]),
+    var("tx_gain", "0.7", [8, 310]), var("tx_scale", "1.0", [8, 380]), var("lo_offset", "0", [8, 450]),
     var("interval_ms", "2.0", [8, 520]), var("files", repr(IMG), [8, 590]),
-    live(epy("ow_source", SOURCE, dict(files=IMG, tx_scale=2.0, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
+    live(epy("ow_source", SOURCE, dict(files=IMG, fmt="auto", tx_scale=1.0, txt_bb_gain=250, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
                                        fill_gaps=False, interval_ms=2.0, lead_samples=0, samp_rate=20e6,
                                        stop_when_done=False), 0, 1, [240, 300], "OpenWiFi IQ Source", SRC_DOC),
          files="files", tx_scale="tx_scale", interval_ms="interval_ms", samp_rate="samp_rate"),
@@ -354,8 +392,8 @@ out = W + "/results/air"
 blocks = common + [
     var("rx_gain", "0.8", [8, 310]), var("lo_offset", "0", [8, 380]), var("thresh_db", "10", [8, 450]),
     usrp_src, freq_sink,
-    live(epy("ow_sink", SINK, dict(outdir=out, fc_mhz=5220, thresh_db=10.0, pre=100, post=600, min_len=400,
-                                   max_len=30000, rms_target=3500.0, samp_rate=20e6), 1, 0, [560, 300],
+    live(epy("ow_sink", SINK, dict(outdir=out, fc_mhz=2412, thresh_db=10.0, pre=100, post=600, min_len=400,
+                                   max_len=30000, rms_target=7500.0, samp_rate=20e6), 1, 0, [560, 300],
              "OpenWiFi IQ Sink", SINK_DOC), fc_mhz="fc_mhz", thresh_db="thresh_db", samp_rate="samp_rate")]
 save(blocks, [["usrp_source", "0", "ow_sink", "0"], ["usrp_source", "0", "spectrum", "0"]],
      options(d_rx, "ow_rx", "USRP -> openwifi IQ files (RX)", True), "ow_rx.grc")
@@ -363,23 +401,23 @@ save(blocks, [["usrp_source", "0", "ow_sink", "0"], ["usrp_source", "0", "spectr
 # ---- simulation: same source and sink, a channel instead of the USRPs
 chan = blk("channel", "channels_channel_model", {
     "affinity": "", "alias": "", "block_tags": "False", "comment": "", "maxoutbuf": "0", "minoutbuf": "0",
-    "noise_voltage": "tx_scale * 3800 / 32768 * 10 ** (-snr_db / 20)",      # openofdm_tx RMS is about 3800
+    "noise_voltage": "tx_scale * 7478 / 32768 * 10 ** (-snr_db / 20)",      # tx_intf RMS is about 7478
     "freq_offset": "cfo_hz / samp_rate",
     "epsilon": "1 + cfo_hz / (fc_mhz * 1e6)",           # one clock per USRP: SFO in ppm = CFO / carrier
     "taps": "[1.0 + 0j]", "seed": "1"}, [520, 300])
 blocks = common + [
-    var("tx_scale", "2.0", [8, 310]),
+    var("tx_scale", "1.0", [8, 310]),
     param("snr_db", "SNR (dB)", "eng_float", "25", [180, 20]), param("cfo_hz", "CFO (Hz)", "eng_float", "3000", [330, 20]),
     param("files", "openofdm_tx IQ files", "str", repr(IMG), [480, 20]),
     param("outdir", "output folder", "str", repr(W + "/results/gnuradio_sim"), [680, 20]),
     param("max_packets", "packets (0 = all)", "intx", "0", [880, 20]),
-    live(epy("ow_source", SOURCE, dict(files=IMG, tx_scale=2.0, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
+    live(epy("ow_source", SOURCE, dict(files=IMG, fmt="auto", tx_scale=1.0, txt_bb_gain=250, pad_front=100, pad_tail=1000, repeat=1, max_packets=0,
                                        fill_gaps=True, interval_ms=2.0, lead_samples=20000, samp_rate=20e6,
                                        stop_when_done=True), 0, 1, [240, 300], "OpenWiFi IQ Source", SRC_DOC),
          files="files", tx_scale="tx_scale", max_packets="max_packets", samp_rate="samp_rate"),
     chan,
-    live(epy("ow_sink", SINK, dict(outdir=W + "/results/gnuradio_sim", fc_mhz=5220, thresh_db=10.0, pre=100, post=600,
-                                   min_len=400, max_len=30000, rms_target=3500.0, samp_rate=20e6), 1, 0, [760, 300],
+    live(epy("ow_sink", SINK, dict(outdir=W + "/results/gnuradio_sim", fc_mhz=2412, thresh_db=10.0, pre=100, post=600,
+                                   min_len=400, max_len=30000, rms_target=7500.0, samp_rate=20e6), 1, 0, [760, 300],
              "OpenWiFi IQ Sink", SINK_DOC), outdir="outdir", fc_mhz="fc_mhz", samp_rate="samp_rate")]
 save(blocks, [["ow_source", "0", "channel", "0"], ["channel", "0", "ow_sink", "0"]],
      options(d_rx, "ow_loop_sim", "openwifi IQ through a simulated channel (no USRP)", False), "ow_loop_sim.grc")

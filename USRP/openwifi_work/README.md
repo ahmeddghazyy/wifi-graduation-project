@@ -182,3 +182,43 @@ cd ~/openwifi_work/scripts && ./14_fpga_tx_board.sh
 - `12`: الـ simulation. النتيجة (8-12): الـ 6 packets كلهم (vectors الـ repo، والـ legacy، و4 packets من الصورة) **متطابقين** sample بـ sample مع الـ simulation المرجعية.
 - `13`: الـ bitstream، وبياخد حوالي 15 دقيقة.
 - `14`: على البورد. لازم تكون متوصلة بالـ UART على `/dev/ttyUSB0`. لازم الـ SHA-256 بتاع البورد يطلع `cc458cd9…`، وبعدها الصورة بتعدي على GNU Radio والـ Verilog RX لحد ما يتأكد الـ MD5.
+
+## مطابقة مواصفات graduation-fpga (شغل مدحت) — 9-12-2026
+المرجع: `github.com/medhatz1/openwifi-hw`، الـ branch ‏`medhat-work` (Stage 5). ده openwifi كامل على ZC702 **من غير AD9361**:
+- الـ clock ‏40 MHz بتاع الراديو جاي من `FCLK_CLK1`.
+- الـ TX بيتمسك من الـ side_ch (source 2 = خرج `tx_intf`).
+- الـ RX بياخد الـ IQ عن طريق `rx_iq_dma_in` (DMA ← `rx_intf`).
+- السكريبتات على البورد (PYNQ) هي `pynq_tx_image.py` و`pynq_rx_iq.py`.
+
+نسخة من ملفات المرجع موجودة في `ref_graduation_fpga/`، والـ commit مكتوب في `SOURCE.txt`.
+
+| البند | عند مدحت (من الكود نفسه) | عندنا |
+|---|---|---|
+| الـ packet | ‏HT **MCS7** و**short GI**، والـ chunk ‏1024 B، والـ PSDU ‏1052 B + FCS، يعني 3096 sample | ✅ `image_to_mem.py`، وبرنامج البورد، و`08`/`10` |
+| الـ MAC header | data frame، وaddr1 = broadcast، وaddr2 = addr3 = `00:11:22:33:44:55`، وبعدهم seq ctrl، وبعدهم رقم الـ chunk والعدد (u16 little endian) | ✅ نفس `make_packets()`، و`rx_to_image.py` بيقرا نفس الفورمات |
+| خرج الـ TX للـ USRP | `tx_iq.bin` = خرج `tx_intf` = ‏`(openofdm_tx × 250) >> 7` (‏`bb_gain` = ‏`slv_reg13` = 250، و`tx_iq_intf.v`)، وint16 I,Q، وبين كل packet والتانية 400 صفر | ✅ الـ `IQ Source` بيقرا `tx_iq.bin` كما هو، وبيطبّق نفس الـ gain على ملفات `.txt`. **اتأكدنا إن 3096 من 3096 sample متطابقين** مع `ref_txintf_1052.txt` |
+| مستوى الـ TX | الـ peak حوالي 18700 (‏0.57)، والـ RMS حوالي 7480 (‏0.23)، والـ scale ‏1/32768 | ✅ `tx_scale` = 1.0 |
+| دخل الـ RX | `pynq_rx_iq.py`: int16 I,Q على 20 Msps، و`rx_intf` بـ `bb_gain` = 0 (يعني بياخد الـ samples زي ما هي) | ✅ `IQ Sink` بيكتب `rx_iq.bin` بالفورمات دي، والـ RMS ‏7500 (نفس مستوى `tx_intf`)، وبين كل packet والتانية 400 صفر |
+| التردد | `Fc_in_MHz` بتاع `openofdm_rx` = `xpu_0/channel` (‏`build_stage4.tcl:40`) = ‏`slv_reg4[15:0]` = **2412** (من `init_hw`) | ✅ ‏`fc_mhz` = 2412 في GRC، و`FC_MHZ` = 2412 في `env.sh` |
+| الـ ACK | addr1 = broadcast و`TX_CONFIG` "no ACK" | ✅ مفيش ACK |
+
+اختبار المطابقة: مقارنة الـ TX بالبايت، وبعدها خرج مدحت ← GNU Radio ← openofdm_rx:
+```bash
+cd ~/openwifi_work/scripts && ./15_graduation_fpga_check.sh
+```
+**ملاحظة عن التردد:** 2412 MHz في الـ band ‏2.4 GHz، وقسنا قبل كده إنها زحمة في الجامعة. لو عايزين 5 GHz، **لازم الاتنين يتغيروا مع بعض**: register الـ xpu ‏`slv_reg4` في `init_hw` جوه `pynq_tx_image.py` (عند مدحت)، و`fc_mhz` عندنا (أو `FC_MHZ=5220`).
+
+**ملاحظة عن مستوى الـ TX:** التعليق في `pynq_tx_image.py` بيقول "tx_iq.bin peaks around ±3000"، بس ده قيمة أول sample بس (2943). الـ peak الحقيقي في الـ simulation بتاعة مدحت حوالي 18700.
+
+الـ overlay بتاعنا `fpga_tx/` (‏`openofdm_tx` لوحده) لسه شغال كاختبار أبسط، بس **التصميم الرسمي للفريق هو Stage 5 بتاع مدحت**. وجزء GNU Radio بيشتغل مع الاتنين.
+النتايج (9-12-2026):
+- `15_graduation_fpga_check.sh`: ‏**PASS**. الـ TX متطابق 3096 من 3096 sample مع خرج `tx_intf` بتاع مدحت، و3 من 3 packets عدّوا على GNU Radio (SNR ‏30، ‏CFO ‏20 kHz) ← openofdm_rx والـ FCS سليم.
+- الصورة كاملة بالمواصفات الجديدة (MCS7، SGI، chunk ‏1024، الـ MAC بتاع مدحت، 2412 MHz، مستوى `tx_intf`): ‏`08` ← `11_gnuradio_sim.sh 30 20000`. وصل **66 من 66 packet، والـ MD5 متطابق**، في 17 دقيقة. النتيجة في `results/gnuradio_sim_snr30_cfo20000/`.
+
+## GNU Radio على البورد نفسها من غير لاب (9-12-2026)
+الملفات في `board_gnuradio/`، وفيه zip جاهز: `board_gnuradio_20261209.zip`. التعليمات لمدحت في `board_gnuradio/README_board.md`.
+- **الـ TX:** ‏`tx_iq.bin` ← bursts بـ `tx_time` ← USRP. فيه Python block واحد بس، وبيشتغل وقت الـ bursts بس (حوالي 1.5 Msps في المتوسط).
+- **الـ RX:** USRP ← تسجيل في RAM (بلوكات C++ بس، وsc16 من غير تحويل لـ float) ← بعدين cutter بالـ Python ← `rx_iq.bin`. السبب إن الـ ARM مش هيلحق يحلل 20 Msps لايف.
+- الملفات بتشتغل على GNU Radio من 3.7 لحد 3.10، وعلى Python 2.7 و3 (اتراجعت بـ AST، بس ما اتجربتش على Python 2 فعلاً).
+- اتجربت على اللاب: `ow_selftest` ‏**PASS**، و`dry-run` الـ TX ← `cut-only` الـ RX ← الـ Verilog RX عدّى 3 من 3 والـ PSDU صح. **ما اتجربتش لسه على الـ ARM ولا مع USRP.**
+- لقيت غلطة في الـ cutter كانت بترمي packets لما الـ chunk يبقى أكبر من `max_len`، وصلحتها كمان في بلوك الـ GRC (`build_ow_grc.py`).

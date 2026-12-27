@@ -1,0 +1,17 @@
+21-12-2026: USRP 32148DC (N210r4 + UBX-40 v2, dboard serial 321A039, IP 192.168.10.101) does not work at 5 GHz
+Setup: 20 Msps, tx_iq.bin (FPGA, 49 x 802.11n MCS7), antennas on TX/RX, about 30 cm apart.
+
+1) 32148DC TX at 5000 MHz (TX gain 1.0, scale 1.0), 32148CF RX gain 0.9: 3 recordings (13:49, 13:59, 14:12-14:19 loop) = noise only
+   (mean -64.2 dBFS flat to 0.01 dB, max |x| ~80/32767). The RX2 port of 32148DC itself (gain 0.3) also saw nothing of its own TX.
+   Host side fine: 1 underflow in 103 s, no L, script prints "done".
+2) Swap test (cables swapped, same flowgraph, only the address changed): 32148CF TX at 5000 -> its own RX2 sees the packets as pulses
+   (|x| up to ~0.004 at gain 0.3). 32148DC as RX at 5000/5220 (TX/RX, gain 0.9): noise only.
+3) LO check on 32148DC (python uhd, no transmit): RX and TX LO locked at 2462, 5000, 5220 MHz; freq range 0-6020 MHz.
+   RX at 2462 sees the local WiFi; at 5000/5220 noise only.
+4) Back to own laptops, 2400 MHz exactly, 32148DC TX gain 0.9 scale 0.7, 32148CF RX gain 0.8: strong regular packets on the
+   RX laptop (spectrum ~40 dB above the noise, |x| above the 0.05 plot limit), and 32148DC's own RX2 sees its pulses.
+
+Conclusion: 32148DC transmits and receives at 2.4 GHz but neither transmits nor receives at 5 GHz, with the LO locked.
+Its own RX2 port does not see its own 5 GHz TX, so the antenna is not the cause; most likely a fault in the UBX
+5 GHz RF path of this unit (not 100% sure which part). 32148CF works at 5 GHz (TX seen by its RX2; it received at 5000 on 20-12).
+The ~13 dB "extra loss at 5 GHz" of 20-12 was measured with 32148DC as TX: it may already have been degrading.

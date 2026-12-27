@@ -1,0 +1,98 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Sat Dec 26 17:40:05 2026
+| Host         : ahmed-ROG-Zephyrus-G15-GA503RM-GA503RM running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file {/home/ahmed/Graduation Project 2/wifi_aes_combined/out/wifi_aes_small/util_synth_hier.rpt}
+| Design       : system_wrapper
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+-------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|          Instance          |                               Module                              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+-------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| system_wrapper             |                                                             (top) |      45817 |      44056 |     341 | 1420 | 61257 |     95 |     51 |        138 |
+|   system_i                 |                                                            system |      45817 |      44056 |     341 | 1420 | 61257 |     95 |     51 |        138 |
+|     (system_i)             |                                                            system |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     aes                    |                                                    aes_imp_C50UX9 |       5216 |       4940 |      18 |  258 |  7109 |      2 |     11 |          4 |
+|       (aes)                |                                                    aes_imp_C50UX9 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       axi_dma              |                                                  system_axi_dma_2 |       2240 |       2036 |       8 |  196 |  3810 |      2 |      2 |          0 |
+|         (axi_dma)          |                                                  system_axi_dma_2 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         U0                 |                                          system_axi_dma_2_axi_dma |       2240 |       2036 |       8 |  196 |  3810 |      2 |      2 |          0 |
+|       core                 |                                                     system_core_0 |       1595 |       1595 |       0 |    0 |  1440 |      0 |      9 |          4 |
+|         (core)             |                                                     system_core_0 |          0 |          0 |       0 |    0 |     0 |      0 |      8 |          0 |
+|         inst               |                                      system_core_0_aes_axi_stream |       1595 |       1595 |       0 |    0 |  1440 |      0 |      1 |          4 |
+|       down                 |                                                     system_down_0 |         47 |         47 |       0 |    0 |   224 |      0 |      0 |          0 |
+|         (down)             |                                                     system_down_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               | system_down_0_axis_dwidth_converter_v1_1_26_axis_dwidth_converter |         47 |         47 |       0 |    0 |   224 |      0 |      0 |          0 |
+|       mem_ic               |                                                   system_mem_ic_0 |       1321 |       1249 |      10 |   62 |  1411 |      0 |      0 |          0 |
+|         (mem_ic)           |                                                   system_mem_ic_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         m00_couplers       |                                           m00_couplers_imp_QM1TF4 |        406 |        396 |      10 |    0 |   436 |      0 |      0 |          0 |
+|         s00_couplers       |                                           s00_couplers_imp_SYV735 |        462 |        406 |       0 |   56 |   585 |      0 |      0 |          0 |
+|         xbar               |                                                     system_xbar_2 |        453 |        447 |       0 |    6 |   390 |      0 |      0 |          0 |
+|       up                   |                                                       system_up_0 |         13 |         13 |       0 |    0 |   224 |      0 |      0 |          0 |
+|         (up)               |                                                       system_up_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |   system_up_0_axis_dwidth_converter_v1_1_26_axis_dwidth_converter |         13 |         13 |       0 |    0 |   224 |      0 |      0 |          0 |
+|     ps7                    |                                                      system_ps7_0 |         24 |         24 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       (ps7)                |                                                      system_ps7_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       inst                 |           system_ps7_0_processing_system7_v5_5_processing_system7 |         24 |         24 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     wifi                   |                                                  wifi_imp_1T343WH |      40577 |      39092 |     323 | 1162 | 54148 |     93 |     40 |        134 |
+|       (wifi)               |                                                  wifi_imp_1T343WH |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       axi_dma_0            |                                                system_axi_dma_0_0 |       2948 |       2719 |      12 |  217 |  4361 |      8 |      2 |          0 |
+|         (axi_dma_0)        |                                                system_axi_dma_0_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         U0                 |                                        system_axi_dma_0_0_axi_dma |       2948 |       2719 |      12 |  217 |  4361 |      8 |      2 |          0 |
+|       axi_dma_1            |                                                system_axi_dma_1_0 |       2948 |       2719 |      12 |  217 |  4361 |      8 |      2 |          0 |
+|         (axi_dma_1)        |                                                system_axi_dma_1_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         U0                 |                                        system_axi_dma_1_0_axi_dma |       2948 |       2719 |      12 |  217 |  4361 |      8 |      2 |          0 |
+|       axi_mem_intercon     |                                         system_axi_mem_intercon_0 |       2263 |       2129 |      12 |  122 |  2082 |      0 |      0 |          0 |
+|         (axi_mem_intercon) |                                         system_axi_mem_intercon_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         m00_couplers       |                                           m00_couplers_imp_Z07MKB |        407 |        395 |      12 |    0 |   442 |      0 |      0 |          0 |
+|         s00_couplers       |                                           s00_couplers_imp_KFPROQ |        462 |        406 |       0 |   56 |   585 |      0 |      0 |          0 |
+|         s03_couplers       |                                           s03_couplers_imp_QR94T4 |        462 |        406 |       0 |   56 |   585 |      0 |      0 |          0 |
+|         xbar               |                                                     system_xbar_0 |        932 |        922 |       0 |   10 |   470 |      0 |      0 |          0 |
+|       openofdm_rx_0        |                                            system_openofdm_rx_0_0 |      20344 |      19798 |      43 |  503 | 30419 |     11 |      9 |        109 |
+|         (openofdm_rx_0)    |                                            system_openofdm_rx_0_0 |         11 |         11 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                                system_openofdm_rx_0_0_openofdm_rx |      20333 |      19787 |      43 |  503 | 30419 |     11 |      9 |        109 |
+|       openofdm_tx_0        |                                            system_openofdm_tx_0_0 |       3409 |       3205 |     168 |   36 |  3481 |      0 |      8 |         12 |
+|         (openofdm_tx_0)    |                                            system_openofdm_tx_0_0 |          0 |          0 |       0 |    0 |    20 |      0 |      0 |          0 |
+|         inst               |                                system_openofdm_tx_0_0_openofdm_tx |       3409 |       3205 |     168 |   36 |  3461 |      0 |      8 |         12 |
+|       ps7_axi_periph       |                                           system_ps7_axi_periph_0 |        794 |        729 |       0 |   65 |   702 |      0 |      0 |          0 |
+|         (ps7_axi_periph)   |                                           system_ps7_axi_periph_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         s00_couplers       |                                          s00_couplers_imp_1PRPK3I |        421 |        356 |       0 |   65 |   562 |      0 |      0 |          0 |
+|         xbar               |                                                     system_xbar_1 |        373 |        373 |       0 |    0 |   140 |      0 |      0 |          0 |
+|       rst_adc              |                                                  system_rst_adc_0 |         19 |         18 |       0 |    1 |    40 |      0 |      0 |          0 |
+|         U0                 |                                   system_rst_adc_0_proc_sys_reset |         19 |         18 |       0 |    1 |    40 |      0 |      0 |          0 |
+|       rst_ps7_100M         |                                             system_rst_ps7_100M_0 |         19 |         18 |       0 |    1 |    40 |      0 |      0 |          0 |
+|         U0                 |                              system_rst_ps7_100M_0_proc_sys_reset |         19 |         18 |       0 |    1 |    40 |      0 |      0 |          0 |
+|       rx_intf_0            |                                                system_rx_intf_0_0 |       1034 |       1018 |      16 |    0 |  1427 |     16 |      0 |          0 |
+|         (rx_intf_0)        |                                                system_rx_intf_0_0 |          2 |          2 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                                        system_rx_intf_0_0_rx_intf |       1032 |       1016 |      16 |    0 |  1427 |     16 |      0 |          0 |
+|       rx_iq_dma_in_0       |                                           system_rx_iq_dma_in_0_0 |        180 |        180 |       0 |    0 |   310 |      2 |      0 |          0 |
+|         (rx_iq_dma_in_0)   |                                           system_rx_iq_dma_in_0_0 |          1 |          1 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                              system_rx_iq_dma_in_0_0_rx_iq_dma_in |        179 |        179 |       0 |    0 |   310 |      2 |      0 |          0 |
+|       side_ch_0            |                                                system_side_ch_0_0 |       1184 |       1184 |       0 |    0 |  1321 |     14 |      3 |          0 |
+|         (side_ch_0)        |                                                system_side_ch_0_0 |          1 |          1 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                                        system_side_ch_0_0_side_ch |       1183 |       1183 |       0 |    0 |  1321 |     14 |      3 |          0 |
+|       tx_intf_0            |                                                system_tx_intf_0_0 |       2258 |       2198 |      60 |    0 |  2455 |     34 |     13 |          9 |
+|         (tx_intf_0)        |                                                system_tx_intf_0_0 |         18 |         18 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                                        system_tx_intf_0_0_tx_intf |       2241 |       2181 |      60 |    0 |  2455 |     34 |     13 |          9 |
+|       xlconcat_0           |                                               system_xlconcat_0_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       xlslice_0            |                                                system_xlslice_0_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       xlslice_1            |                                                system_xlslice_1_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       xpu_0                |                                                    system_xpu_0_0 |       3177 |       3177 |       0 |    0 |  3149 |      0 |      3 |          4 |
+|         (xpu_0)            |                                                    system_xpu_0_0 |          4 |          4 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         inst               |                                                system_xpu_0_0_xpu |       3173 |       3173 |       0 |    0 |  3149 |      0 |      3 |          4 |
++----------------------------+-------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

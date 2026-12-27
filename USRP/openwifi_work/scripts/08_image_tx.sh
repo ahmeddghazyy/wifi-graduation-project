@@ -1,13 +1,14 @@
 #!/bin/bash
 # Image -> TX .mem files -> openofdm_tx simulation (all packets in one run) -> tx.cfile for GNU Radio
-# Usage: ./08_image_tx.sh RUN_NAME [MCS] [MAX_PACKETS]      example: ./08_image_tx.sh image_mcs4 4
+# Usage: ./08_image_tx.sh RUN_NAME [MCS] [MAX_PACKETS]      example: ./08_image_tx.sh image_mcs7 7
+# Defaults = graduation-fpga spec: HT MCS7, short GI, 1024-byte chunks. Old runs: SGI=0 CHUNK=512 ./08_image_tx.sh ... 4
 # Image: /home/ahmed/Graduation Project 2/input.png   (override with: IMG=/path/file ./08_image_tx.sh ...)
 set -euo pipefail
 source /home/ahmed/openwifi_work/scripts/env.sh
-NAME=$1; MCS=${2:-4}; MAXP=${3:-0}; IMG=${IMG:-"/home/ahmed/Graduation Project 2/input.png"}
+NAME=$1; MCS=${2:-7}; MAXP=${3:-0}; SGI=${SGI:-1}; CHUNK=${CHUNK:-1024}; IMG=${IMG:-"/home/ahmed/Graduation Project 2/input.png"}
 D=$RES/$NAME; T=$D/tx; rm -rf $T; mkdir -p $T/mem $T/iq $T/regress/mem $T/regress/iq
 python3 $W/image/image_to_mem.py --selftest
-python3 $W/image/image_to_mem.py --file "$IMG" --outdir $T/mem --mcs $MCS --max-chunks $MAXP
+python3 $W/image/image_to_mem.py --file "$IMG" --outdir $T/mem --mcs $MCS --sgi $SGI --chunk $CHUNK --max-chunks $MAXP
 N=$(ls $T/mem/pkt_*.mem | wc -l)
 cd $T; cp $TX_SRC/*.mem . 2>/dev/null || true
 echo "=== compiling TX"

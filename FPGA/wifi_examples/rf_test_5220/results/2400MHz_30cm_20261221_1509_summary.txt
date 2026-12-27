@@ -1,0 +1,22 @@
+2400 MHz, 21-12-2026 15:09, TX USRP 32148DC ([teammate] laptop, GUI rf_tx_gui_2400, file source repeat: back-to-back packets with 400 zeros), TX gain 0.9 scale 0.7; RX 32148CF gain 0.8 (30.4 dB), ~30 cm, TX/RX ports
+Noise floor with TX off (15:07 recording + first 15 s here): -63.5 dBFS; air busy 17% (Bluetooth / WiFi ch1 nearby)
+While TX on, the 5th-percentile floor rises to -41.6 dBFS: the TX's own noise in the 400-sample gaps at 30 cm
+
+file /dev/shm/rx_2400.bin: 40.0 s
+t=  0.0-  5.0 s  floor -63.4 dBFS  bursts  1879  ours     7 (1/s)
+t=  5.0- 10.0 s  floor -63.4 dBFS  bursts  1915  ours     8 (2/s)
+t= 10.0- 15.0 s  floor -63.4 dBFS  bursts  1354  ours     5 (1/s)
+t= 15.0- 20.0 s  floor -41.5 dBFS  bursts 21931  ours 21287 (4257/s)
+t= 20.0- 25.0 s  floor -41.5 dBFS  bursts 22013  ours 21350 (4270/s)
+t= 25.0- 30.0 s  floor -41.5 dBFS  bursts 22091  ours 21461 (4292/s)
+t= 30.0- 35.0 s  floor -41.6 dBFS  bursts 22502  ours 22041 (4408/s)
+t= 35.0- 40.0 s  floor -41.4 dBFS  bursts 21904  ours 21254 (4251/s)
+
+our bursts: 107413, other bursts: 8176, samples >= 32000: 186
+noise floor -41.6 dBFS, signal median -21.8 dBFS (10% -22.0, 90% -21.5), peak max 18277 (-5.1 dBFS)
+TX seen from t=1.3 to 40.0 s -> 2773 packets/s over that span
+
+decoded sample: 500 bursts, HT-SIG ok 497, FCS ok 470 (94 %)
+SNR median 33.5 dB (10% 31.7, 90% 36.4), EVM median -27.5 dB, CFO median -2.0 kHz
+MCS seen [7]
+src MAC ['00:11:22:33:44:55'], 49 distinct seq numbers

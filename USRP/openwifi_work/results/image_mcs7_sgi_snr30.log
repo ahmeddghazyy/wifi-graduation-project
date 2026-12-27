@@ -1,0 +1,129 @@
+tx_intf: MCS0 len 100 SGI 1  HT-SIG match  L-SIG differs (known: repo vector uses another L-SIG length)
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: MCS7 len 100 SGI 1  HT-SIG match  L-SIG match
+ht_tx_intf_mem_mcs7_gi1_aggr0_byte8176: MCS7 len 8176 SGI 1  HT-SIG match  L-SIG match
+SELFTEST PASS
+/home/ahmed/Graduation Project 2/input.png: 67476 bytes -> 66/66 packets, MCS7 SGI, 3096 samples in the first packet, 2880 in the last
+=== compiling TX
+    regression tx_intf: identical to repo testbench
+    regression ht_tx_intf_mem_mcs7_gi1_aggr0_byte100: identical to repo testbench
+=== TX simulation of 66 packets
+TX_MULTI_DONE 66 packets
+    sample counts: all 66 match 802.11n
+wrote /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/tx.cfile: 336120 samples (16.81 ms at 20 MS/s), peak 0.901
+wrote /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/capture.cfile: 342120 samples, SNR 30.0 dB, CFO 3000.0 Hz
+/home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/capture.cfile: 342120 samples, noise floor -68.7 dBFS
+66 packets written to /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30/pkts
+SNR: median 30.0 dB, min 29.9, max 30.1
+=== RX simulation: 66 packets in 8 parallel jobs
+    0 s: 0/66 packets decoded, 0 FCS ok
+    10 s: 0/66 packets decoded, 0 FCS ok
+    20 s: 0/66 packets decoded, 0 FCS ok
+    30 s: 0/66 packets decoded, 0 FCS ok
+    40 s: 0/66 packets decoded, 0 FCS ok
+    50 s: 0/66 packets decoded, 0 FCS ok
+    60 s: 0/66 packets decoded, 0 FCS ok
+    70 s: 0/66 packets decoded, 0 FCS ok
+    80 s: 0/66 packets decoded, 0 FCS ok
+    90 s: 0/66 packets decoded, 0 FCS ok
+    100 s: 0/66 packets decoded, 0 FCS ok
+    110 s: 1/66 packets decoded, 1 FCS ok
+    120 s: 7/66 packets decoded, 7 FCS ok
+    130 s: 8/66 packets decoded, 8 FCS ok
+    140 s: 8/66 packets decoded, 8 FCS ok
+    150 s: 8/66 packets decoded, 8 FCS ok
+    160 s: 8/66 packets decoded, 8 FCS ok
+    171 s: 8/66 packets decoded, 8 FCS ok
+    181 s: 8/66 packets decoded, 8 FCS ok
+    191 s: 8/66 packets decoded, 8 FCS ok
+    201 s: 8/66 packets decoded, 8 FCS ok
+    211 s: 8/66 packets decoded, 8 FCS ok
+    221 s: 9/66 packets decoded, 9 FCS ok
+    231 s: 15/66 packets decoded, 15 FCS ok
+    241 s: 16/66 packets decoded, 16 FCS ok
+    251 s: 16/66 packets decoded, 16 FCS ok
+    261 s: 16/66 packets decoded, 16 FCS ok
+    271 s: 16/66 packets decoded, 16 FCS ok
+    281 s: 16/66 packets decoded, 16 FCS ok
+    291 s: 16/66 packets decoded, 16 FCS ok
+    301 s: 16/66 packets decoded, 16 FCS ok
+    311 s: 16/66 packets decoded, 16 FCS ok
+    321 s: 16/66 packets decoded, 16 FCS ok
+    331 s: 18/66 packets decoded, 18 FCS ok
+    341 s: 21/66 packets decoded, 21 FCS ok
+    351 s: 23/66 packets decoded, 23 FCS ok
+    361 s: 24/66 packets decoded, 24 FCS ok
+    371 s: 24/66 packets decoded, 24 FCS ok
+    381 s: 24/66 packets decoded, 24 FCS ok
+    391 s: 24/66 packets decoded, 24 FCS ok
+    401 s: 24/66 packets decoded, 24 FCS ok
+    411 s: 24/66 packets decoded, 24 FCS ok
+    421 s: 24/66 packets decoded, 24 FCS ok
+    431 s: 24/66 packets decoded, 24 FCS ok
+    441 s: 26/66 packets decoded, 26 FCS ok
+    451 s: 28/66 packets decoded, 28 FCS ok
+    461 s: 31/66 packets decoded, 31 FCS ok
+    471 s: 32/66 packets decoded, 32 FCS ok
+    481 s: 32/66 packets decoded, 32 FCS ok
+    491 s: 32/66 packets decoded, 32 FCS ok
+    501 s: 32/66 packets decoded, 32 FCS ok
+    511 s: 32/66 packets decoded, 32 FCS ok
+    521 s: 32/66 packets decoded, 32 FCS ok
+    531 s: 32/66 packets decoded, 32 FCS ok
+    541 s: 33/66 packets decoded, 33 FCS ok
+    551 s: 35/66 packets decoded, 35 FCS ok
+    561 s: 36/66 packets decoded, 36 FCS ok
+    571 s: 38/66 packets decoded, 38 FCS ok
+    581 s: 39/66 packets decoded, 39 FCS ok
+    591 s: 40/66 packets decoded, 40 FCS ok
+    601 s: 40/66 packets decoded, 40 FCS ok
+    611 s: 40/66 packets decoded, 40 FCS ok
+    621 s: 40/66 packets decoded, 40 FCS ok
+    631 s: 40/66 packets decoded, 40 FCS ok
+    641 s: 40/66 packets decoded, 40 FCS ok
+    651 s: 42/66 packets decoded, 42 FCS ok
+    661 s: 43/66 packets decoded, 43 FCS ok
+    671 s: 44/66 packets decoded, 44 FCS ok
+    681 s: 46/66 packets decoded, 46 FCS ok
+    691 s: 47/66 packets decoded, 47 FCS ok
+    701 s: 47/66 packets decoded, 47 FCS ok
+    711 s: 47/66 packets decoded, 47 FCS ok
+    721 s: 48/66 packets decoded, 48 FCS ok
+    731 s: 48/66 packets decoded, 48 FCS ok
+    741 s: 48/66 packets decoded, 48 FCS ok
+    751 s: 49/66 packets decoded, 49 FCS ok
+    761 s: 50/66 packets decoded, 50 FCS ok
+    771 s: 51/66 packets decoded, 51 FCS ok
+    781 s: 52/66 packets decoded, 52 FCS ok
+    791 s: 53/66 packets decoded, 53 FCS ok
+    801 s: 55/66 packets decoded, 55 FCS ok
+    811 s: 55/66 packets decoded, 55 FCS ok
+    821 s: 55/66 packets decoded, 55 FCS ok
+    831 s: 55/66 packets decoded, 55 FCS ok
+    841 s: 55/66 packets decoded, 55 FCS ok
+    851 s: 55/66 packets decoded, 55 FCS ok
+    861 s: 56/66 packets decoded, 56 FCS ok
+    871 s: 57/66 packets decoded, 57 FCS ok
+    881 s: 58/66 packets decoded, 58 FCS ok
+    891 s: 59/66 packets decoded, 59 FCS ok
+    901 s: 59/66 packets decoded, 59 FCS ok
+    911 s: 60/66 packets decoded, 60 FCS ok
+    921 s: 60/66 packets decoded, 60 FCS ok
+    931 s: 63/66 packets decoded, 63 FCS ok
+    941 s: 63/66 packets decoded, 63 FCS ok
+    951 s: 63/66 packets decoded, 63 FCS ok
+    961 s: 63/66 packets decoded, 63 FCS ok
+    971 s: 64/66 packets decoded, 64 FCS ok
+    981 s: 65/66 packets decoded, 65 FCS ok
+    991 s: 65/66 packets decoded, 65 FCS ok
+    1001 s: 65/66 packets decoded, 65 FCS ok
+    1011 s: 65/66 packets decoded, 65 FCS ok
+    1021 s: 66/66 packets decoded, 66 FCS ok
+    1031 s: 66/66 packets decoded, 66 FCS ok
+sent 66 | decoded 66 | Verilog FCS ok 66 | Python CRC disagrees 0 | other stations 66
+image packets received 0/66   PER 100.00%
+missing packets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]
+bytes 67476/67476  identical 0.4076%
+MD5 sent     56c46dbae27c8f040a9cbebb2abe1787
+MD5 received 4d618999593a631d659666d2f891951e
+IMAGE NOT IDENTICAL
+time: 1054 s   results: /home/ahmed/openwifi_work/results/image_mcs7_sgi_snr30

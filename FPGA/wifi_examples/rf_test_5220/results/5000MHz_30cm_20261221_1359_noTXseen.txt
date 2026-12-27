@@ -1,0 +1,17 @@
+file /dev/shm/rx_5000.bin: 70.0 s
+t=  0.0-  5.0 s  floor -66.6 dBFS  bursts    12  ours     0 (0/s)
+t=  5.0- 10.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 10.0- 15.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 15.0- 20.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 20.0- 25.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 25.0- 30.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 30.0- 35.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 35.0- 40.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 40.0- 45.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 45.0- 50.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 50.0- 55.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 55.0- 60.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 60.0- 65.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+t= 65.0- 70.0 s  floor -66.7 dBFS  bursts     0  ours     0 (0/s)
+
+our bursts: 0, other bursts: 12, samples >= 32000: 0

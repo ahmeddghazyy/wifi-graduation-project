@@ -15,7 +15,7 @@ import argparse
 import os
 import numpy as np
 
-HEADER = "0 0 0 0 0 0 0 5220 1"
+HEADER = "0 0 0 0 0 0 0 %s 1" % os.environ.get("FC_MHZ", "2412")   # Fc_in_MHz, see env.sh
 p = argparse.ArgumentParser()
 p.add_argument("cfile")
 p.add_argument("--outdir", required=True)

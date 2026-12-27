@@ -1,0 +1,30 @@
+20261227_135159
+TRANSFER   COMPLETE, ALL BYTES IDENTICAL
+  files               1, 861357 bytes = 6890856 bits
+  time                1.447 s (send command to final ACK; preparation not included)
+  preparation before  12.52 s on the TX board (encryption, parity, WiFi packets, IQ)
+RATES
+  PHY rate            18.06 Mbit/s  (802.11n MCS7, 64-QAM 5/6, short GI, at 5 MS/s)
+  goodput             4.76 Mbit/s  (file bits / time)
+  efficiency          26.4 % of the PHY rate, air busy 55 % of the time
+BIT ERRORS
+  BER of the result   0  (measured: files compared bit by bit)
+  BER without repair  3.86e-02  (measured: first transmission, no parity, no ARQ)
+  BER in the packets  3.11e-03  (measured after the Viterbi decoder, incl. damaged packets)
+  channel BER         < 1e-12  (before the Viterbi decoder, estimated from the median SNR)
+PACKETS
+  first round         794 data + parity packets, 737 good, 41 damaged, 16 not heard -> PER 7.2 %
+  repaired            48 data packets rebuilt from the parity packets
+  ARQ                 1 round(s), 0 packets sent again
+CHANNEL
+  SNR                 min 0.7 / median 33.5 / max 36.7 dB (training symbols of every packet)
+  frequency offset    984 Hz
+  received level      -13.9 dBFS, noise -50.3 dBFS
+  carrier             2400 MHz, 5 MS/s
+ENCRYPTION   AES-128-CTR in the FPGA
+  time                13.4 ms to encrypt (TX), 10.2 ms to decrypt (RX), all files
+  bits changed        50.00 % of the file bits (ideal 50 %)
+  entropy             7.9997 bits/byte on the air (ideal 8), files 7.9509
+BIT STREAM (first 128 bits of clip_10s.mp4)
+  0000000000000000000000000010000001100110011101000111100101110000
+  0110110101110000001101000011001000000000000000000000000000000000

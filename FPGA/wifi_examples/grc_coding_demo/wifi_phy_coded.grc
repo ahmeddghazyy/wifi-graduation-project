@@ -1,0 +1,1248 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[IEEE802.11]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: grc_arq WiFi PHY with the channel coding as separate blocks
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: hb
+    hier_block_src_path: '.:'
+    id: wifi_phy_coded
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: WiFi PHY (channel coding visible)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: header_formatter
+  id: variable
+  parameters:
+    comment: ''
+    value: ieee802_11.signal_field()
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 400
+    - 12
+    rotation: 0
+    state: enabled
+- name: max_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: int(5 + 1 + ((16 + 800 * 8 + 6) * 2) / 24)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 584
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: sync_length
+  id: variable
+  parameters:
+    comment: ''
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 12
+    rotation: 0
+    state: enabled
+- name: window_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 296
+    - 12
+    rotation: 0
+    state: enabled
+- name: bandwidth
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: eng_float
+    value: 10e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1064
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_0
+  id: blocks_complex_to_mag
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 960
+    - 784
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_squared_0
+  id: blocks_complex_to_mag_squared
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 592
+    - 704
+    rotation: 0
+    state: enabled
+- name: blocks_conjugate_cc_0
+  id: blocks_conjugate_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 384
+    - 800
+    rotation: 0
+    state: enabled
+- name: blocks_delay_0
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: sync_length
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 432
+    - 964.0
+    rotation: 0
+    state: enabled
+- name: blocks_delay_0_0
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: '16'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 232
+    - 796
+    rotation: 0
+    state: enabled
+- name: blocks_divide_xx_0
+  id: blocks_divide_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1120.0
+    - 760
+    rotation: 270
+    state: enabled
+- name: blocks_moving_average_xx_0
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: window_size
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 752
+    - 756.0
+    rotation: 0
+    state: true
+- name: blocks_moving_average_xx_1
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: window_size  + 16
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 824
+    - 676.0
+    rotation: 0
+    state: true
+- name: blocks_multiply_xx_0
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 608
+    - 768
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_0
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '64'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 880
+    - 976.0
+    rotation: 0
+    state: enabled
+- name: blocks_tagged_stream_mux_0
+  id: blocks_tagged_stream_mux
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    lengthtagname: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8
+    ninputs: '2'
+    tag_preserve_head_pos: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 744
+    - 456
+    rotation: 0
+    state: enabled
+- name: chan_est
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: ''
+    value: ieee802_11.LS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 688
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: digital_chunks_to_symbols_xx_0
+  id: digital_chunks_to_symbols_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    dimension: '1'
+    in_type: byte
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8 * 2
+    num_ports: '1'
+    out_type: complex
+    symbol_table: '[-1, 1]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 504
+    - 404
+    rotation: 0
+    state: enabled
+- name: digital_ofdm_carrier_allocator_cvc_0_0_0
+  id: digital_ofdm_carrier_allocator_cvc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_len: '64'
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8
+    occupied_carriers: (list(range(-26, -21)) + list(range(-20, -7)) + list(range(-6, 0)) + list(range(1, 7)) + list(range(8, 21)) +list( range(22, 27)),)
+    output_is_shifted: 'True'
+    pilot_carriers: ((-21, -7, 7, 21), )
+    pilot_symbols: ((1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1,
+      -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1,
+      1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1,
+      -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1),
+      (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1,
+      -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1,
+      1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1,
+      1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1,
+      -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1,
+      -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (1, 1, 1, -1), (1, 1, 1, -1), (1, 1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1,
+      1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, 1))
+    sync_words: ((0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j),
+      0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j),
+      0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j),
+      0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j),
+      0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0, 0.0, 0.0, (-1.4719601443879746-1.4719601443879746j), 0.0,
+      0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j), 0.0, 0.0, 0.0, (1.4719601443879746+1.4719601443879746j),
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), (0, 0j, 0, 0j, 0, 0j, -1, 1j, -1, 1j, -1, 1j, -1, -1j, 1, 1j, 1, -1j, -1, 1j, 1, 1j, 1, 1j, 1, 1j, -1, (-0-1j), 1, -1j, -1, 1j, 0, -1j, 1, (-0-1j), 1, -1j, 1, 1j,
+      -1, -1j, 1, (-0-1j), -1, 1j, 1, 1j, 1, 1j, 1, 1j, -1, -1j, 1, 1j, 1, -1j, -1, 0j, 0, 0j, 0, 0j), (0, 0, 0, 0, 0, 0, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1,
+      1, 1, 0, 1, -1, -1, 1, 1, -1, 1, -1, 1, -1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, 1, -1, 1, 1, 1, 1, 0, 0, 0, 0, 0))
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1040
+    - 420.0
+    rotation: 0
+    state: enabled
+- name: digital_ofdm_cyclic_prefixer_0_0
+  id: digital_ofdm_cyclic_prefixer
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    cp_len: '16'
+    input_size: '64'
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8 * 10
+    rolloff: '2'
+    tagname: '"packet_len"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 752
+    - 572.0
+    rotation: 180
+    state: enabled
+- name: digital_packet_headergenerator_bb_0
+  id: digital_packet_headergenerator_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    header_formatter: header_formatter.formatter()
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 240
+    - 404
+    rotation: 0
+    state: enabled
+- name: encoding
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: ''
+    value: ieee802_11.BPSK_1_2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 808
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: fft_vxx_0_0
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '64'
+    forward: 'False'
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8 * 10
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: tuple([1/52**.5] * 64)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1040
+    - 564.0
+    rotation: 180
+    state: enabled
+- name: fft_vxx_0_1
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '64'
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.rectangular(64)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 992
+    - 1088
+    rotation: 180
+    state: enabled
+- name: frequency
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: eng_float
+    value: 5.89e9
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 960
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: ieee802_11_chunks_to_symbols_xx_0
+  id: ieee802_11_chunks_to_symbols_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: max_symbols * 48 * 8
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 496
+    - 488
+    rotation: 0
+    state: enabled
+- name: ieee802_11_frame_equalizer_0
+  id: ieee802_11_frame_equalizer
+  parameters:
+    affinity: ''
+    algo: chan_est
+    alias: ''
+    bw: bandwidth
+    comment: ''
+    debug: 'False'
+    freq: frequency
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 776
+    - 1088
+    rotation: 180
+    state: enabled
+- name: pad_sink_0
+  id: pad_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: samp_out
+    num_streams: '1'
+    optional: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 576
+    - 596.0
+    rotation: 180
+    state: enabled
+- name: pad_sink_1
+  id: pad_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: carrier
+    num_streams: '1'
+    optional: 'True'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 1180.0
+    rotation: 180
+    state: enabled
+- name: pad_sink_2
+  id: pad_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: mac_out
+    num_streams: '1'
+    optional: 'True'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1560
+    - 1320
+    rotation: 180
+    state: enabled
+- name: pad_source_0
+  id: pad_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: samp_in
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_streams: '1'
+    optional: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 64
+    - 700
+    rotation: 0
+    state: enabled
+- name: pad_source_1
+  id: pad_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: mac_in
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_streams: '1'
+    optional: 'True'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 16
+    - 130
+    rotation: 180
+    state: enabled
+- name: sensitivity
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: eng_float
+    value: '0.56'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1152
+    - 12.0
+    rotation: 0
+    state: enabled
+- name: sync_long
+  id: ieee802_11_sync_long
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sync_length: sync_length
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 608
+    - 932.0
+    rotation: 0
+    state: enabled
+- name: sync_short
+  id: ieee802_11_sync_short
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    min_plateau: '2'
+    minoutbuf: '0'
+    threshold: sensitivity
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 112
+    - 904
+    rotation: 0
+    state: enabled
+- name: cc_enc
+  id: variable_cc_encoder_def
+  parameters:
+    alias: ''
+    comment: '802.11 convolutional code: K=7, rate 1/2, generators 133/171 (octal)'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ndim: '0'
+    dim1: '1'
+    dim2: '1'
+    framebits: '12500'
+    k: '7'
+    rate: '2'
+    polys: '[109,79]'
+    state_start: '0'
+    mode: fec.CC_TRUNCATED
+    padding: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1260
+    - 12
+    rotation: 0
+    state: enabled
+- name: cc_dec
+  id: variable_cc_decoder_def
+  parameters:
+    alias: ''
+    comment: Viterbi decoder for the same code
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    value: '"ok"'
+    ndim: '0'
+    dim1: '1'
+    dim2: '1'
+    framebits: '12500'
+    k: '7'
+    rate: '2'
+    polys: '[109,79]'
+    state_start: '0'
+    state_end: '-1'
+    mode: fec.CC_TRUNCATED
+    padding: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1500
+    - 12
+    rotation: 0
+    state: enabled
+- name: tx1_scrambler
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'TX coding 1/5: DATA field + scrambler'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"TX channel coding, step 1 of 5: 802.11 DATA field + scrambler (IEEE 802.11-2020, 17.3.5.2 to 17.3.5.5)\n\nInput : PDU, the MAC frame (PSDU bytes, FCS included)\nOutput: PDU, the\
+      \ scrambled DATA field bits (one bit per byte, 0/1)\n        DATA field = 16 SERVICE bits + PSDU bits (LSB first) + 6 tail bits + pad bits\n        The scrambler uses x^7 + x^4 + 1. Its seed goes\
+      \ 1, 2, ... 127, 1, ... (like the WiFi Mapper).\n        The 6 tail bits are set to 0 after scrambling, so the convolutional encoder ends in state 0.\nSame algorithm as gr-ieee802-11 lib/utils.cc:\
+      \ generate_bits(), scramble(), reset_tail_bits().\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_DBPS = (24, 36, 48, 72, 96, 144, 192, 216)        # data bits per OFDM symbol,\
+      \ encodings 0..7\nNAMES = (\"BPSK 1/2\", \"BPSK 3/4\", \"QPSK 1/2\", \"QPSK 3/4\", \"16QAM 1/2\", \"16QAM 3/4\", \"64QAM 2/3\", \"64QAM 3/4\")\n\n\nclass blk(gr.basic_block):\n    \"\"\"802.11 Scrambler\
+      \ (TX coding 1/5)\"\"\"\n\n    def __init__(self, encoding=0):\n        gr.basic_block.__init__(self, name=\"802.11 Scrambler\", in_sig=None, out_sig=None)\n        self.encoding = encoding\n    \
+      \    self.seed = 1\n        self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self.handle)\n\
+      \n    @staticmethod\n    def sequence(seed, n):\n        state, out = int(seed), np.empty(min(n, 127), np.uint8)\n        for i in range(len(out)):                    # one period of the m-sequence\
+      \ is 127 bits\n            fb = ((state >> 6) ^ (state >> 3)) & 1\n            out[i] = fb\n            state = ((state << 1) & 0x7E) | fb\n        return np.resize(out, n)\n\n    def handle(self,\
+      \ msg):\n        psdu = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n        enc = int(self.encoding)\n        n_sym = -(-(16 + 8 * len(psdu) + 6) // N_DBPS[enc])\n        n_data\
+      \ = n_sym * N_DBPS[enc]\n        bits = np.zeros(n_data, np.uint8)\n        bits[16:16 + 8 * len(psdu)] = np.unpackbits(psdu, bitorder=\"little\")\n        scrambled = bits ^ self.sequence(self.seed,\
+      \ n_data)\n        self.seed = self.seed + 1 if self.seed < 127 else 1\n        tail = 16 + 8 * len(psdu)\n        scrambled[tail:tail + 6] = 0\n        meta = pmt.make_dict()\n        meta = pmt.dict_add(meta,\
+      \ pmt.intern(\"encoding\"), pmt.from_long(enc))\n        meta = pmt.dict_add(meta, pmt.intern(\"psdu_len\"), pmt.from_long(len(psdu)))\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta,\
+      \ pmt.init_u8vector(n_data, scrambled.tolist())))\n"
+    encoding: encoding
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 120
+    rotation: 0
+    state: enabled
+- name: tx2_cc_encoder
+  id: fec_async_encoder
+  parameters:
+    alias: ''
+    comment: 'TX coding 2/5: convolutional encoder, rate 1/2'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    encoder: cc_enc
+    mtu: '3000'
+    packed: 'False'
+    rev_unpack: 'False'
+    rev_pack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 430
+    - 120
+    rotation: 0
+    state: enabled
+- name: tx3_puncturer
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'TX coding 3/5: puncturing to 2/3 or 3/4'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"TX channel coding, step 3 of 5: puncturing (IEEE 802.11-2020, 17.3.5.6, figure 17-9)\n\nThe convolutional encoder (step 2, GNU Radio \"CC Encoder Definition\" + \"FEC Async Encoder\"\
+      ) always gives\nrate 1/2: 2 coded bits per data bit. Puncturing removes coded bits to get a higher code rate:\n  rate 1/2: nothing removed        (BPSK 1/2, QPSK 1/2, 16QAM 1/2)\n  rate 2/3: drop\
+      \ 1 of every 4      (64QAM 2/3)\n  rate 3/4: drop 2 of every 6      (BPSK 3/4, QPSK 3/4, 16QAM 3/4, 64QAM 3/4)\nThe receiver puts \"unknown\" (erasure) back in these places before the Viterbi decoder.\n\
+      Same algorithm as gr-ieee802-11 lib/utils.cc: puncturing().\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nRATE = (\"1/2\", \"3/4\", \"1/2\", \"3/4\", \"1/2\", \"3/4\", \"2/3\"\
+      , \"3/4\")\n\n\ndef keep_mask(encoding, n):\n    i = np.arange(n)\n    r = RATE[int(encoding)]\n    if r == \"2/3\":\n        return i % 4 != 3\n    if r == \"3/4\":\n        return ~((i % 6 == 3)\
+      \ | (i % 6 == 4))\n    return np.ones(n, bool)\n\n\nclass blk(gr.basic_block):\n    \"\"\"Puncturer (TX coding 3/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self, name=\"\
+      Puncturer\", in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"\
+      in\"), self.handle)\n\n    def handle(self, msg):\n        meta = pmt.car(msg)\n        coded = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n        enc = pmt.to_long(pmt.dict_ref(meta,\
+      \ pmt.intern(\"encoding\"), pmt.from_long(0)))\n        out = coded[keep_mask(enc, len(coded))]\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta, pmt.init_u8vector(len(out), out.tolist())))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 680
+    - 120
+    rotation: 0
+    state: enabled
+- name: tx4_interleaver
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'TX coding 4/5: interleaver'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"TX channel coding, step 4 of 5: interleaver (IEEE 802.11-2020, 17.3.5.7)\n\nInside every OFDM symbol (N_CBPS coded bits) the bits are reordered by two permutations:\n  1st: adjacent\
+      \ coded bits go to non-adjacent subcarriers (burst errors from a fading subcarrier\n       become single errors that the Viterbi decoder can correct)\n  2nd: adjacent coded bits go alternately to\
+      \ more and less significant bits of the constellation\nSame algorithm as gr-ieee802-11 lib/utils.cc: interleave().\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_BPSC = (1,\
+      \ 1, 2, 2, 4, 4, 6, 6)                   # coded bits per subcarrier, encodings 0..7\n\n\ndef permutation(n_bpsc):\n    n_cbps = 48 * n_bpsc\n    s = max(n_bpsc // 2, 1)\n    j = np.arange(n_cbps)\n\
+      \    first = s * (j // s) + (j + (16 * j) // n_cbps) % s\n    second = 16 * j - (n_cbps - 1) * ((16 * j) // n_cbps)\n    return second[first]                               # out[k] = in[perm[k]]\n\
+      \n\nclass blk(gr.basic_block):\n    \"\"\"Interleaver (TX coding 4/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self, name=\"Interleaver\", in_sig=None, out_sig=None)\n   \
+      \     self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self.handle)\n\n    def handle(self,\
+      \ msg):\n        meta = pmt.car(msg)\n        bits = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n        enc = pmt.to_long(pmt.dict_ref(meta, pmt.intern(\"encoding\"), pmt.from_long(0)))\n\
+      \        perm = permutation(N_BPSC[enc])\n        out = bits.reshape(-1, len(perm))[:, perm].ravel()\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta, pmt.init_u8vector(len(out),\
+      \ out.tolist())))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 880
+    - 120
+    rotation: 0
+    state: enabled
+- name: tx5_bits_to_subcarriers
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'TX coding 5/5: N_BPSC bits per subcarrier'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"TX channel coding, step 5 of 5: group the coded bits per subcarrier\n\nEvery data subcarrier carries N_BPSC coded bits (1 BPSK, 2 QPSK, 4 16QAM, 6 64QAM). This block packs them\n\
+      into one byte per subcarrier (bit k = k-th coded bit), 48 data subcarriers per OFDM symbol. The next blocks\n(PDU to Tagged Stream, WiFi Chunks to Symbols) turn every byte into a constellation point.\n\
+      The output is exactly what the WiFi Mapper gives (lib/utils.cc: split_symbols()).\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_BPSC = (1, 1, 2, 2, 4, 4, 6, 6)\n\n\nclass blk(gr.basic_block):\n\
+      \    \"\"\"Bits to Subcarriers (TX coding 5/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self, name=\"Bits to Subcarriers\", in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"\
+      in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self.handle)\n\n    def handle(self, msg):\n        meta = pmt.car(msg)\n    \
+      \    bits = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n        enc = pmt.to_long(pmt.dict_ref(meta, pmt.intern(\"encoding\"), pmt.from_long(0)))\n        n = N_BPSC[enc]\n    \
+      \    sym = (bits.reshape(-1, n) << np.arange(n, dtype=np.uint8)).sum(axis=1).astype(np.uint8)\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta, pmt.init_u8vector(len(sym), sym.tolist())))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1080
+    - 120
+    rotation: 0
+    state: enabled
+- name: tx6_pdu_to_stream
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    alias: ''
+    comment: to the OFDM modulator (same output as WiFi Mapper)
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: byte
+    tag: packet_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1320
+    - 120
+    rotation: 0
+    state: enabled
+- name: rx1_collect
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'RX decoding 1/5: collect the symbols of a frame'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"RX channel decoding, step 1 of 5: collect the OFDM symbols of one frame\n\nInput : stream of OFDM symbols from WiFi Frame Equalizer (48 bytes = 48 data subcarriers, each byte holds\n\
+      \        the N_BPSC hard-decided coded bits of that subcarrier). The first symbol of a frame carries tags\n        from the equalizer: \"frame bytes\" (PSDU length), \"encoding\", SNR, frequency offset,\
+      \ ...\nOutput: PDU with all coded bits of the frame (one bit per byte), metadata = the equalizer tags.\nSame logic as the first part of gr-ieee802-11 lib/decode_mac.cc (general_work + start of decode()).\n\
+      \"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_DBPS = (24, 36, 48, 72, 96, 144, 192, 216)\nN_BPSC = (1, 1, 2, 2, 4, 4, 6, 6)\nMAX_PSDU = 1528\nMAX_SYM = (16 + 8 * MAX_PSDU +\
+      \ 6) // 24 + 1\n\n\nclass blk(gr.sync_block):\n    \"\"\"Collect Frame Symbols (RX decoding 1/5)\"\"\"\n\n    def __init__(self):\n        gr.sync_block.__init__(self, name=\"Collect Frame Symbols\"\
+      , in_sig=[(np.uint8, 48)], out_sig=None)\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.meta, self.need, self.syms = None, 0, []\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        start = self.nitems_read(0)\n        tags = {}\n        for t in self.get_tags_in_window(0, 0, len(x)):\n            tags.setdefault(t.offset - start, []).append(t)\n\
+      \        for i in range(len(x)):\n            if i in tags:                                     # a new frame starts here\n                meta = pmt.make_dict()\n                for t in tags[i]:\n\
+      \                    meta = pmt.dict_add(meta, t.key, t.value)\n                length = pmt.to_uint64(pmt.dict_ref(meta, pmt.intern(\"frame bytes\"), pmt.from_uint64(MAX_PSDU + 1)))\n           \
+      \     enc = pmt.to_uint64(pmt.dict_ref(meta, pmt.intern(\"encoding\"), pmt.from_uint64(0)))\n                n_sym = -(-(16 + 8 * length + 6) // N_DBPS[enc])\n                if n_sym <= MAX_SYM and\
+      \ length <= MAX_PSDU:\n                    self.meta, self.enc, self.need, self.syms = meta, enc, n_sym, []\n            if len(self.syms) < self.need:\n                self.syms.append(x[i].copy())\n\
+      \                if len(self.syms) == self.need:\n                    n = N_BPSC[self.enc]\n                    s = np.array(self.syms, np.uint8).reshape(-1, 1)\n                    bits = ((s >>\
+      \ np.arange(n, dtype=np.uint8)) & 1).astype(np.uint8).ravel()\n                    self.message_port_pub(pmt.intern(\"out\"), pmt.cons(self.meta, pmt.init_u8vector(len(bits), bits.tolist())))\n  \
+      \                  self.need = 0\n        return len(x)\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 120
+    - 1300
+    rotation: 0
+    state: enabled
+- name: rx2_deinterleaver
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'RX decoding 2/5: deinterleaver'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"RX channel decoding, step 2 of 5: deinterleaver\n\nUndoes the TX interleaver inside every OFDM symbol, so the coded bits are back in encoder order.\nSame algorithm as gr-ieee802-11\
+      \ lib/decode_mac.cc: deinterleave().\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_BPSC = (1, 1, 2, 2, 4, 4, 6, 6)\n\n\ndef permutation(n_bpsc):\n    n_cbps = 48 * n_bpsc\n\
+      \    s = max(n_bpsc // 2, 1)\n    j = np.arange(n_cbps)\n    first = s * (j // s) + (j + (16 * j) // n_cbps) % s\n    second = 16 * j - (n_cbps - 1) * ((16 * j) // n_cbps)\n    return second[first]\n\
+      \n\nclass blk(gr.basic_block):\n    \"\"\"Deinterleaver (RX decoding 2/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self, name=\"Deinterleaver\", in_sig=None, out_sig=None)\n\
+      \        self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self.handle)\n\n    def handle(self,\
+      \ msg):\n        meta = pmt.car(msg)\n        bits = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n        enc = pmt.to_uint64(pmt.dict_ref(meta, pmt.intern(\"encoding\"), pmt.from_uint64(0)))\n\
+      \        perm = permutation(N_BPSC[enc])\n        rows = bits.reshape(-1, len(perm))\n        out = np.empty_like(rows)\n        out[:, perm] = rows                                    # inverse of\
+      \ out[k] = in[perm[k]]\n        out = out.ravel()\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta, pmt.init_u8vector(len(out), out.tolist())))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 380
+    - 1300
+    rotation: 0
+    state: enabled
+- name: rx3_depuncturer
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'RX decoding 3/5: depuncturing (erasures) + soft values'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"RX channel decoding, step 3 of 5: depuncturing + soft values for the Viterbi decoder\n\nPuts back the coded bits the TX puncturer removed, as erasures (0.0 = \"don't know\"), so\
+      \ the stream is\nrate 1/2 again. Received bits become +1.0 (bit 1) and -1.0 (bit 0): the input format of the GNU Radio\nCC decoder (step 4, \"CC Decoder Definition\" + \"FEC Async Decoder\" = Viterbi\
+      \ algorithm).\n\"\"\"\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nN_DBPS = (24, 36, 48, 72, 96, 144, 192, 216)\nRATE = (\"1/2\", \"3/4\", \"1/2\", \"3/4\", \"1/2\", \"3/4\", \"2/3\"\
+      , \"3/4\")\n\n\ndef keep_mask(encoding, n):\n    i = np.arange(n)\n    r = RATE[int(encoding)]\n    if r == \"2/3\":\n        return i % 4 != 3\n    if r == \"3/4\":\n        return ~((i % 6 == 3)\
+      \ | (i % 6 == 4))\n    return np.ones(n, bool)\n\n\nclass blk(gr.basic_block):\n    \"\"\"Depuncturer (RX decoding 3/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self, name=\"\
+      Depuncturer\", in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"\
+      in\"), self.handle)\n\n    def handle(self, msg):\n        meta = pmt.car(msg)\n        bits = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.float32)\n        enc = pmt.to_uint64(pmt.dict_ref(meta,\
+      \ pmt.intern(\"encoding\"), pmt.from_uint64(0)))\n        n_sym = len(bits) // (48 * (1, 1, 2, 2, 4, 4, 6, 6)[enc])\n        n_coded = 2 * n_sym * N_DBPS[enc]                      # rate 1/2 length\n\
+      \        mask = keep_mask(enc, n_coded)\n        soft = np.zeros(n_coded, np.float32)\n        soft[mask] = 2.0 * bits[: mask.sum()] - 1.0\n        self.message_port_pub(pmt.intern(\"out\"), pmt.cons(meta,\
+      \ pmt.init_f32vector(n_coded, soft.tolist())))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 600
+    - 1300
+    rotation: 0
+    state: enabled
+- name: rx4_viterbi
+  id: fec_async_decoder
+  parameters:
+    alias: ''
+    comment: 'RX decoding 4/5: Viterbi decoder'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    decoder: cc_dec
+    mtu: '26000'
+    packed: 'False'
+    rev_pack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 840
+    - 1300
+    rotation: 0
+    state: enabled
+- name: rx5_descrambler
+  id: epy_block
+  parameters:
+    alias: ''
+    comment: 'RX decoding 5/5: descrambler + FCS (CRC-32) check'
+    affinity: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    _source_code: "\"\"\"RX channel decoding, step 5 of 5: descrambler + FCS check (CRC-32)\n\nInput : PDU, the decoded DATA field bits from the Viterbi decoder (step 4)\nOutput: PDU like WiFi Decode MAC:\
+      \ the MAC frame without FCS, metadata = equalizer tags + \"dlt\"\nThe first 7 SERVICE bits are 0 before scrambling, so after decoding they ARE the scrambler seed.\nFrames whose CRC-32 is wrong are\
+      \ dropped (counted in the \"dropped\" output of the block log).\nSame algorithm as gr-ieee802-11 lib/decode_mac.cc: descramble() and the CRC check in decode().\n\"\"\"\nimport zlib\n\nimport numpy\
+      \ as np\nimport pmt\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n    \"\"\"Descrambler + FCS check (RX decoding 5/5)\"\"\"\n\n    def __init__(self):\n        gr.basic_block.__init__(self,\
+      \ name=\"Descrambler + FCS check\", in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"in\"))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"\
+      in\"), self.handle)\n        self.ok = self.bad = 0\n\n    def handle(self, msg):\n        meta = pmt.car(msg)\n        bits = np.array(pmt.u8vector_elements(pmt.cdr(msg)), dtype=np.uint8)\n     \
+      \   length = int(pmt.to_uint64(pmt.dict_ref(meta, pmt.intern(\"frame bytes\"), pmt.from_uint64(0))))\n        n = 16 + 8 * length\n        if length < 4 or len(bits) < n:\n            return\n   \
+      \     state = int(\"\".join(str(int(b)) for b in bits[:7]), 2)\n        seq = np.empty(127, np.uint8)\n        for i in range(127):                                   # scrambler sequence that follows\
+      \ the seed\n            fb = ((state >> 6) ^ (state >> 3)) & 1\n            seq[i] = fb\n            state = ((state << 1) & 0x7E) | fb\n        data = bits[7:n] ^ np.resize(seq, n - 7)\n        psdu\
+      \ = np.packbits(data[9:], bitorder=\"little\").tobytes()   # skip the rest of the SERVICE field\n        if zlib.crc32(psdu) != 0x2144DF1C:                     # CRC-32 residue of a correct frame\
+      \ + FCS\n            self.bad += 1\n            return\n        self.ok += 1\n        meta = pmt.dict_add(meta, pmt.intern(\"dlt\"), pmt.from_long(105))\n        body = psdu[:-4]\n        self.message_port_pub(pmt.intern(\"\
+      out\"), pmt.cons(meta, pmt.init_u8vector(len(body), list(body))))\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1100
+    - 1300
+    rotation: 0
+    state: enabled
+connections:
+- - blocks_complex_to_mag_0
+  - '0'
+  - blocks_divide_xx_0
+  - '0'
+- - blocks_complex_to_mag_squared_0
+  - '0'
+  - blocks_moving_average_xx_1
+  - '0'
+- - blocks_conjugate_cc_0
+  - '0'
+  - blocks_multiply_xx_0
+  - '1'
+- - blocks_delay_0
+  - '0'
+  - sync_long
+  - '1'
+- - blocks_delay_0_0
+  - '0'
+  - blocks_conjugate_cc_0
+  - '0'
+- - blocks_delay_0_0
+  - '0'
+  - sync_short
+  - '0'
+- - blocks_divide_xx_0
+  - '0'
+  - sync_short
+  - '2'
+- - blocks_moving_average_xx_0
+  - '0'
+  - blocks_complex_to_mag_0
+  - '0'
+- - blocks_moving_average_xx_0
+  - '0'
+  - sync_short
+  - '1'
+- - blocks_moving_average_xx_1
+  - '0'
+  - blocks_divide_xx_0
+  - '1'
+- - blocks_multiply_xx_0
+  - '0'
+  - blocks_moving_average_xx_0
+  - '0'
+- - blocks_stream_to_vector_0
+  - '0'
+  - fft_vxx_0_1
+  - '0'
+- - blocks_tagged_stream_mux_0
+  - '0'
+  - digital_ofdm_carrier_allocator_cvc_0_0_0
+  - '0'
+- - digital_chunks_to_symbols_xx_0
+  - '0'
+  - blocks_tagged_stream_mux_0
+  - '0'
+- - digital_ofdm_carrier_allocator_cvc_0_0_0
+  - '0'
+  - fft_vxx_0_0
+  - '0'
+- - digital_ofdm_cyclic_prefixer_0_0
+  - '0'
+  - pad_sink_0
+  - '0'
+- - digital_packet_headergenerator_bb_0
+  - '0'
+  - digital_chunks_to_symbols_xx_0
+  - '0'
+- - fft_vxx_0_0
+  - '0'
+  - digital_ofdm_cyclic_prefixer_0_0
+  - '0'
+- - fft_vxx_0_1
+  - '0'
+  - ieee802_11_frame_equalizer_0
+  - '0'
+- - ieee802_11_chunks_to_symbols_xx_0
+  - '0'
+  - blocks_tagged_stream_mux_0
+  - '1'
+- - ieee802_11_frame_equalizer_0
+  - symbols
+  - pad_sink_1
+  - in
+- - pad_source_0
+  - '0'
+  - blocks_complex_to_mag_squared_0
+  - '0'
+- - pad_source_0
+  - '0'
+  - blocks_delay_0_0
+  - '0'
+- - pad_source_0
+  - '0'
+  - blocks_multiply_xx_0
+  - '0'
+- - sync_long
+  - '0'
+  - blocks_stream_to_vector_0
+  - '0'
+- - sync_short
+  - '0'
+  - blocks_delay_0
+  - '0'
+- - sync_short
+  - '0'
+  - sync_long
+  - '0'
+- - pad_source_1
+  - out
+  - tx1_scrambler
+  - in
+- - tx1_scrambler
+  - out
+  - tx2_cc_encoder
+  - in
+- - tx2_cc_encoder
+  - out
+  - tx3_puncturer
+  - in
+- - tx3_puncturer
+  - out
+  - tx4_interleaver
+  - in
+- - tx4_interleaver
+  - out
+  - tx5_bits_to_subcarriers
+  - in
+- - tx5_bits_to_subcarriers
+  - out
+  - tx6_pdu_to_stream
+  - pdus
+- - tx6_pdu_to_stream
+  - '0'
+  - digital_packet_headergenerator_bb_0
+  - '0'
+- - tx6_pdu_to_stream
+  - '0'
+  - ieee802_11_chunks_to_symbols_xx_0
+  - '0'
+- - ieee802_11_frame_equalizer_0
+  - '0'
+  - rx1_collect
+  - '0'
+- - rx1_collect
+  - out
+  - rx2_deinterleaver
+  - in
+- - rx2_deinterleaver
+  - out
+  - rx3_depuncturer
+  - in
+- - rx3_depuncturer
+  - out
+  - rx4_viterbi
+  - in
+- - rx4_viterbi
+  - out
+  - rx5_descrambler
+  - in
+- - rx5_descrambler
+  - out
+  - pad_sink_2
+  - in
+metadata:
+  file_format: 1
