@@ -1,0 +1,47 @@
+20261230_142912
+TRANSFER   COMPLETE, ALL BYTES IDENTICAL
+  files               11, 1678670 bytes = 13429360 bits
+  time                14.117 s (send command to final ACK; preparation not included)
+  preparation before  7.71 s on the TX board (encryption, parity, WiFi packets, IQ)
+RATES
+  PHY rate            12.70 Mbit/s  (average; 802.11n MCS4 to MCS5, short GI, at 5 MS/s)
+  goodput             0.95 Mbit/s  (file bits / time)
+  efficiency          7.5 % of the PHY rate, air busy 16 % of the time
+BIT ERRORS
+  BER of the result   0  (measured: files compared bit by bit)
+  BER without repair  5.97e-02  (measured: first transmission, no parity, no ARQ)
+  BER in the packets  3.07e-03  (measured after the Viterbi decoder, incl. damaged packets)
+  channel BER         9.36e-06  (before the Viterbi decoder, estimated from the median SNR)
+ADAPTIVE LINK   chosen for every block from its signal
+  Block ACK           47, one after every block of at most 64 packets
+  modulation          MCS4 x 20, MCS5 x 27  (blocks)
+  FEC                 convolutional code of the MCS + 4 to 24 Reed-Solomon packets per block
+  gains               receiver 38 dB, transmitter 32 dB
+PACKETS
+  first round         2166 packets: 1906 good, 105 damaged, 155 not heard -> PER 12.0 %
+  repaired            176 data packets rebuilt from the parity packets
+  ARQ                 2 round(s), 31 packets sent again
+CHANNEL
+  SNR                 min -14.7 / median 25.6 / max 30.1 dB (training symbols of every packet)
+  frequency offset    1026 Hz
+  received level      -21.7 dBFS, noise -52.1 dBFS
+  carrier             2400 MHz, 5 MS/s
+ENCRYPTION   AES-128-CTR in the FPGA
+  time                83.0 ms to encrypt (TX), 30.5 ms to decrypt (RX), all files
+  bits changed        50.00 % of the file bits (ideal 50 %)
+  entropy             7.9974 bits/byte on the air (ideal 8), files 7.9693
+BIT STREAM (first 128 bits of retina_01_original.png)
+  1000100101010000010011100100011100001101000010100001101000001010
+  0000000000000000000000000000110101001001010010000100010001010010
+MODULATION AND MOVEMENT
+  MCS5 64-QAM 2/3   27 blocks, 1136 packets
+  MCS4 16-QAM 3/4   20 blocks, 1061 packets
+  changes: 3
+    0.88 s  MCS5 64-QAM 2/3 > MCS4 16-QAM 3/4 SNR 24
+    7.41 s  MCS4 16-QAM 3/4 > MCS5 64-QAM 2/3 SNR 27
+   12.03 s  MCS5 64-QAM 2/3 > MCS4 16-QAM 3/4 SNR 24
+  movement: seen in the signal
+    1.39 s  7 dB weaker: farther or blocked
+   10.49 s  back to the signal of the start
+   11.36 s  4 dB weaker: farther or blocked
+   ... 1 more

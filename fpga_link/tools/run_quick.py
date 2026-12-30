@@ -6,10 +6,10 @@ from boards import USRP
 from run_fast import IN, OUT, ROOT, TESTS, Log, both, say, shq
 
 PROGRAM = "board/tests/link_turbo_quick.py"
-SYNC = run_link.SYNC + [(PROGRAM, TESTS)]
+SYNC = run_link.SYNC + [(PROGRAM, TESTS), ("board/tests/measure_quick.py", TESTS)]
 CMD, CACHE = "/dev/shm/link/cmd", "/dev/shm/link_cache"
 # first the python programs: they close the USRP; a radio that is still there after 1.5 s (waiting for a signal) is ended too
-KILL = ("P='[l]ink_fast|[l]ink_turbo|[l]ink[.]py|[l]ink_radio[.]py|[m]easure[.]py'; A=\"$P|[t]urbo_radio\"; gone() { for i in $(seq $1); do pgrep -f \"$A\" > /dev/null || exit 0; sleep 0.05; done; }; "
+KILL = ("P='[l]ink_fast|[l]ink_turbo|[l]ink[.]py|[l]ink_radio[.]py|[m]easure(_quick)?[.]py'; A=\"$P|[t]urbo_radio\"; gone() { for i in $(seq $1); do pgrep -f \"$A\" > /dev/null || exit 0; sleep 0.05; done; }; "
         "pkill -f \"$P\"; gone 30; pkill -f \"$A\"; gone 40; pkill -9 -f \"$A\"; true")
 
 
@@ -21,6 +21,8 @@ class Quick(run_turbo.Turbo):
     def __init__(self, extra=(), aes=False, say=say):
         t0 = time.time(); self.t0 = t0
         self.aes, self.there, self.items, self.logs, self.boards, self.opened, self.test = aes, {}, {}, {}, {}, [], None
+        extra = list(extra) + ([] if "--reserve" in extra else ["--reserve", "0.4"])      # parity for a second round, prepared with the rest
+        extra += [] if "--fb-timeout" in extra else ["--fb-timeout", "1.3"]               # repairing the video takes up to 1 s; asking earlier sent all again
         self.args = " ".join(shq(x) for x in extra) + (" --aes --fpga-dir " + self.BOARD_AES if aes else "")
         self.key = self.cache_key()
         ports, err, slots = quick_console.ports(), [], []
@@ -193,7 +195,7 @@ class Quick(run_turbo.Turbo):
     def measure_one(self, slots):
         """Turbo.measure with a time limit: after a long send with several rounds it took minutes, and everything else had to wait."""
         sh = self.rx.sh
-        self.rx.sh = lambda timeout=30, cmd="": sh(cmd.replace("nice -n 19 python3 measure.py", "timeout %d nice -n 19 python3 measure.py" % max(3, self.end - time.time())), timeout)
+        self.rx.sh = lambda timeout=30, cmd="": sh(cmd.replace("nice -n 19 python3 measure.py", "timeout %d nice -n 19 python3 measure_quick.py" % max(3, self.end - time.time())), timeout)
         try:
             return run_turbo.Turbo.measure(self, slots)
         finally:

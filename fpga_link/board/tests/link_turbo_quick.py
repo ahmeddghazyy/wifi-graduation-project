@@ -2,7 +2,10 @@
   1. commands are accepted from the first moment on: files can be copied and queued while the FPGA is still being loaded
   2. the USRP is opened while PYNQ and the bitstream are loaded; PYNQ without its installation tools (2 s of import)
   3. FPGA packets -> IQ with fewer copies (2.5 instead of 6.4 ms per packet; the same bytes: checks/board_make_same.py)
-  4. a prepared file stays in RAM (--cache <key>): after stop + prepare it is ready at once. Key = everything the result depends on
+  4. groups of 128 instead of 200 packets: a group can have 255 with its parity, so there is room for parity kept in reserve
+     (--reserve). Without it a second round sent whole groups again: 1507 packets, 2.6 s (27 Dec 2026)
+  5. the samples for the report are put away while they arrive (class Early)
+  6. a prepared file stays in RAM (--cache <key>): after stop + prepare it is ready at once. Key = everything the result depends on
 Extra command:  cached <slot> <entry>      take a prepared file from the cache"""
 import os
 import sys
@@ -21,6 +24,7 @@ import hashlib
 import json
 import pickle
 import shutil
+import subprocess
 import threading
 import time
 import types
@@ -30,6 +34,7 @@ import numpy as np
 
 import link_turbo as T
 
+T.GROUP = 128
 CACHE, LIMIT = Path("/dev/shm/link_cache"), 150 << 20             # bytes of RAM for prepared files
 
 
@@ -201,21 +206,141 @@ def run_tx(a, radio, fpga, aes=None):
             T.log("FAILED %s: %r" % (line, e))
 
 
+WRITER = r"""
+import mmap, os, sys
+os.sched_setaffinity(0, {1})
+f = at = ring = None
+spare = sys.argv[1] + ".spare"
+for line in sys.stdin:
+    w = line.split()
+    if w[0] == "new":
+        at = int(w[2])
+        if os.path.exists(spare):
+            os.rename(spare, w[1])
+            f = open(w[1], "r+b", 0)
+        else:
+            f = open(w[1], "wb", 0)
+        if ring is None:
+            r = open(sys.argv[1], "rb")
+            ring = memoryview(mmap.mmap(r.fileno(), 0, prot=mmap.PROT_READ))
+            size = len(ring) // 2
+    elif w[0] == "to":
+        end = int(w[1])
+        while at < end:
+            n = min(end - at, size - at % size, 1 << 19)
+            f.write(ring[2 * (at % size):2 * (at % size + n)])
+            at += n
+    elif w[0] == "close":
+        f.truncate()
+        f.close()
+    elif w[0] == "spare" and not os.path.exists(spare):
+        with open(spare + ".new", "wb", 0) as g:
+            for i in range(24):
+                g.write(bytes(1 << 20))
+        os.rename(spare + ".new", spare)
+    elif w[0] == "rm":
+        os.unlink(w[1])
+    elif w[0] == "sync":
+        print("ok", flush=True)
+"""
+
+
+class Early:
+    """Receiver with --measure: a small program of its own copies every train out of the ring while it is being decoded. (A thread in
+    here, or a program on the radio's core 0, was up to 3 s late.) It writes into 24 MB of RAM that are there already ("spare"). After a 2 s train + answer its beginning was
+    already overwritten, and after a second round all of it: no SNR in the report.
+    The first long train of a send is kept whole; later ones only when they are short (the report has 28 s for everything)."""
+    LONG = 2500000                                               # samples: 0.5 s
+    now = None
+
+    def __init__(self, radio):
+        self.listen0, self.first, self.trains, self.count, self.last = radio.listen, None, [], 0, 0.0
+        self.p = subprocess.Popen([sys.executable, "-S", "-u", "-c", WRITER, str(T.WORK / "ring.bin")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, universal_newlines=True, bufsize=1)
+        self.tell("spare")
+        radio.listen = self.listen
+        Early.now = self
+
+    def tell(self, *w):
+        self.p.stdin.write(" ".join(map(str, w)) + "\n")
+
+    def listen(self, *a):
+        seg = self.listen0(*a)
+        if seg is not None and Early.now:
+            try:
+                self.note(seg[1], seg[2], seg[4])
+            except (OSError, ValueError) as e:                   # only the report needs this
+                Early.now = None
+                T.log("  samples for the report: %r" % e)
+        return seg
+
+    def note(self, start, end, is_last):
+        if self.first is None:
+            if time.time() - self.last > 10 or len(self.trains) > 24:      # left over from a send that never became complete
+                self.clear()
+            self.first, self.count = start, self.count + 1
+            self.path = str(T.WORK / ("early%d.bin" % self.count))
+            self.tell("new", self.path, start)
+        self.tell("to", end)
+        if is_last:
+            self.tell("close")
+            size, self.last = end - self.first, time.time()
+            if size > self.LONG and any(e - f > self.LONG for f, e, _ in self.trains):
+                self.tell("rm", self.path)
+            else:
+                self.trains.append((self.first, end, self.path))
+            self.first = None
+
+    def clear(self):
+        for t in self.trains:
+            self.tell("rm", t[2])
+        self.trains = []
+
+    def wait(self):
+        self.tell("sync")
+        if not self.p.stdout.readline():
+            raise OSError("the program that keeps the samples stopped")
+
+    def take(self, first, end, path):
+        """The train first..end -> file path. False: not there."""
+        for t in self.trains:
+            if t[:2] == (first, end):
+                os.replace(t[2], path)
+                self.trains.remove(t)
+                return True
+        return False
+
+
+def copy(ring, f, at, end):
+    size = len(ring) // 2
+    while at < end:                                              # straight from the ring, in pieces
+        n = min(end - at, size - at % size, 1 << 19)
+        f.write(memoryview(ring[2 * (at % size):2 * (at % size + n)]))
+        at += n
+
+
 def keep(a, fpga, trains, st):
-    """T.keep with the same files, written straight from the ring. A train across the ring's end needed 144 MB of index numbers there:
-    the receiver was deaf for up to 4.5 s, and the next transmission needed up to 13 rounds (27 Dec 2026)."""
-    t0 = time.time()
+    """T.keep with the same files. A train across the ring's end needed 144 MB of index numbers there: the receiver was deaf for
+    up to 4.5 s, and the next transmission needed up to 13 rounds (27 Dec 2026)."""
+    t0, e = time.time(), Early.now
+    try:
+        if e:
+            e.wait()
+    except OSError as x:
+        T.log("  samples for the report: %r" % x)
+        e = Early.now = None
     ring = np.memmap(str(T.WORK / "ring.bin"), np.int8, mode="r")
     size, newest = len(ring) // 2, trains[-1]["end"]
     for i, t in enumerate(trains):
-        t["samples"] = None
-        if newest - t["first"] < size * 3 // 4:                  # still in the radio's memory
-            t["samples"], at = str(T.WORK / ("train%d.bin" % i)), t["first"]
-            with open(t["samples"], "wb", 0) as f:
-                while at < t["end"]:
-                    n = min(t["end"] - at, size - at % size, 1 << 19)
-                    f.write(memoryview(ring[2 * (at % size):2 * (at % size + n)]))
-                    at += n
+        path, t["samples"] = str(T.WORK / ("train%d.bin" % i)), None
+        if e:
+            t["samples"] = path if e.take(t["first"], t["end"], path) else None
+        elif newest - t["first"] < size * 3 // 4:                # still in the radio's memory
+            t["samples"] = path
+            with open(path, "wb", 0) as f:
+                copy(ring, f, t["first"], t["end"])
+    if e:
+        e.clear()
+        e.tell("spare")
     tmp = T.WORK / "job.part"
     tmp.write_bytes(pickle.dumps(dict(trains=trains, blobs={k[0]: (k[1], x.blob) for k, x in st.items()}, args=vars(a), payload=fpga.max_payload(a.mcs) - T.H_PKT.size), 2))
     os.replace(str(tmp), str(T.WORK / "job.pkl"))
@@ -238,6 +363,10 @@ def main():
                 setup()
                 a.addr = T.link.find_usrp() if a.addr == "auto" else a.addr
                 box["radio"] = real_radio(a, a.addr)
+                if a.side == "rx" and a.measure:
+                    for f in list(T.WORK.glob("early*.bin")) + list(T.WORK.glob("ring.bin.spare*")):
+                        f.unlink()
+                    Early(box["radio"])
             except BaseException as e:
                 box["error"] = e
         box["thread"] = threading.Thread(target=radio, daemon=True)

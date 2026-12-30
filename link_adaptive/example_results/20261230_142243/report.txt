@@ -1,0 +1,39 @@
+20261230_142243
+TRANSFER   COMPLETE, ALL BYTES IDENTICAL
+  files               11, 1678670 bytes = 13429360 bits
+  time                6.347 s (send command to final ACK; preparation not included)
+  preparation before  6.32 s on the TX board (encryption, parity, WiFi packets, IQ)
+RATES
+  PHY rate            18.06 Mbit/s  (802.11n MCS7, 64-QAM 5/6, short GI, at 5 MS/s)
+  goodput             2.12 Mbit/s  (file bits / time)
+  efficiency          11.7 % of the PHY rate, air busy 22 % of the time
+BIT ERRORS
+  BER of the result   0  (measured: files compared bit by bit)
+  BER without repair  2.58e-02  (measured: first transmission, no parity, no ARQ)
+  BER in the packets  2.99e-03  (measured after the Viterbi decoder, incl. damaged packets)
+  channel BER         < 1e-12  (before the Viterbi decoder, estimated from the median SNR)
+ADAPTIVE LINK   chosen for every block from its signal
+  Block ACK           26, one after every block of at most 64 packets
+  modulation          MCS7 x 26  (blocks)
+  FEC                 convolutional code of the MCS + 4 to 6 Reed-Solomon packets per block
+  gains               receiver 28 dB, transmitter 32 dB
+PACKETS
+  first round         1355 packets: 1285 good, 38 damaged, 32 not heard -> PER 5.2 %
+  repaired            63 data packets rebuilt from the parity packets
+  ARQ                 2 round(s), 13 packets sent again
+CHANNEL
+  SNR                 min -1.9 / median 35.8 / max 38.9 dB (training symbols of every packet)
+  frequency offset    1048 Hz
+  received level      -10.7 dBFS, noise -52.1 dBFS
+  carrier             2400 MHz, 5 MS/s
+ENCRYPTION   AES-128-CTR in the FPGA
+  time                70.4 ms to encrypt (TX), 30.9 ms to decrypt (RX), all files
+  bits changed        50.00 % of the file bits (ideal 50 %)
+  entropy             7.9974 bits/byte on the air (ideal 8), files 7.9693
+BIT STREAM (first 128 bits of retina_01_original.png)
+  1000100101010000010011100100011100001101000010100001101000001010
+  0000000000000000000000000000110101001001010010000100010001010010
+MODULATION AND MOVEMENT
+  MCS7 64-QAM 5/6   26 blocks, 1368 packets
+  changes: none, the same modulation all the time
+  movement: none seen (path within 3 dB)

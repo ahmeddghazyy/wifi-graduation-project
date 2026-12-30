@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config><wave_state></wave_state><db_ref_list><db_ref path="live.wdb" id="1"><top_modules><top_module name="dot11_tb" /></top_modules></db_ref></db_ref_list>
+<zoom_setting><ZoomStartTime time="0.000 ns"></ZoomStartTime><ZoomEndTime time="80000.000 ns"></ZoomEndTime><Cursor1Time time="0.000 ns"></Cursor1Time></zoom_setting>
+<column_width_setting><NameColumnWidth column_width="250"></NameColumnWidth><ValueColumnWidth column_width="150"></ValueColumnWidth></column_width_setting>
+<WVObjectSize size="10" />
+<wvobject type="array" fp_name="/dot11_tb/dot11_inst/sync_short_inst/mag_sq_inst/i">
+<obj_property name="ElementShortName">i</obj_property>
+<obj_property name="ObjectShortName">i</obj_property>
+<obj_property name="CustomSignalColor">#38BDF8</obj_property>
+<obj_property name="label">I samples (from the radio)</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#38BDF8</obj_property>
+<obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+<obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+<obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+<obj_property name="CellHeight">112</obj_property>
+</wvobject>
+<wvobject type="array" fp_name="/dot11_tb/dot11_inst/sync_short_inst/mag_sq_inst/q">
+<obj_property name="ElementShortName">q</obj_property>
+<obj_property name="ObjectShortName">q</obj_property>
+<obj_property name="CustomSignalColor">#A78BFA</obj_property>
+<obj_property name="label">Q samples (from the radio)</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#A78BFA</obj_property>
+<obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+<obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+<obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+<obj_property name="CellHeight">112</obj_property>
+</wvobject>
+<wvobject type="array" fp_name="/dot11_tb/dot11_inst/state">
+<obj_property name="ElementShortName">state</obj_property>
+<obj_property name="ObjectShortName">state</obj_property>
+<obj_property name="CustomSignalColor">#FBBF24</obj_property>
+<obj_property name="label">receiver state</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#FBBF24</obj_property>
+<obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/short_preamble_detected">
+<obj_property name="ElementShortName">short_preamble_detected</obj_property>
+<obj_property name="ObjectShortName">short_preamble_detected</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">short preamble detected</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/long_preamble_detected">
+<obj_property name="ElementShortName">long_preamble_detected</obj_property>
+<obj_property name="ObjectShortName">long_preamble_detected</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">long preamble detected</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/ht_sig_stb">
+<obj_property name="ElementShortName">ht_sig_stb</obj_property>
+<obj_property name="ObjectShortName">ht_sig_stb</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">HT-SIG decoded</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/equalizer_out_strobe">
+<obj_property name="ElementShortName">equalizer_out_strobe</obj_property>
+<obj_property name="ObjectShortName">equalizer_out_strobe</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">equalizer output valid</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/byte_out_strobe">
+<obj_property name="ElementShortName">byte_out_strobe</obj_property>
+<obj_property name="ObjectShortName">byte_out_strobe</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">decoded byte valid</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/fcs_out_strobe">
+<obj_property name="ElementShortName">fcs_out_strobe</obj_property>
+<obj_property name="ObjectShortName">fcs_out_strobe</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">CRC checked</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+<wvobject type="logic" fp_name="/dot11_tb/dot11_inst/fcs_ok">
+<obj_property name="ElementShortName">fcs_ok</obj_property>
+<obj_property name="ObjectShortName">fcs_ok</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="label">CRC OK</obj_property>
+<obj_property name="DisplayName">label</obj_property>
+<obj_property name="UseCustomSignalColor">true</obj_property>
+<obj_property name="CustomSignalColor">#4ADE80</obj_property>
+<obj_property name="CellHeight">41</obj_property>
+</wvobject>
+</wave_config>
