@@ -1,0 +1,16 @@
+[Unit]
+Description=Encrypted picture link without a laptop (buttons on the TX board, SD card on both)
+After=network.target pl_server.service boot.service jupyter.service
+
+[Service]
+Type=idle
+EnvironmentFile=-/etc/environment
+WorkingDirectory=/opt/jammy/root/standalone
+ExecStart=/usr/bin/env python3 -u standalone.py auto
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

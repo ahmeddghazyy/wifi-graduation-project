@@ -42,7 +42,7 @@ cd fpga_link
 ./stop.sh
 ```
 
-**Needed and not in this repository:** `sys_stage5.bit/.hwh` (from [medhatz1/openwifi-hw](https://github.com/medhatz1/openwifi-hw/tree/medhat-work/ip/system_test/stage5)) in `fpga_link/board/fpga/` and `link_adaptive/board/fpga/`, the combined bitstream `wifi_aes_small.bit/.hwh` and the AES project files (`aes_ctr_model.py`, `board_test.py`, the AES Verilog): ask in the group.
+**Needed and not in this repository:** `sys_stage5.bit/.hwh` (from [medhatz1/openwifi-hw](https://github.com/medhatz1/openwifi-hw/tree/medhat-work/ip/system_test/stage5)) in `fpga_link/board/fpga/`, `link_adaptive/board/fpga/` and `link_standalone/board/fpga/`, the combined bitstream `wifi_aes_small.bit/.hwh` and the AES project files (`aes_ctr_model.py`, `board_test.py`, the AES Verilog): ask in the group.
 
 The ZC702 WiFi design (`sys_stage5`) and the first two-board ARQ scripts are Medhat's work, see his repository above.
 
@@ -52,6 +52,7 @@ The ZC702 WiFi design (`sys_stage5`) and the first two-board ARQ scripts are Med
 |---|---|---|
 | [`fpga_link/`](fpga_link) | - | The link between the two boards: board programs, laptop tools, tests, 10 retina images with their sources. Start with its `README.md` (Arabic) |
 | [`link_adaptive/`](link_adaptive) | - | The adaptive link: board programs, laptop tools, simulated-channel tests (`checks/`), two example results. Start with its `README.md` (Arabic) |
+| [`link_standalone/`](link_standalone) | - | The adaptive link without a laptop: pictures from the TX board's SD card to the RX board's SD card, prepare / send / stop with the buttons of the TX board. **Not tried on the boards yet**, only with simulated boards and channel (`checks/`). Start with its `README.md` (Arabic) |
 | [`wifi_report/`](wifi_report) | - | Technical report as PDF, its text and `build.py` |
 | [`wifi_aes_combined/`](wifi_aes_combined) | - | WiFi + AES in one ZC702 bitstream (Vivado 2022.2): build scripts, small AES core, utilization and timing results |
 | [`USRP/`](USRP) | [`USRP/CHAT.md`](USRP/CHAT.md): openwifi-hw on the ZC702, Vivado build and timing, Verilog TX/RX simulation, TX→RX loopback, the image through the Verilog TX and RX (MD5 match in simulation), GNU Radio file chain for the USRP N210 | [`USRP/openwifi_work/`](USRP/openwifi_work): scripts, GNU Radio flowgraphs and tools, testbenches, small results. Start with its `README.md` |
